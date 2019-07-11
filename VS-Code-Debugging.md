@@ -10,16 +10,17 @@ Add the "Attach to Packager" configuration to your launch.json by doing the foll
 * Hit the Debug button, notice the Debug toolbar has "No Configurations".  Hit the drop down arrow and select Add Configuration…
 ![](https://user-images.githubusercontent.com/33470154/61091349-b413f580-a3f6-11e9-90a1-e399c19e29cf.png)
 * Now that you have a .vscode directory and launch.json (from the previous step), add the "Attach to Packager" configuration, by copying/pasting this into launch.json:
-`
- {
-            "name": "Attach to packager",
-            "program": "${workspaceRoot}/.vscode/launchReactNative.js",
-            "type": "reactnative",
-            "request": "attach",
-            "sourceMaps": true,
-            "outDir": "${workspaceRoot}/.vscode/.react"
- },
-`
+
+<br/>  
+{<br/>
+            "name": "Attach to packager",<br/>
+            "program": "${workspaceRoot}/.vscode/launchReactNative.js",<br/>
+            "type": "reactnative",<br/>
+            "request": "attach",<br/>
+            "sourceMaps": true,<br/>
+            "outDir": "${workspaceRoot}/.vscode/.react"<br/>
+ },<br/>
+
 ![image](https://user-images.githubusercontent.com/33470154/61091366-c3933e80-a3f6-11e9-993b-c6a478d66b37.png)
 
 ### Launch and connect to the packager
