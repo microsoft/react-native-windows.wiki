@@ -2,7 +2,7 @@
 
 If you follow these steps you can use VS Code to debug the javascript for your react-native-windows app.  This is a better experience than debugging in the Chrome debugger.
 
-Configuration
+### Configuration
 First, add the "Attach to Packager" configuration to your launch.json by doing the following:
 	
 	• Launch VS Code in your app directory
@@ -21,7 +21,7 @@ First, add the "Attach to Packager" configuration to your launch.json by doing t
 
 
 
-Launch and connect to the packager
+### Launch and connect to the packager
 	• From your command-prompt, launch the packager from your app directory by running react-native start
 	• In VS Code, select "Attach to Packager" from the Debug drop-down and hit the green arrow to launch it.  If this is successful you'll see this logged in the Debug Console:
 		Starting debugger app worker.
@@ -29,7 +29,7 @@ Launch and connect to the packager
 		
 
 
-Hack your client code to turn on Web Debugging
+### Hack your client code to turn on Web Debugging
 	• Open your app solution in Visual Studio and change the ReactInstanceSettings.UseWebDebugger property to true to turn on Web Debugging:
 	In D:\<your app>\node_modules\react-native-windows\include\ReactUWP\IReactInstance.h (around line 30):
 		struct ReactInstanceSettings {
