@@ -1,1 +1,1 @@
-# Note:  These instructions are temporary workarounds with manual steps.  We have plans to enable VS Code debugging through the "normal" workflow, but this isn't working yet.
+### Note:  These instructions are temporary workarounds with manual steps.  We have plans to enable VS Code debugging through the "normal" workflow, but this isn't working yet.
