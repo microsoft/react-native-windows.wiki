@@ -35,7 +35,8 @@ C:\repo\react-native-windows>`yarn install`
 C:\repo\react-native-windows>`yarn build`
 C:\repo\react-native-windows>`cd packages\E2ETest`
 C:\repo\react-native-windows\packages\E2ETest>`react-native run-windows`
-Make sure this UWP app is launched successfully
+Make sure this UWP app is launched successfully.
+Note: if you fail to deploy it, please deploy it from VS
  
 3. Open another console and goto `react-native-windows\packages\E2ETest`
 a. Run all tests
