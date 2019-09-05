@@ -19,6 +19,7 @@ WinAppDriver doesn't implement w3c WebDriver completely, so currently I workarou
 ```
 I already created a PR on WinAppDriver to fix this problem, but no ETA for the final release date.
 
+[WebDriver IO API link](https://webdriver.io/docs/api.html)
 
 # E2E test on react-native-windows project.
 E2E test is in packages\E2ETest, currently I put the WebDriverIO test case in wdio. and this is the structure of the project
