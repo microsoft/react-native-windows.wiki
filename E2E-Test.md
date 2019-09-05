@@ -30,22 +30,22 @@ E2E test is in packages\E2ETest, currently I put the WebDriverIO test case in wd
 
 ## Procedures to run E2E test case:
 1. Download and install WinAppDriver [WinAppDriver v1.1](https://github.com/microsoft/WinAppDriver/releases/download/v1.1/WindowsApplicationDriver.msi)
-2. Install node packages, build, deploy and launch ReactUWPTestApp
-C:\repo>`cd react-native-windows`
-C:\repo\react-native-windows>`yarn install`
-C:\repo\react-native-windows>`yarn build`
-C:\repo\react-native-windows>`cd packages\E2ETest`
-C:\repo\react-native-windows\packages\E2ETest>`react-native run-windows`
-Make sure this UWP app is launched successfully.
-Note: if you fail to deploy it, please deploy it from VS
- 
-3. Open another console and goto `react-native-windows\packages\E2ETest`
-a. Run all tests
+2. Install node packages, build, deploy and launch e2e testing
+- C:\repo>`cd react-native-windows`
+- C:\repo\react-native-windows>`yarn install`
+- C:\repo\react-native-windows>`yarn build`
+- C:\repo\react-native-windows>`cd packages\E2ETest`
+- C:\repo\react-native-windows\packages\E2ETest>`yarn run e2e`
 
-C:\repo\react-native-windows\packages\E2ETest>`yarn run test`
-b. Run one spec
+3. Author test case and verify tests
 
-C:\repo\react-native-windows\packages\E2ETest>`yarn run dev wdio\test\login.spec.ts`
+ a. run all tests
+
+ C:\repo\react-native-windows\packages\E2ETest>`yarn run test`
+
+ b. Run one spec
+
+ C:\repo\react-native-windows\packages\E2ETest>`yarn run dev wdio\test\login.spec.ts`
 
 ## Authoring test case
 [PageObject pattern](https://github.com/SeleniumHQ/selenium/wiki/PageObjects) is suggested in this project. 
