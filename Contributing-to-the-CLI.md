@@ -1,0 +1,1 @@
+How to test changes to the CLI:
