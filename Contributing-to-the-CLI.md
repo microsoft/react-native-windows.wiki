@@ -11,6 +11,8 @@ The CLI is divided into two parts:
 2. If you are making changes to the vnext part of the CLI, you can install RNW from your local enlistment by supplying the --windowsVersion parameter to the react-native windows command.  For example:  
 **react-native windows --windowsVersion file:d:\rnw\vnext**
 
+**Note:** before using the react-native windows command against your local package, you should delete the build, target and pacakges folder from vext.  Otherwise the command will have to copy GBs of data to install react-native-windows from your local path
+
 # How to debug the CLI:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
 {
