@@ -1,6 +1,6 @@
 # This Page describes the NativeAnimatedModule in detail.
 To accomplish this I will be deep diving on all the peices used to accomplish this animation:
-
+![](https://github.com/microsoft/react-native-windows/blob/784ff7a85e8eb07fe7a156df6b41c16236441db0/NativeAnimatedExample.gif)
 ## JaveScript
 Here is the java script definition for this UI:
 
