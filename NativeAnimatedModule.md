@@ -150,8 +150,8 @@ I will now describe what pieces (1) through (6) result in at the nativeAnimatedM
 
 Here is a flow chart showing how the pieces fit together:
 
-##quirky bits
-
+## Quirky bits
+1. Xaml facades have a restriction that you cannot have two animations which target different sub-channels of the same property. This effects us when we try to animate TranslateX and TranslateY properties at the same time. To get around this we add another layer of indirection, when the developer asks for an animation which targets a sub-channel we play that animation targeting another property set which contains properties for the other sub-channels as well and then have a new expression animation which combines the sub channels into a single vector to be placed in the facade.
 
 ## Open Issues
 1. Event based animations.  React native has a notion of event based animations which allows the developer to use UI events to drive there animations. For example you can use a scroll views scrolling event to drive an animation, which is how you could achieve a parallax effect.  I believe this feature is going to require having the native module subscribe to JS events to be notified of changes it needs to update. We might be able to avoid using the JS bridge by attaching to the corresponding native event directly.  More investigation is needed.
