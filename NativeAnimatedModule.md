@@ -149,6 +149,7 @@ I will now describe what pieces (1) through (6) result in at the nativeAnimatedM
 
 
 Here is a flow chart showing how the pieces fit together:
+![](https://github.com/microsoft/react-native-windows/blob/784ff7a85e8eb07fe7a156df6b41c16236441db0/NativeAnimatedFlowchart%20(2)-1.png)
 
 ## Quirky bits
 1. Xaml facades have a restriction that you cannot have two animations which target different sub-channels of the same property. This effects us when we try to animate TranslateX and TranslateY properties at the same time. To get around this we add another layer of indirection, when the developer asks for an animation which targets a sub-channel we play that animation targeting another property set which contains properties for the other sub-channels as well and then have a new expression animation which combines the sub channels into a single vector to be placed in the facade.
