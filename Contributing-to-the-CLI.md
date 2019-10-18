@@ -15,7 +15,8 @@ The CLI is divided into two parts:
 
 # How to debug the CLI:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
-{
+```
+    {
       "version": "0.2.0",
       "configurations": [
 
@@ -30,4 +31,4 @@ The easiest way to to debug is using VS Code.  You just need to create a configu
       ],
       "compounds": []
     }
-
+```
