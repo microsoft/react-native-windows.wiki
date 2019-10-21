@@ -74,6 +74,6 @@ If all is successful you'll see this logged in the Debug Console:
 Starting debugger app worker.
 Established a connection with the Proxy (Packager) to the React Native application
 ```
-You can now set breakpoints in your JavaScript inside VS Code and use the VS Code debugger!
+You can now set breakpoints in your JavaScript inside VS Code and use the VS Code debugger :tada:!
 
 ![Hitting breakpoints in VS Code](https://user-images.githubusercontent.com/11960777/67238227-a9a7c580-f401-11e9-8eca-7ea9da54deef.jpg)
