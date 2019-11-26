@@ -48,7 +48,7 @@ E2E test is in packages\E2ETest, currently I put the WebDriverIO test case in wd
 
  b. Run one spec
 
- C:\repo\react-native-windows\packages\E2ETest>`yarn run dev wdio\test\login.spec.ts`
+ C:\repo\react-native-windows\packages\E2ETest>`yarn run testspec wdio\test\login.spec.ts`
 
 ## Authoring test case
 [PageObject pattern](https://github.com/SeleniumHQ/selenium/wiki/PageObjects) is suggested in this project. 
