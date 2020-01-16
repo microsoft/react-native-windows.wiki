@@ -18,7 +18,7 @@ In C++,
 
 
 ### Configuration
-Hit the Debug button, notice the Debug toolbar has "No Configurations".  Hit the drop down arrow and select "Add Configuration…". This will add a new file: `.vsode\launch.json`. You will need to edit this file and in order to add your debug configuration.
+Hit the Debug button, notice the Debug toolbar has "No Configurations".  Hit the drop down arrow and select "Add Configuration…". This will add a new file: `.vscode\launch.json`. You will need to edit this file and in order to add your debug configuration.
 ![](https://user-images.githubusercontent.com/33470154/61091349-b413f580-a3f6-11e9-90a1-e399c19e29cf.png)
 
 There are two scenarios in which you can debug a React Native Windows Application with VS Code:
@@ -29,32 +29,17 @@ There are two scenarios in which you can debug a React Native Windows Applicatio
     to start the React Native packager, attach the VS Code debugger to
     the packager and then start the application. This scenario is more
     involved than the "Launch" scenario.
+
 We will now look at how we can configure VS Code to debug using either scenario:
 
 #### "Launch" scenario
-Copying/pasting this into the `configurations` section of the `launch.json` file:
-```
-{
-    "name": "Debug Windows",
-    "cwd": "${workspaceFolder}",
-    "type": "reactnative",
-    "request": "launch",
-    "platform": "windows"
-}
-```
-![Launchjson Launch](https://user-images.githubusercontent.com/11960777/67238250-b2989700-f401-11e9-87d2-03ff2ec21237.jpg)
+Once you open launch.json press the "Add Configuration..." button. From the presets pick "React Native: Debug Windows".
+![Add Configuration "React Native: Debug Windows"](https://user-images.githubusercontent.com/11960777/72553019-d88cd680-384c-11ea-8ce4-5c5eacc3695a.png)
+
 
 #### "Attach to Packager" scenario
-Copying/pasting this into the `configurations` section of the `launch.json` file:
-```
-{
-    "name": "Attach to packager",
-    "cwd": "${workspaceFolder}",
-    "type": "reactnative",
-    "request": "attach"
-}
-```
-![Launchjson Attach](https://user-images.githubusercontent.com/11960777/67238248-b0ced380-f401-11e9-8e5f-f54fae1ba0a8.jpg)
+Once you open launch.json press the "Add Configuration..." button. From the presets pick "React Native: Attach to packager".
+![Add Configuration "React Native: Attach to packager"](https://user-images.githubusercontent.com/11960777/72553124-0e31bf80-384d-11ea-8755-fcd84e17b96b.png)
 
 ### Launch and connect to the packager
 The steps to launch the application vary based on the two scenarios:
