@@ -3,6 +3,23 @@ This living doc deep-dives into the details of how Metro works and how RN4W uses
 Goals:
 
 *Understand how to debug into the code that runs when you do a react-native start.  Surprisingly difficult!
+
+To debug metro in VS Code:
+Add this to your launch.json:
+```
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "start metro",
+            "program": "${workspaceRoot}/node_modules/react-native/cli.js",
+            "args": ["start"],
+            "stopOnEntry": true,
+            "autoAttachChildProcesses": true
+          }
+      ]
+```
+
 tl-dr:
 the 'start' command is defined here:
 node_modules\@react-native-community\cli\build\commands\server\server.js:
