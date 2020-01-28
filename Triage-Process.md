@@ -1,3 +1,11 @@
+# Assignee
+
+If an issue is assigned to someone it is assumed that that person is currently working on that issue, they plan to in the next couple weeks, or they have the next "action" on that issue.
+
+Contact the current assignee before working on an issue to prevent duplicated effort. If you are no longer working on one of your assigned issues you should unassign yourself (leave a note so that the next person can pick up where you left off).
+
+To find issues assigned to you across all your github repros you can visit [here](https://github.com/issues/assigned).
+
 # Triage Process
 
 [Triage query (vnext)](https://github.com/microsoft/react-native-windows/issues?utf8=%E2%9C%93&q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc+-label%3A.NET+-label%3AWPF+)
