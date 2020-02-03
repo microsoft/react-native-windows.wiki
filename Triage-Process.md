@@ -37,7 +37,7 @@ For every issue labeled Needs Triage we apply this process:
 	   - [Good First Task](https://github.com/microsoft/react-native-windows/labels/Good%20First%20Task)
 	   - [help wanted](https://github.com/microsoft/react-native-windows/labels/help%20wanted)
 3. Milestone
-    - All intended to be scheduled work should have a milestone. Not assigned to a milestone means low priority backlog.
+    - All triaged issues should be assigned a milestone. If the work is not scheduled then assign the [Backlog](https://github.com/microsoft/react-native-windows/milestone/21) milestone.
 4. Project
     - Assign to a project board if appropriate (grouped set of related work)
 5. Assign
