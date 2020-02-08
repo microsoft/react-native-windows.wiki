@@ -4,11 +4,14 @@ To set this up, you need to make a few code changes in your native code to confi
     devSettings->useDirectDebugger = true;  
     devSettings->debuggerBreakOnNextLine = true;  
     devSettings->debuggerPort = 9229;  
+-Also make sure devSettings->useWebDebugger is set to false  
 -In VS Code add a configuration like this:  
-   {
-      "type": "node",
-      "request": "attach",
-      "name": "Attach to ReactTest direct debugger",
-      "protocol": "inspector",
-      "port": 9229
-    }
+{  
+    "type": "node",  
+    "request": "attach",  
+    "name": "Attach to ReactTest direct debugger",  
+    "protocol": "inspector",  
+    "port": 9229  
+}   
+Launch your app  
+In VS Code, from the Debug menu, hit the play button with "Attach to ReactTest direct debugger" selected  
