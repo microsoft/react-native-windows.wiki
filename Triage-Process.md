@@ -8,7 +8,7 @@ To find issues assigned to you across all your github repros you can visit [here
 
 # Triage Process
 
-[Triage query (vnext)](https://github.com/microsoft/react-native-windows/issues?utf8=%E2%9C%93&q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc+-label%3A.NET+-label%3AWPF+)
+[Triage query (vnext)](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc)
 
 For every issue labeled Needs Triage we apply this process:
 
@@ -19,7 +19,6 @@ For every issue labeled Needs Triage we apply this process:
     - Needs clarification? [needs PM design](https://github.com/microsoft/react-native-windows/labels/needs%20PM%20design)
     - Needs design work? [needs dev design](https://github.com/microsoft/react-native-windows/labels/needs%20dev%20design)
 2. Labels
-    - [vnext](https://github.com/microsoft/react-native-windows/labels/vnext) | [.NET](https://github.com/microsoft/react-native-windows/labels/.NET) | [WPF](https://github.com/microsoft/react-native-windows/labels/WPF)
     - Assign at least one Area (e.g. [Area: Animation](https://github.com/microsoft/react-native-windows/labels/Area%3A%20Animation))
       - [bug](https://github.com/microsoft/react-native-windows/labels/bug) | [proposal](https://github.com/microsoft/react-native-windows/labels/Proposal) | [question](https://github.com/microsoft/react-native-windows/labels/question)
     - Is this a partner request? [Partner: AppConsult](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20AppConsult), [Partner: Office](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Office), [Partner: Stream](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Stream), [Partner: Xbox](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Xbox), or [Partner: 3P](https://github.com/microsoft/react-native-windows/labels/Partner%3A%203P) (for all others)
@@ -33,6 +32,7 @@ For every issue labeled Needs Triage we apply this process:
 	   - [Extensions](https://github.com/microsoft/react-native-windows/labels/Extensions) - community modules
 	   - [Needs WinUI 3](https://github.com/microsoft/react-native-windows/labels/Needs%20WinUI%203) - cannot be accomplished with in-box XAML
 	   - [API Completion](https://github.com/microsoft/react-native-windows/labels/API%20Completion) - part of meeting the react-native API contract
+    - Legacy implementation? [.NET](https://github.com/microsoft/react-native-windows/labels/.NET) | [WPF](https://github.com/microsoft/react-native-windows/labels/WPF)
     - Community interaction labels
 	   - [Good First Task](https://github.com/microsoft/react-native-windows/labels/Good%20First%20Task)
 	   - [help wanted](https://github.com/microsoft/react-native-windows/labels/help%20wanted)
