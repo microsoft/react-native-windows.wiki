@@ -1,5 +1,3 @@
-## Troubleshooting issues with the metro bundler/npm
-
 ### Common Problem #1:  Haste module collisions
 Haste collisions typically occur when you have accidentally installed two different versions of the same package.  When this happens, you'll see an error with "Haste module naming collision:".  To troubleshoot this, you'll need to find out where the module is being imported from.   
 **Tips**  
