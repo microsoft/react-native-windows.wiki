@@ -8,7 +8,7 @@ To find issues assigned to you across all your github repros you can visit [here
 
 # Triage Process
 
-[Triage query (vnext)](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc)
+[Triage query](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc)
 
 For every issue labeled Needs Triage we apply this process:
 
@@ -46,6 +46,7 @@ For every issue labeled Needs Triage we apply this process:
 6. Remove [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A) label
 	
 After processing [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A), move on to [Needs: Attention](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Attention%20%3Awave%3A).
+After that take a look at [open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) to see if there are any stale PRs in need of attention.
 
 # Bot Rules
 
