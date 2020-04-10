@@ -18,4 +18,5 @@ at PluginPass.exit (D:\rnw\node_modules@babel\plugin-transform-modules-commonjs\
     at TraversalContext.visit (D:\rnw\node_modules@babel\traverse\lib\context.js:140:19)
     at Function.traverse.node (D:\rnw\node_modules@babel\traverse\lib\index.js:84:17)
 
+**Tips**  
 The workaround is to delete your node_modules and install everything again.
