@@ -6,6 +6,7 @@ Haste collisions typically occur when you have accidentally installed two differ
 
 ### Watch out for case sensitivity
 Metro makes an assumption that file paths stored in its internal file mapping (aka the haste map) are case sensitive.  Because of this you need to take great care any place you specify paths in your metro.config.js or react-native.config.js.
+
 **Tips**
 1. Avoid hard-coding paths.  Use path.resolve or require to find the path to directories.
 2. If you must hard-code a drive letter, use upper-case drive letters (eg "C:" instead of "c:").
