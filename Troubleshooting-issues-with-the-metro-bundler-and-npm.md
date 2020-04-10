@@ -5,7 +5,7 @@ Haste collisions typically occur when you have accidentally installed two differ
 2. In metro.config.js there is a "blacklistRE" property which tells metro to exclude a given pattern.  See https://facebook.github.io/metro/docs/configuration/ for more info.  You can use this property to purposely exclude a directory if necessary.  See https://stackoverflow.com/questions/41813211/how-to-make-react-native-packager-ignore-certain-directories for an example.
 
 ### Watch out for case sensitivity
-Metro makes an assumption that file paths stored in its internal file mapping (aka the haste map) are case sensitive.  Because of this you need to take great care any place you specify paths in your metro.config.js or react-native.config.js.
+Metro makes an assumption that file paths stored in its internal file mapping (aka the haste map) are case sensitive.  Because of this you need to take great care any place you specify paths in your metro.config.js (applies to watch, extraNodeModules, and possibly others) or react-native.config.js (applies to reactNativePath).
 
 **Tips**
 1. Avoid hard-coding paths.  Use path.resolve or require to find the path to directories.
