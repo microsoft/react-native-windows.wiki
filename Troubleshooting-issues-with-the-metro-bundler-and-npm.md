@@ -9,7 +9,7 @@ Metro makes an assumption that file paths stored in its internal file mapping (a
 
 **Tips**
 1. Avoid hard-coding paths.  Use path.resolve or require to find the path to directories.
-2. If you must hard-code a drive letter, use upper-case drive letters (eg "C:" instead of "c:").
+2. If you must hard-code a path, use upper-case drive letters (eg "C:" instead of "c:"), and use the same case for file paths as you would see in a dir listing from cmd prompt.
 
 ### Corrupted node_modules installation
 You may get your node_modules into a corrupted state.  I'm honestly not sure how this can happen.  But the symptom looks like this exception being thrown as a bundle is being fetched from a successfully launched metro server:
