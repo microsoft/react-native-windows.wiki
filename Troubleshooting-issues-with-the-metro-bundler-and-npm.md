@@ -1,3 +1,14 @@
+1. [Common errors and solutions](#common-errors-and-solutions)
+2. [Metro internals](#metro-internals)
+3. [Debugging Metro errors](#debugging-metro-errors)
+
+## Common errors and solutions
+
+1.  SHA-1 for file _filename_ (_resolvedPath_) is not computed
+    - RNW devs: Make sure you've run `yarn` and `yarn build` if you've recently pulled the branch
+
+## Metro internals
+
 ### Haste module collisions
 Haste collisions typically occur when you have accidentally installed two different versions of the same package.  When this happens, you'll see an error with "Haste module naming collision:".  To troubleshoot this, you'll need to find out where the module is being imported from.   
 **Tips**  
@@ -29,3 +40,30 @@ at PluginPass.exit (D:\rnw\node_modules@babel\plugin-transform-modules-commonjs\
 
 **Tips**  
 The workaround is to delete your node_modules and install everything again.
+
+
+## Debugging Metro errors
+If everything else fails you might have to debug into Metro to see where the error is coming from. You can attach VSCode to Metro to debug where errors are coming from. Similar instructions to those in [VS Code Debugging](../VS-Code-Debugging) apply, summarized here for convenience
+1. `code C:\rnw\node_modules\metro`
+2. `yarn start --max-workers 1` to start the bundler - this makes it easier to know what process to attach to 
+3. In VSCode, attach to the node process: 
+   - Click on the ▶🐛 button, create a launch.json
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Attach",
+            "processId": "${command:PickProcess}"
+        }
+    ]
+}
+```
+4. F5 to attach, there will be two node processes:
+    - `yarn.js start --max-workers 1`
+    - `...\react-native\cli.js`  👈 this is the one you want to attach to
+
+5. Breakpoints you'll want to set:
+    - `C:\rnw\node_modules\metro\src\lib\formatBundlingError.js` - `formatBundlingError`
