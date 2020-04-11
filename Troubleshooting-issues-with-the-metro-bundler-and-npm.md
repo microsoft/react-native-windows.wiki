@@ -69,3 +69,4 @@ If everything else fails you might have to debug into Metro to see where the err
 
 6. Breakpoints you'll want to set:
     - `C:\rnw\node_modules\metro\src\lib\formatBundlingError.js` - `formatBundlingError`
+    - Search for the error string or a fragment of it, in the Metro codebase, to find points of interest.
