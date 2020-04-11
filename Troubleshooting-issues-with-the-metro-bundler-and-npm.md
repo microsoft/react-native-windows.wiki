@@ -61,9 +61,11 @@ If everything else fails you might have to debug into Metro to see where the err
     ]
 }
 ```
-4. F5 to attach, there will be two node processes:
+4. F5 in VS Code to attach. 
+   **Note: it's important that you attach to the bundler from VSCode before you launch the app - e.g. Playground - in VS.**
+5. there will be two node processes:
     - `yarn.js start --max-workers 1`
     - `...\react-native\cli.js`  👈 this is the one you want to attach to
 
-5. Breakpoints you'll want to set:
+6. Breakpoints you'll want to set:
     - `C:\rnw\node_modules\metro\src\lib\formatBundlingError.js` - `formatBundlingError`
