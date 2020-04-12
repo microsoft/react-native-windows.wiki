@@ -27,8 +27,9 @@ Metro makes an assumption that file paths stored in its internal file mapping (a
 ### Corrupted node_modules installation
 You may get your node_modules into a corrupted state.  I'm honestly not sure how this can happen.  But the symptom looks like this exception being thrown as a bundle is being fetched from a successfully launched metro server:
 
+```
 (0 , _helperModuleTransforms.getModuleName) is not a function
-at PluginPass.exit (D:\rnw\node_modules@babel\plugin-transform-modules-commonjs\lib\index.js:140:70)
+    at PluginPass.exit (D:\rnw\node_modules@babel\plugin-transform-modules-commonjs\lib\index.js:140:70)
     at newFn (D:\rnw\node_modules@babel\traverse\lib\visitors.js:179:21)
     at NodePath._call (D:\rnw\node_modules@babel\traverse\lib\path\context.js:55:20)
     at NodePath.call (D:\rnw\node_modules@babel\traverse\lib\path\context.js:42:17)
@@ -37,6 +38,7 @@ at PluginPass.exit (D:\rnw\node_modules@babel\plugin-transform-modules-commonjs\
     at TraversalContext.visitSingle (D:\rnw\node_modules@babel\traverse\lib\context.js:84:19)
     at TraversalContext.visit (D:\rnw\node_modules@babel\traverse\lib\context.js:140:19)
     at Function.traverse.node (D:\rnw\node_modules@babel\traverse\lib\index.js:84:17)
+```
 
 **Tips**  
 The workaround is to delete your node_modules and install everything again.
