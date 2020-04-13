@@ -1,5 +1,5 @@
 # Note:
-This wiki page would not be maintained, and is replaced with [E2E Test](https://github.com/microsoft/react-native-windows/blob/master/vnext/docs/E2ETest.md) in source code.
+This wiki page would not be maintained, and is replaced with [E2E Test](https://microsoft.github.io/react-native-windows/docs/e2e-test).
 
 # Overview
 [WinAppDriver](https://github.com/Microsoft/WinAppDriver) is recommended to do E2E test for Windows apps. There are two popular JavaScript WebDrivers which could be used for RNW E2E testing: [selenium-webdriver](https://www.npmjs.com/package/selenium-webdriver) and [webdriverio](https://webdriver.io/).
