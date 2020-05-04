@@ -8,9 +8,7 @@ To find issues assigned to you across all your github repros you can visit [here
 
 # Triage Process
 
-[Triage query](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc)
-
-For every issue labeled Needs Triage we apply this process:
+For every issue labeled [Needs Triage](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+label%3A%22Needs%3A+Triage+%3Amag%3A%22+sort%3Acreated-asc) we apply this process:
 
 1. Is the issue unclear?
     - Need fundamental information?
@@ -45,8 +43,12 @@ For every issue labeled Needs Triage we apply this process:
     - Leave unassigned to leave in the general poachable/backlog
 6. Remove [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A) label
 	
-After processing [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A), move on to [Needs: Attention](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Attention%20%3Awave%3A).
-After that take a look at [open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) to see if there are any stale PRs in need of attention.
+## Triage order
+1. [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A)
+1. [Needs Attention](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Attention%20%3Awave%3A).
+1. Samples repo [Needs Triage](https://github.com/microsoft/react-native-windows-samples/labels/Needs%3A%20triage%20%3Amag%3A)
+1. Samples repo [Needs Attention](https://github.com/microsoft/react-native-windows-samples/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs%3A+attention+%3Awave%3A%22)
+1. [Open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) 
 
 # Bot Rules
 
