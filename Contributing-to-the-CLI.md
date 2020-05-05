@@ -5,6 +5,7 @@ Parts of the CLI:
 2) Template code:  The code that actually creates the files needed to to run a create and run react-native-windows app here:  
 **[Root]\vnext\local-cli**
 3) Code for `run-windows` and other commands run through `react-native <foo>`
+Also in **[Root]\vnext\local-cli**
 
 # How to test local changes to the project init CLI:
 1. If you are making changes to the `react-native-windows-init` code, you can build the code locally using `yarn build`, then manually call into the CLI by using `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js` -- You can pass parameters to that as usual, or use `node --inspect-brk ...` to allow you to attach to the call using VSCode.
