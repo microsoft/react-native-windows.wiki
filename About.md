@@ -1,6 +1,6 @@
 # About react-native-windows
 
-## Meet the dev team
+## Meet the team
 
 | Name | github handle | Team |
 | --- | --- | --- |
