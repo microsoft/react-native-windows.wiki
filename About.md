@@ -1,6 +1,7 @@
 # About react-native-windows
 
 ## Meet the team
+Here's a list of the awesome team members within Microsoft that are bringing react-native-windows to the world!
 
 | Name | github handle | Team |
 | --- | --- | --- |
