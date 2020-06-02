@@ -1,20 +1,24 @@
 ### Overview
 In this article we go into deeper details about how the Metro bundler works and how we have customized Metro for react-native-windows.
 
+# The Basics
 ### What is Metro and what are bundles?
 Metro is an npm package installed along with react-native.  See: https://facebook.github.io/metro/
 
-Metro is a node.js application and is invoked by the react-native CLI.
+Metro is a node.js application and is invoked by the react-native CLI.  TBD:  describe packages (node_modules\metro and friends)
 
-Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is just a large file containing the javascript code required to run the javascript portion of your react-native application.  
+Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is just a large file containing the javascript code required to run the javascript portion of your react-native application, and assets needed by the javascript (eg images).  
 
-A bundle can be packaged directly into your application as a resource (aka an "offline bundle"), or alternatively can be served up by Metro via an http request, which is the normal flow during app development.  This is how fast refresh does its magic - a patched bundle can be served up by Metro via another http request when the javascript for the app changes.
+Metro and apps work with bundles in several ways:
+1. The bundle can be packaged directly into your application as a resource (aka an "offline bundle").  In this case Metro produces a bundle as part of building your application (see more below on building bundles).  This is the normal scenario for a release build.
+2. The bundle can be served up by Metro at runtime via an http request.  This the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link). 
 
 In addition a bundle can be loaded into a javascript engine running out-of-process.  TBD describe web debugging and also talk about turbo modules and the need to move to direct debugging.
 
 ### Example flow of creating a bundle
 To create a bundle, you run the react-native CLI with the bundle command.  TBD document params, show example
 
+# Going in Deeper
 ### Customization of metro configuration for react-native-windows
 To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
 
@@ -31,6 +35,8 @@ Now for the fun part - getting Metro to pick up the platform override when creat
 
 >>>react-native-windows  
 >>>>(all of react-native (JS only), plus windows overrides)  
+
+What this means is that when you build a bundle for windows, Metro will pick up all of react-native from within node_modules\react-native-windows (along with the windows overrides), not from within node_modules\react-native.  However, if you build a bundle for ios/android, Metro will fallback to the default behavior of picking up react-native from node_modules\react-native.  You might be wondering how this magic works!  If so read on.
 
 **Metro resolver magic**  
 Because of the custom install configuration described above, we need Metro to look for all of react-native 
