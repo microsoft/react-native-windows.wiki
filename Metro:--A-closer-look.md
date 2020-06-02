@@ -13,7 +13,7 @@ A bundle can be packaged directly into your application as a resource (aka an "O
 In addition a bundle can be loaded into a javascript engine running out-of-process
 
 ### Example flow of creating a bundle
-To create a bundle, you run the 
+To create a bundle, you run the react-native CLI with the bundle command.  TBD document params, show example
 
 ### Customization of metro config for react-native-windows
 To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
