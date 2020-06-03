@@ -9,14 +9,26 @@ Metro is a node.js application and is invoked by the react-native CLI.
 
 Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is just a large file containing the javascript code required to run the javascript portion of your react-native application, and assets needed by the javascript (eg images).  
 
-Metro and apps work with bundles in several ways:
-1. The bundle can be packaged directly into your application as a resource (aka an "offline bundle").  In this case Metro produces a bundle as part of building your application (see more below on building bundles).  This is the normal scenario for a release build.
-2. The bundle can be served up by Metro at runtime via an http request.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link). 
+Metro and apps work with bundles in several ways:  
+
+**During app development**  
+The bundle can be served up by Metro at runtime via an http request.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link).  
+
+Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
+**react-native run-windows**:  This starts Metro and also builds/launches your app  
+**react-native start**:  This just starts Metro  
+
+A typical bundle URL looks something like this:  
+http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
+Handy debugging trick:  You can enter a bundle URL into your browser to test fetching a bundle, if it's successful you'll see the bundle loaded into your browser as plain-text.
+
+**Release build**  
+The bundle can be packaged directly into your application as a resource (aka an "offline bundle").  In this case Metro produces a bundle as part of building your application (see more below on building bundles).  This is the normal scenario for a release build.  
+A basic bundle command looks something like this:  
+**npx react-native bundle --platform windows --entry-file index.js --bundle-output windows\myAwesomeApp\Bundle\index.windows.bundle --assets-dest windows\myAwesomeApp\Bundle**  
+TBD:  document the bundle parameters
 
 In addition a bundle can be loaded into a javascript engine running out-of-process.  TBD describe web debugging and also talk about turbo modules and the need to move to direct debugging.
-
-### Example flow of creating a bundle
-To create a bundle, you run the react-native CLI with the bundle command.  TBD document params, show example
 
 # Going in Deeper
 ### Configuring Metro
