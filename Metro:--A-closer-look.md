@@ -1,5 +1,5 @@
 ### Overview
-In this article we go into deeper details about how the Metro bundler works and how we have customized Metro for react-native-windows.
+In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.
 
 # The Basics
 ### What is Metro and what are bundles?
@@ -19,6 +19,9 @@ In addition a bundle can be loaded into a javascript engine running out-of-proce
 To create a bundle, you run the react-native CLI with the bundle command.  TBD document params, show example
 
 # Going in Deeper
+### Configuring Metro
+TBD point to default config, talk about metro.config.js
+
 ### Customization of metro configuration for react-native-windows
 To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
 
