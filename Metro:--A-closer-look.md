@@ -3,9 +3,9 @@ In this article we will cover basics of how the Metro bundler works, how we have
 
 # The Basics
 ### What is Metro and what are bundles?
-Metro is an npm package installed along with react-native.  See: https://facebook.github.io/metro/
+Metro is a collection of tightly integrated npm packages, installed along with react-native.  See: https://facebook.github.io/metro/.
 
-Metro is a node.js application and is invoked by the react-native CLI.  TBD:  describe packages (node_modules\metro and friends)
+Metro is a node.js application and is invoked by the react-native CLI.  
 
 Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is just a large file containing the javascript code required to run the javascript portion of your react-native application, and assets needed by the javascript (eg images).  
 
@@ -39,7 +39,7 @@ Now for the fun part - getting Metro to pick up the platform override when creat
 >>>react-native-windows  
 >>>>(all of react-native (JS only), plus windows overrides)  
 
-What this means is that when you build a bundle for windows, Metro will pick up all of react-native from within node_modules\react-native-windows (along with the windows overrides), not from within node_modules\react-native.  However, if you build a bundle for ios/android, Metro will fallback to the default behavior of picking up react-native from node_modules\react-native.  You might be wondering how this magic works!  If so read on.
+As you can see, all of the react-native javascript is actually installed to two locations.  When you build a bundle for windows, Metro will pick up all of react-native from within node_modules\react-native-windows (along with the windows overrides), not from within node_modules\react-native.  However, if you build a bundle for ios/android, Metro will fallback to the default behavior of picking up react-native from node_modules\react-native.  You might be wondering how this magic works!  If so read on.
 
 **Metro resolver magic**  
 Because of the custom install configuration described above, we need Metro to look for all of react-native 
