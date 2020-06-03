@@ -1,6 +1,8 @@
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.
 
+Also see:  https://github.com/microsoft/react-native-windows/wiki/Troubleshooting-issues-with-the-metro-bundler-and-npm
+
 # The Basics
 ### What is Metro and what are bundles?
 Metro is a collection of tightly integrated npm packages, installed along with react-native.  See: https://facebook.github.io/metro/.
