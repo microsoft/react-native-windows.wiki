@@ -11,7 +11,7 @@ Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is
 
 Metro and apps work with bundles in several ways:  
 
-**During app development**  
+**Working with Metro/bundles during app development**  
 The bundle can be served up by Metro at runtime via an http request.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link).  
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
@@ -20,10 +20,17 @@ Of course, for Metro to serve up bundles, you need to first start the Metro serv
 
 A typical bundle URL looks something like this:  
 http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
-Handy debugging trick:  You can enter a bundle URL into your browser to test fetching a bundle, if it's successful you'll see the bundle loaded into your browser as plain-text.
+Here's what the parameters mean:  
+**platform**:  the native platform to build a bundle for (eg android/ios/windows)  
+**dev**: if true, turns on "dev" mode in the javascript code (like Debug mode for native code)  
+**hot**:  if true, turns on hot reload (?) which we don't actually use in react-native-windows (we use fast refresh)  
+**inlineSourceMap**:  if true, creates a source map inline with the bundle.  A source map is like a pdb file, it tells the debugger where in the original source file a javascript instruction in the bundle corresponds to.  
+**minify**:  if true, minifies the javascript  
+TBD:  document the rest of the query parameters  
+Handy debugging trick:  You can enter a bundle URL into your browser to test fetching a bundle, if it's successful you'll see the bundle loaded into your browser as plain-text.  
 
-**Release build**  
-The bundle can be packaged directly into your application as a resource (aka an "offline bundle").  In this case Metro produces a bundle as part of building your application (see more below on building bundles).  This is the normal scenario for a release build.  
+**Creating offline bundles for a release build**  
+The bundle can be packaged directly into your application as a resource (aka "offline bundle").  In this case Metro produces a bundle as part of building your application.  This is the normal scenario for a release build.  
 A basic bundle command looks something like this:  
 **npx react-native bundle --platform windows --entry-file index.js --bundle-output windows\myAwesomeApp\Bundle\index.windows.bundle --assets-dest windows\myAwesomeApp\Bundle**  
 TBD:  document the bundle parameters
