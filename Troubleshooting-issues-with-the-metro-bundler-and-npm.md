@@ -8,6 +8,7 @@
     - RNW devs: Make sure you've run `yarn` and `yarn build` if you've recently pulled the branch
 
 ## Metro internals
+For more details on Metro, see https://github.com/microsoft/react-native-windows/wiki/Metro:--A-closer-look
 
 ### Haste module collisions
 Haste collisions typically occur when you have accidentally installed two different versions of the same package.  When this happens, you'll see an error with "Haste module naming collision:".  To troubleshoot this, you'll need to find out where the module is being imported from.   
