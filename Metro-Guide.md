@@ -18,7 +18,7 @@ The bundle can be served up by Metro at runtime via an http request.  This is th
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
 **react-native run-windows**:  This starts Metro and also builds/launches your app  
-**react-native start**:  This just starts Metro  
+**yarn start**:  This just starts Metro  
 
 A typical bundle URL looks something like this:  
 http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
