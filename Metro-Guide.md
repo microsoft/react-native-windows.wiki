@@ -14,7 +14,7 @@ Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is
 Metro and apps work with bundles in several ways:  
 
 **Working with Metro/bundles during app development**  
-The bundle can be served up by Metro at runtime via an http request.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link).  
+A bundle can be served up by Metro at runtime to the client app via an http request and the client code will pick up this bundle and run the javascript automatically.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link).  
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
 **react-native run-windows**:  This starts Metro and also builds/launches your app  
