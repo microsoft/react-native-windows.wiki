@@ -11,7 +11,7 @@ Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is
 
 Metro and apps work with bundles in several ways:
 1. The bundle can be packaged directly into your application as a resource (aka an "offline bundle").  In this case Metro produces a bundle as part of building your application (see more below on building bundles).  This is the normal scenario for a release build.
-2. The bundle can be served up by Metro at runtime via an http request.  This the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link). 
+2. The bundle can be served up by Metro at runtime via an http request.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (TBD add link). 
 
 In addition a bundle can be loaded into a javascript engine running out-of-process.  TBD describe web debugging and also talk about turbo modules and the need to move to direct debugging.
 
