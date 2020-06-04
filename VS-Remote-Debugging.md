@@ -1,3 +1,4 @@
+Note:  Work is in progress enabling this scenario!  See:  https://github.com/microsoft/react-native-windows/issues/5112
 How to remote debug Playground  
 1. On your dev machine, open packages/playground/windows/Playground.sln
 2. On your dev machine, Run the metro bundler by doing yarn start --host devMachineName
