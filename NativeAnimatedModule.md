@@ -1,10 +1,10 @@
-# This Page describes the NativeAnimatedModule in detail.
-To accomplish this I will be deep diving on all the peices used to accomplish this animation:
-![](https://github.com/microsoft/react-native-windows/blob/784ff7a85e8eb07fe7a156df6b41c16236441db0/NativeAnimatedExample.gif)
-## JaveScript
-Here is the java script definition for this UI:
+This page describes the `NativeAnimatedModule` in detail. To accomplish this I will be deep-diving on all the pieces used to accomplish this animation:
 
-```
+![](https://github.com/microsoft/react-native-windows/blob/784ff7a85e8eb07fe7a156df6b41c16236441db0/NativeAnimatedExample.gif)
+## JavaScript
+Here is the JavaScript definition for this UI:
+
+```jsx
 class Tester extends React.Component<$FlowFixMeProps, $FlowFixMeState> {
   state = {
     native: new Animated.Value(0),
@@ -110,13 +110,13 @@ class Tester extends React.Component<$FlowFixMeProps, $FlowFixMeState> {
 ```
 
 There is quite a bit going on here, I will describe the pieces order of dependence:
-1. First we have an Animated.Value named native, which holds a scalar value which will be animated and starts at 0.
-2. Next we have an Animated.Timing which is run in the OnPress handler. It animates (1) to the value of 1 over the course of 1 second. Crucially we also set the useNativeDriver value to true, without this the animation will not use the native module and will instead be executed entirely on the JS thread.
-3. Next we have an Animated.View which has a style with a custom translateX, translateY, and opacity propreties, all of which are tied to (1).
+1. First we have an `Animated.Value` named `native`, which holds a scalar value which will be animated and starts at 0.
+2. Next we have an `Animated.Timing` which is run in the `OnPress` handler. It animates (1) to the value of 1 over the course of 1 second. Crucially we also set the `useNativeDriver` value to `true`, without this the animation will not use the native module and will instead be executed entirely on the JS thread.
+3. Next we have an `Animated.View` which has a style with a custom `translateX`, `translateY`, and opacity properties, all of which are tied to (1).
    1. The translate properties are tied to the (1) by a couple of interpolation objects. These node define a function which takes a single input and linearly converts to an output.  The function is piece-wise defined by a collection of input and output ranges. You can specify the behavior for input values which fall outside of the specified input range.  These nodes are very useful for switching units (such as to degrees for a rotation animation, or in this case from a notion of 'progress' to distance in pixels.
    2. The opacity property is tied to (1) by a subtraction node. A subtraction node is a part of a family of animation 'math' operations that can be performed. They allow you to describe an expression of animated values that determines your end value.  In this case we are determining the opacity by subtracting one interpolated value from another, but multiplication, addition, division, and modulus are options as well.
-4. Next we have a second Animated.Value named nativeTracker
-5. This second value is animated by a new Animated.Timing except this has a toValue of (1) the animated value.  This is called a tracking animation. For tracking animations the duration property specifies how far behind the leading animation the tracker will follow, so in this case this new Animated.Value (4) will follow (1) two seconds behind.  Again we also set the useNativeDriver: true.
+4. Next we have a second `Animated.Value` named `nativeTracker`
+5. This second value is animated by a new `Animated.Timing` except this has a `toValue` of (1) the animated value.  This is called a tracking animation. For tracking animations the duration property specifies how far behind the leading animation the tracker will follow, so in this case this new `Animated.Value` (4) will follow (1) two seconds behind.  Again we also set the `useNativeDriver: true`.
 6. This new value is tied to a view in the same fashion as (3)
 
 
@@ -133,11 +133,11 @@ First a brief description of the overall structure of the module. Animations are
 * Animation nodes have the sole responsibility of animating a value node, they do not animated anything visual.
 
 
-I will now describe what pieces (1) through (6) result in at the nativeAnimatedModule level.
+I will now describe what pieces (1) through (6) result in at the `NativeAnimatedModule` level.
 
-1. The module creates a new Value node an initializes its rawValue to 0.  The value node maintains a composition property set with two values, a rawValue and an Offset. Animations targeting this node will animate the Offset and upon completion with collapse the offset into the raw value.
-2. The module creates a new FrameAnimationDriver, the type of animation node associated with Animated.Timing. The config passed to the module by JS contains 60 values per second of animation and an identifier for which value node the animation is targeting (1).  From this information we are able to discern the animations duration, and linearly easing between the frame values is close enough to a smooth curve for our purposes.  The node creates a composition key frame animation which targets the value nodes offset property and has a key frame for each of the values handed across the bridge.
-3. The module creates three Props nodes, one for each of the TranslateX, TranslateY and Opacity properties.  It also creates one style node which contains these properties. These Props nodes create composition expression animations which take as input the a value node and output that value to their target xaml facade.
+1. The module creates a new Value node an initializes its `rawValue` to 0.  The value node maintains a composition property set with two values, a `rawValue` and an Offset. Animations targeting this node will animate the Offset and upon completion with collapse the offset into the raw value.
+2. The module creates a new `FrameAnimationDriver`, the type of animation node associated with `Animated.Timing`. The config passed to the module by JS contains 60 values per second of animation and an identifier for which value node the animation is targeting (1).  From this information we are able to discern the animations duration, and linearly easing between the frame values is close enough to a smooth curve for our purposes.  The node creates a composition key frame animation which targets the value nodes offset property and has a key frame for each of the values handed across the bridge.
+3. The module creates three Props nodes, one for each of the `TranslateX`, `TranslateY` and `Opacity` properties.  It also creates one style node which contains these properties. These Props nodes create composition expression animations which take as input the a value node and output that value to their target XAML facade.
    1. The module creates two interpolate nodes.  These are specialized value nodes which attach to (1) and have an internal composition expression animation which converts the value from (1) into the interpolated value specified by the provided ranges. There are three different extrapolation options for these nodes which dictates the behavior when the input value is outside the provided range.  The lower and upper bounds are also individually customizable: 
       * Clamp clamps the output to the provided max/min. 
       * Identity outputs the input without modification.
@@ -152,11 +152,11 @@ Here is a flow chart showing how the pieces fit together:
 ![](https://github.com/microsoft/react-native-windows/blob/784ff7a85e8eb07fe7a156df6b41c16236441db0/NativeAnimatedFlowchart%20(2)-1.png)
 
 ## Quirky bits
-1. Xaml facades have a restriction that you cannot have two animations which target different sub-channels of the same property. This effects us when we try to animate TranslateX and TranslateY properties at the same time. To get around this we add another layer of indirection, when the developer asks for an animation which targets a sub-channel we play that animation targeting another property set which contains properties for the other sub-channels as well and then have a new expression animation which combines the sub channels into a single vector to be placed in the facade.
+1. XAML façades have a restriction that you cannot have two animations which target different sub-channels of the same property. This affects us when we try to animate `TranslateX` and `TranslateY` properties at the same time. To get around this we add another layer of indirection, when the developer asks for an animation which targets a sub-channel we play that animation targeting another property set which contains properties for the other sub-channels as well and then have a new expression animation which combines the sub channels into a single vector to be placed in the façade.
 
 ## Open Issues
 1. Event based animations.  React native has a notion of event based animations which allows the developer to use UI events to drive there animations. For example you can use a scroll views scrolling event to drive an animation, which is how you could achieve a parallax effect.  I believe this feature is going to require having the native module subscribe to JS events to be notified of changes it needs to update. We might be able to avoid using the JS bridge by attaching to the corresponding native event directly.  More investigation is needed.
-2. Start/StopListeningToAnimatedNodeValue  This API exists on the native module but we don't have a good way of implementing it.  It asks that the module raise an event to JS every time the specified value node's value is changed. However this value is being animated off the UI thread in our implementation and there isn't a (good) way of being notified when the value changes.  Even if we did have a way of detecting this change it would still involve processing on the UI thread 60 times per second.  This API has significant cost, we should think hard about what the correct approach is.
-3. Custom animation targets.  ReactNative animations can target custom control properties, for instance you can animate Slider's value property.  The issue here is that we are missing the last step in the animation chain which connects the value to the view.  For more typical target properties we make this connection via the corresponding Xaml facade property. This Xaml API takes care of pointing the composition animation at the appropriate composition object and property.  We can get part of the way there by having view managers forward declare additional animatable properties, like value for slider, but we still have the issue of not know when the value in a value node updates.  
+2. `Start/StopListeningToAnimatedNodeValue`  This API exists on the native module but we don't have a good way of implementing it.  It asks that the module raise an event to JS every time the specified value node's value is changed. However this value is being animated off the UI thread in our implementation and there isn't a (good) way of being notified when the value changes.  Even if we did have a way of detecting this change it would still involve processing on the UI thread 60 times per second.  This API has significant cost, we should think hard about what the correct approach is.
+3. Custom animation targets.  ReactNative animations can target custom control properties, for instance you can animate Slider's value property.  The issue here is that we are missing the last step in the animation chain which connects the value to the view.  For more typical target properties we make this connection via the corresponding XAML façade property. This XAML API takes care of pointing the composition animation at the appropriate composition object and property.  We can get part of the way there by having view managers forward declare additional animatable properties, like value for slider, but we still have the issue of not know when the value in a value node updates.  
 4. Perspective.  The default perspective for React Native does not match the default perspective for Xaml, which results in animations that use the Z axis not looking properly. We should be able to change the default just before we kick off an animation which cares without too much effort.  Additionally in react native it is possible to animate the perspective associated with an element, this is going to be much harder.
-5. Downlevel support.  The module currently assumes the existence of the facade properties which weren't included until rs5. This function could be implemented using ElementCompositionPreview down to RS2 if that was desired.
+5. Downlevel support.  The module currently assumes the existence of the façade properties which weren't included until Redstone 5 (17763). This function could be implemented using `ElementCompositionPreview` down to RS2 if that was desired.
