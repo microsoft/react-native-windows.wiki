@@ -1,3 +1,5 @@
+1. [Overview](#overview)
+
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.
 
