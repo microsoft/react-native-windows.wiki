@@ -28,8 +28,6 @@ Of course, for Metro to serve up bundles, you need to first start the Metro serv
 **react-native run-windows**:  This starts Metro and also builds/launches your app  
 **yarn start**:  This just starts Metro  
 
-TBD:  Mention the developer menu which has a Debug JS option  
-
 Note that Metro is actually launched by the react-native CLI, which is a different npm package maintained by the react-native community.  See:  https://github.com/react-native-community/cli.  
 The start command has parameters that allow you to customize the server behavior.  For more details see: https://github.com/react-native-community/cli/blob/master/docs/commands.md#bundle  
 
@@ -76,7 +74,9 @@ https://marketplace.visualstudio.com/items?itemName=msjsdiag.vscode-react-native
 From there, follow this guide:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Debugging  
 
 **2) Direct Debugging**  
-With this option, you'll using an offline bundle, so your javascript is running "directly" in the client process, and the javascript is being debugged as well.  There are multiple reasons why you may need to do this (eg it's the only option if you're using Hermes).  For more details, see:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Direct-Debugging
+With this option, you'll using an offline bundle, so your javascript is running "directly" in the client process, and the javascript is being debugged as well.  There are multiple reasons why you may need to do this:  If you have a native module that uses JSI, or has synchronous API calls from JS to native, you'll need to use this option.  For more details on how to setup direct debugging, see:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Direct-Debugging  
+
+Also, be aware there are options in the developer menu that can turn these debugging modes on/off.  Hit Ctrl + Shift + D from within your app, or hit 'd' from the Metro prompt to bring up the developer menu.
 
 # Going in Deeper
 
