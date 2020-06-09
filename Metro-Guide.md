@@ -22,6 +22,8 @@ Of course, for Metro to serve up bundles, you need to first start the Metro serv
 **react-native run-windows**:  This starts Metro and also builds/launches your app  
 **yarn start**:  This just starts Metro  
 
+TBD:  Mention the developer menu which has a Debug JS option  
+
 Note that Metro is actually launched by the react-native CLI, which is a different npm package maintained by the react-native community.  See:  https://github.com/react-native-community/cli.  
 The start command has parameters that allow you to customize the server behavior.  For more details see: https://github.com/react-native-community/cli/blob/master/docs/commands.md#bundle  
 
@@ -52,7 +54,22 @@ Apps can provide a custom metro config that typically adds to the default config
 It's worth calling out one of the most commonly used Resolver options, blackListRE.  This option tells Metro which files to ignore by putting them on a "blacklist".  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the resolver works in "Going Deeper" section below.  
 
 ### Debugging the JS  
+Since react-native apps are largely javascript apps, developers often need to debug the javascript.  There are actually a lot of debugging tools out there for react-native, but this article will cover two basic ways of debugging just the javascript:  
 
+**1) Web Debugging**
+With web debugging, the javascript bundle is not actually running in the client process.  Instead it's running in another process (either a web browser, or a tool like VS Code).  In order to use web debugging, you need to first start Metro and launch your app in debug mode (see section above called "Working with Metro/bundles during app development").  From there we'll cover two options for debugging:  
+
+_Debugging using Chrome_  
+With this option, you use the Chrome debugging tools just like you would if you were debugging a web page.  When Metro launches, you should see Chrome launch a new tab that navigates to this URL:  
+http://localhost:8081/debugger-ui/  
+If you don't see this launch automatically, you can launch it yourself and manually enter that URL.  From there you can hit F12 and use the Chrome debugging tools.
+
+_Debugging using VS Code_  
+With this option, you can do your debugging directly in VS Code, which is very convenient, especially if you're writing your JS in VS Code.  To get started, you'll need to install the react-native tools for VS Code.  See:  
+https://marketplace.visualstudio.com/items?itemName=msjsdiag.vscode-react-native  
+From there, follow this guide:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Debugging  
+
+**2) Direct Debugging**
 
 # Going in Deeper
 
