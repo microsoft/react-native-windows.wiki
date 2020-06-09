@@ -63,7 +63,7 @@ It's worth calling out one of the most commonly used Resolver options, **blackli
 Since react-native apps are largely javascript apps, developers often need to debug the javascript.  There are actually a lot of debugging tools out there for react-native, but this article will cover two basic ways of debugging just the javascript:  
 
 **1) Web Debugging**  
-With web debugging, the javascript bundle is not actually running in the client process.  Instead it's running in another process (either a web browser, or a tool like VS Code).  In order to use web debugging, you need to first start Metro and launch your app in debug mode (see section above called "Working with Metro/bundles during app development").  From there we'll cover two options for debugging:  
+With web debugging, the javascript bundle is not actually running in the client process.  Instead it's running in another process (either a web browser, or a tool like VS Code).  In order to use web debugging, you need to first start Metro and launch your app in debug mode (see section above called "Working with Metro/bundles during app development").  From there we'll cover several options for debugging:  
 
 _Debugging using Chrome_  
 With this option, you use the Chrome debugging tools just like you would if you were debugging a web page.  When Metro launches, you should see Chrome launch a new tab that navigates to this URL:  
@@ -75,7 +75,8 @@ With this option, you can do your debugging directly in VS Code, which is very c
 https://marketplace.visualstudio.com/items?itemName=msjsdiag.vscode-react-native  
 From there, follow this guide:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Debugging  
 
-**2) Direct Debugging**
+**2) Direct Debugging**  
+With this option, you'll using an offline bundle, so your javascript is running "directly" in the client process, and the javascript is being debugged as well.  There are multiple reasons why you may need to do this (eg it's the only option if you're using Hermes).  For more details, see:  https://github.com/microsoft/react-native-windows/wiki/VS-Code-Direct-Debugging
 
 # Going in Deeper
 
