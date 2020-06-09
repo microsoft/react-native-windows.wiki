@@ -13,35 +13,48 @@ Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is
 
 Metro and apps work with bundles in several ways:  
 
-**Working with Metro/bundles during app development**  
-A bundle can be served up by Metro at runtime to the client app via an http request and the client code will pick up this bundle and run the javascript automatically.  This is the normal scenario during app development.  Serving up bundles is part of how fast refresh does its magic - when the javascript changes, Metro produces a patch and sends the patch to the app via another http request.  This creates a nice separation between the developer box and the test machine which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (see https://github.com/microsoft/react-native-windows/wiki/VS-Remote-Debugging).  
+**1) Working with Metro/bundles during app development**  
+A bundle can be served up by Metro at runtime to the client app via an http request and the client code will pick up this bundle and run the javascript automatically.  This is the normal scenario during app development.  This creates a nice separation between the developer box and the test machine, which might be a mobile device.  Metro runs an http server listening on localhost:8081 by default, but this can be configured for more advanced scenarios such as remote debugging in a VM (see https://github.com/microsoft/react-native-windows/wiki/VS-Remote-Debugging).  
+
+Serving up bundles is also part of how fast refresh does its magic.  When the javascript changes, Metro can produce a "patch" to the bundle and sends the patch to the app via another http request.  The client code is capable of applying this patch to its current bundle and reloading, including what changed, giving you that "fast refresh" experience - your app can keep going with changes, without a full re-launch.  
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
 **react-native run-windows**:  This starts Metro and also builds/launches your app  
 **yarn start**:  This just starts Metro  
 
-A typical bundle URL looks something like this:  
+Note that Metro is actually launched by the react-native CLI, which is a different npm package maintained by the react-native community.  See:  https://github.com/react-native-community/cli.  
+The start command has parameters that allow you to customize the server behavior.  For more details see: https://github.com/react-native-community/cli/blob/master/docs/commands.md#bundle  
+
+When the client wants a bundle in this mode it makes an http request with a "bundle URL", which is just an http request with query parameters.  A typical bundle URL looks something like this:  
 http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
-Here's what the parameters mean:  
+Unfortunately the query parameters don't seem to be officially documented.  Here's what the parameters mean:  
 **platform**:  the native platform to build a bundle for (eg android/ios/windows)  
 **dev**: if true, turns on "dev" mode in the javascript code (like Debug mode for native code)  
 **hot**:  if true, turns on hot reload (?) which we don't actually use in react-native-windows (we use fast refresh)  
 **inlineSourceMap**:  if true, creates a source map inline with the bundle.  A source map is like a pdb file, it tells the debugger where in the original source file a javascript instruction in the bundle corresponds to.  
 **minify**:  if true, minifies the javascript  
-TBD:  document the rest of the query parameters  
+For more details, see source code here:  https://github.com/facebook/metro/blob/7814c2840c49c16788041284fd65df25aa997d8c/packages/metro/src/Server.js#L671  
+
 Handy debugging trick:  You can enter a bundle URL into your browser to test fetching a bundle, if it's successful you'll see the bundle loaded into your browser as plain-text.  
 
-**Creating offline bundles for a release build**  
-The bundle can be packaged directly into your application as a resource (aka "offline bundle").  In this case Metro produces a bundle as part of building your application.  This is the normal scenario for a release build.  
-A basic bundle command looks something like this:  
+**2) Creating offline bundles for a release build**  
+The bundle can be packaged directly into your application as a resource (aka "offline bundle").  In this case Metro produces a bundle as part of building your application, and the bundle is loaded directly by the client code, ie there is no http server.  This is the normal scenario for a release build.  To produce a bundle, you invoke the CLI with the "bundle" command, which then invokes Metro to produce the bundle.  A basic bundle command looks something like this:  
 **npx react-native bundle --platform windows --entry-file index.js --bundle-output windows\myAwesomeApp\Bundle\index.windows.bundle --assets-dest windows\myAwesomeApp\Bundle**  
-TBD:  document the bundle parameters
+For more details on bundle parameters, see:  https://github.com/react-native-community/cli/blob/master/docs/commands.md#bundle  
 
-In addition a bundle can be loaded into a javascript engine running out-of-process.  TBD describe web debugging and also talk about turbo modules and the need to move to direct debugging.
+### Configuring Metro
+Metro is highly configurable.  For docs on the options, see:  https://facebook.github.io/metro/docs/configuration  
+
+Metro has a default configuration, unfortunately it's not documented, but see:  https://github.com/react-native-community/cli/blob/db6dc54479479c9f656bd6d777174223da9901f4/packages/cli/src/tools/loadMetroConfig.ts#L57  
+
+Apps can provide a custom metro config that typically adds to the default configuration.  For react-native-windows aps created by the CLI we provide a metro.config.js, see:  https://github.com/microsoft/react-native-windows/blob/19c35585d90df557ef6d4947daaee0a15cecc7be/vnext/local-cli/generator-windows/templates/metro.config.js#L7  
+
+
+
+### Debugging the JS  
+
 
 # Going in Deeper
-### Configuring Metro
-TBD point to default config, talk about metro.config.js
 
 ### Customization of metro configuration for react-native-windows
 To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
@@ -78,3 +91,6 @@ It may not be apparent how Metro determines what files to include in a bundle.  
 require/import details  
 inline requires  
 relative requires  
+
+**Haste map**
+
