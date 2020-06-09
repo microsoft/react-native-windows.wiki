@@ -29,7 +29,7 @@ When the client wants a bundle in this mode it makes an http request with a "bun
 http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
 Unfortunately the query parameters don't seem to be officially documented.  Here's what the parameters mean:  
 **platform**:  the native platform to build a bundle for (eg android/ios/windows)  
-**dev**: if true, turns on "dev" mode in the javascript code (like Debug mode for native code)  
+**dev**: if true, turns on "dev" mode in the javascript code (adds debugging stuff to the JS)  
 **hot**:  if true, turns on hot reload (?) which we don't actually use in react-native-windows (we use fast refresh)  
 **inlineSourceMap**:  if true, creates a source map inline with the bundle.  A source map is like a pdb file, it tells the debugger where in the original source file a javascript instruction in the bundle corresponds to.  
 **minify**:  if true, minifies the javascript  
@@ -49,7 +49,7 @@ Metro has a default configuration, unfortunately it's not documented, but see:  
 
 Apps can provide a custom metro config that typically adds to the default configuration.  For react-native-windows aps created by the CLI we provide a metro.config.js, see:  https://github.com/microsoft/react-native-windows/blob/19c35585d90df557ef6d4947daaee0a15cecc7be/vnext/local-cli/generator-windows/templates/metro.config.js#L7  
 
-
+It's worth calling out one of the most commonly used Resolver options, blackListRE.  This option tells Metro which files to ignore by putting them on a "blacklist".  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the resolver works in "Going Deeper" section below.  
 
 ### Debugging the JS  
 
@@ -85,8 +85,12 @@ Because of the custom install configuration described above, we changed Metro to
 ### Resolver Internals
 The Metro resolver has complex rules, and is where most bundling errors happen.  This section covers some of the internal details of the resolver.
 
-**What files are being resolved?**
-It may not be apparent how Metro determines what files to include in a bundle.  The short answer is Metro has smarts to pull in only the javascript and assets used by your app code.  It does this by generating a dependency graph, starting with the entry point to the app (typically, index.js in your app directory)
+**What files are being resolved?**  
+It may not be apparent how Metro determines what files to include in a bundle.  The short answer is Metro has smarts to pull in only the javascript and assets used by your app code.  From the docs:  
+
+"Metro needs to build a graph of all the modules that are required from the entry point. To find which file is required from another file Metro uses a resolver. In reality this stage happens in parallel with the transformation stage."  
+
+It does this by generating a dependency graph, starting with the entry point to the app (typically, index.js in your app directory)
 
 require/import details  
 inline requires  
