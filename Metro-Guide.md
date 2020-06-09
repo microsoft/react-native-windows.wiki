@@ -1,6 +1,6 @@
 1. [Overview](#overview)
 2. [The Basics](#the-basics)
-3. [Going Deeper](#going-deeper)
+3. [Going in Deeper](#going-in-deeper)
 
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.
