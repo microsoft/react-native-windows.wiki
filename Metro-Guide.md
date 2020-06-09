@@ -51,7 +51,7 @@ Metro has a default configuration, unfortunately it's not documented, but see:  
 
 Apps can provide a custom metro config that typically adds to the default configuration.  For react-native-windows aps created by the CLI we provide a metro.config.js, see:  https://github.com/microsoft/react-native-windows/blob/19c35585d90df557ef6d4947daaee0a15cecc7be/vnext/local-cli/generator-windows/templates/metro.config.js#L7  
 
-It's worth calling out one of the most commonly used Resolver options, blackListRE.  This option tells Metro which files to ignore by putting them on a "blacklist".  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the resolver works in "Going Deeper" section below.  
+It's worth calling out one of the most commonly used Resolver options, blacklistRE.  This option tells the Metro Resolver which files to ignore by putting them on a "blacklist".  Once blacklisted, the files are not seen at all by Metro, which can resolve a number of common bundling issues (see https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide).  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the Resolver works in "Going Deeper" section below.  
 
 ### Debugging the JS  
 Since react-native apps are largely javascript apps, developers often need to debug the javascript.  There are actually a lot of debugging tools out there for react-native, but this article will cover two basic ways of debugging just the javascript:  
