@@ -1,6 +1,7 @@
 1. [Overview](#overview)
 2. [The Basics](#the-basics)
-3. [Going in Deeper](#going-in-deeper)
+3. [Going in Deeper](#going-in-deeper)  
+a. [Debugging Metro](#debugging-metro)
 
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.  
@@ -134,6 +135,13 @@ Although Haste-style imports are no longer supported, Metro still uses some (pos
 The jist of it is this:  Metro does a crawl of the directories you point it at (mostly just your app directory and everything under it, minus what has been blacklisted by the blacklistRE prop), and builds a map of all the files it finds.  As files are being resolved, they are looked up in the haste map for efficiency.  Fortunately it is persisted to disk, in your %temp% directory, in a file that begins with haste-map-metro.  It's just a text file, and is sometimes useful to look at, particularly for debugging bundler errors - you can search the map for a given module by file name.  
 
 **Debugging the resolver**  
+To debug the resolver, first setup your debugger for [Debugging Metro](#debugging-metro).  If you're debugging a react-native-windows app, all file resolve requests will go through our custom resolver.  You can set a breakpoint here:  
+node_modules\@react-native-community\cli\build\tools\metroPlatformResolver.js  
+Also see:  
+https://github.com/react-native-community/cli/blob/db6dc54479479c9f656bd6d777174223da9901f4/packages/cli/src/tools/metroPlatformResolver.ts#L18  
+
+You can also set a breakpoint in Metro's resolver function here:  
+https://github.com/facebook/metro/blob/7814c2840c49c16788041284fd65df25aa997d8c/packages/metro-resolver/src/resolve.js#L35  
 
 ### Transformer internals  
 The transformer is responsible for transpiling JS into another form.  Some examples of transpiling:  
