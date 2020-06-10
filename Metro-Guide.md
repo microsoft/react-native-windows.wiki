@@ -118,8 +118,16 @@ The entry point of your app is specified by the --entry-point parameter to the b
 Assets are given some special treatment by Metro as these aren't javascript files and so go through different processing as a bundle is created.  The default metro config has a list of known file extensions to treat as assets.  See:  https://github.com/facebook/metro/blob/7674ca076e03483a17a37c31481807e2b67dea29/packages/metro-config/src/defaults/defaults.js#L15  
 In addition, you can add your own set of file extensions by starting metro with the -assetExts param, or by supplying an assetsExts as a resolver parameter in your metro.config.js.  
 
-Some folks may find the use of 'require' statements in react-native code confusing.  Indeed!  Metro supports both [CommonJS](https://en.wikipedia.org/wiki/CommonJS) as well as ES6 style imports.  Note that requires must use relative paths
+Some folks may find the use of 'require' statements in react-native code confusing.  Indeed!  Metro supports both [CommonJS](https://en.wikipedia.org/wiki/CommonJS) as well as ES6 style imports.  
 
+Note that requires must use relative paths, or package-relative paths, Haste-style requires are no longer supported.  For example:  
+require('foobar.js')   =>  Haste style, not allowed
+require('./foobar.js')  => relative path, allowed
+require('SomePackage/foobar.js') => package-relative path, allowed
 
-**Haste map**
+**Haste map**  
+Although Haste-style imports are no longer supported, Metro still uses some (possibly most?) of the original Haste module implementation.  A central piece of this is the "haste map" - a map of all the files Metro that are visible for bundling.  For a nice description of what this is, see:  https://github.com/facebook/jest/blob/a35b9cc686e542064d6622dd1886c13a509465f5/packages/jest-haste-map/src/index.ts#L136  
+The jist of it is this:  Metro does a crawl of the directories you point it at (mostly just your app directory and everything under it, minus what has been blacklisted by the blacklistRE prop), and builds a map of all the files it finds.  As files are being resolved, they are looked up in the haste map for efficiency.  Fortunately it is persisted to disk, in your %temp% directory, in a file that begins with haste-map-metro.  It's just a text file, and is sometimes useful to look at, particularly for debugging bundler errors - you can search the map for a given module by file name.  
 
+###Transformer internals  
+The transformer 
