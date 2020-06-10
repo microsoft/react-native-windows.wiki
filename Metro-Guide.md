@@ -25,7 +25,7 @@ A bundle can be served up by Metro at runtime to the client app via an http requ
 Serving up bundles is also part of how fast refresh does its magic.  When the javascript changes, Metro can produce a "patch" to the bundle and sends the patch to the app via another http request.  The client code is capable of applying this patch to its current bundle and reloading, including what changed, giving you that "fast refresh" experience - your app can keep going with changes, without a full re-launch.  
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
-**react-native run-windows**:  This starts Metro and also builds/launches your app  
+**npx react-native run-windows**:  This starts Metro and also builds/launches your app  
 **yarn start**:  This just starts Metro  
 
 Note that Metro is actually launched by the react-native CLI, which is a different npm package maintained by the react-native community.  See:  https://github.com/react-native-community/cli.  
@@ -110,15 +110,16 @@ Because of the custom install configuration described above, we changed Metro to
 The Metro resolver has complex rules, and is where most bundling errors happen.  This section covers some of the internal details of the resolver.
 
 **What files are being resolved?**  
-It may not be apparent how Metro determines what files to include in a bundle.  The short answer is Metro has smarts to pull in only the javascript and assets used by your app code.  From the docs:  
+It may not be apparent how Metro determines what files to include in a bundle.  The short answer is Metro has smarts to pull in only the javascript and assets used by your app code.  From the Metro docs:  
+_"Metro needs to build a graph of all the modules that are required from the entry point. To find which file is required from another file Metro uses a resolver. In reality this stage happens in parallel with the transformation stage."_  
 
-"Metro needs to build a graph of all the modules that are required from the entry point. To find which file is required from another file Metro uses a resolver. In reality this stage happens in parallel with the transformation stage."  
+The entry point of your app is specified by the --entry-point parameter to the bundle command, it's typically an index.js file at the root of your app directory.  From here, Metro crawls the dependency graph by doing a transitive closure over all the 'require' and 'import' statements it finds.  
 
-It does this by generating a dependency graph, starting with the entry point to the app (typically, index.js in your app directory)
+Assets are given some special treatment by Metro as these aren't javascript files and so go through different processing as a bundle is created.  The default metro config has a list of known file extensions to treat as assets.  See:  https://github.com/facebook/metro/blob/7674ca076e03483a17a37c31481807e2b67dea29/packages/metro-config/src/defaults/defaults.js#L15  
+In addition, you can add your own set of file extensions by starting metro with the -assetExts param, or by supplying an assetsExts as a resolver parameter in your metro.config.js.  
 
-require/import details  
-inline requires  
-relative requires  
+Some folks may find the use of 'require' statements in react-native code confusing.  Indeed!  Metro supports both [CommonJS](https://en.wikipedia.org/wiki/CommonJS) as well as ES6 style imports.  Note that requires must use relative paths
+
 
 **Haste map**
 
