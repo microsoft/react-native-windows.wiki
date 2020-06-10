@@ -1,9 +1,12 @@
 1. [Overview](#overview)
 2. [The Basics](#the-basics)  
 a. [Metro Overview](#metro-overview)  
-b. [Working With Bundles](#working-with-bundles)
+b. [Working With Bundles](#working-with-bundles)  
+c. [Configuring Metro](#configuring-metro)  
+d. [Debugging the JS](#debugging-the-js)  
 3. [Going in Deeper](#going-in-deeper)  
-a. [Debugging Metro](#debugging-metro)
+a. [Debugging Metro](#debugging-metro)  
+b. [Out-of-tree Platforms](#out-of-tree-platforms)
 
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.  
@@ -88,8 +91,8 @@ Also, be aware there are options in the developer menu that can turn these debug
 To debug the Metro code, I suggest using VS Code.  Follow the setup instructions here:  
 https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide#debugging-metro-errors  
 
-### Customization of metro configuration for react-native-windows
-To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
+### Out-of-tree Platforms
+Out-of-tree platforms require us to customize the metro configuration.  To understand this, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
 
 **What is an override and how does it work?**  
 react-native-windows is built on top of react-native and shares most of the react-native javascript code.  However, some of this code was written with only android/ios in mind and won't work on windows without some changes.  There are also cases where windows has functionality that hasn't made it back upstream yet.  This is where platform overrides come in.  It's expected that the out-of-tree platform may have to override portions of the javascript, this is done simply by making a platform-specific override file for a given javascript file.  Metro will use the override in place of the original file when creating bundles.  The overridden file has a naming convention of foo.platform.js, where platform is the name of the out-of-tree platform (eg windows).  For example, we override Alert.js with Alert.windows.js.
