@@ -1,6 +1,7 @@
 1. [Overview](#overview)
 2. [The Basics](#the-basics)  
-a. [Metro Overview](#metro-overview)
+a. [Metro Overview](#metro-overview)  
+b. [Working With Bundles](#working-with-bundles)
 3. [Going in Deeper](#going-in-deeper)  
 a. [Debugging Metro](#debugging-metro)
 
@@ -19,6 +20,7 @@ Metro is a node.js application and is invoked by the react-native CLI.
 
 Metro produces javascript "bundles".  What is a bundle?  Simply put, a bundle is just a large file containing the javascript code required to run the javascript portion of your react-native application, and assets needed by the javascript (eg images).  
 
+### Working With Bundles  
 Metro and apps work with bundles in several ways:  
 
 **1) Working with Metro/bundles during app development**  
