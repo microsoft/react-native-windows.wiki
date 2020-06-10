@@ -80,6 +80,10 @@ Also, be aware there are options in the developer menu that can turn these debug
 
 # Going in Deeper
 
+### Debugging Metro  
+To debug the Metro code, I suggest using VS Code.  Follow the setup instructions here:  
+https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide#debugging-metro-errors  
+
 ### Customization of metro configuration for react-native-windows
 To understand how we customize the metro configuration for react-native-windows, you must first understand an important detail of out-of-tree platforms:  _platform-specific javascript overrides_.  
 
@@ -128,6 +132,8 @@ Note that requires must use relative paths, or package-relative paths, Haste-sty
 **Haste map**  
 Although Haste-style imports are no longer supported, Metro still uses some (possibly most?) of the original Haste module implementation.  A central piece of this is the "haste map" - a map of all the files Metro that are visible for bundling.  For a nice description of what this is, see:  https://github.com/facebook/jest/blob/a35b9cc686e542064d6622dd1886c13a509465f5/packages/jest-haste-map/src/index.ts#L136  
 The jist of it is this:  Metro does a crawl of the directories you point it at (mostly just your app directory and everything under it, minus what has been blacklisted by the blacklistRE prop), and builds a map of all the files it finds.  As files are being resolved, they are looked up in the haste map for efficiency.  Fortunately it is persisted to disk, in your %temp% directory, in a file that begins with haste-map-metro.  It's just a text file, and is sometimes useful to look at, particularly for debugging bundler errors - you can search the map for a given module by file name.  
+
+**Debugging the resolver**  
 
 ### Transformer internals  
 The transformer is responsible for transpiling JS into another form.  Some examples of transpiling:  
