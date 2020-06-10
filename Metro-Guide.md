@@ -64,7 +64,7 @@ Metro has a default configuration, unfortunately it's not documented, but see:  
 
 Apps can provide a custom metro config that typically adds to the default configuration.  For react-native-windows aps created by the CLI we provide a metro.config.js, see:  https://github.com/microsoft/react-native-windows/blob/19c35585d90df557ef6d4947daaee0a15cecc7be/vnext/local-cli/generator-windows/templates/metro.config.js#L7  
 
-It's worth calling out one of the most commonly used Resolver options, **blacklistRE**.  This option tells the Metro Resolver which files to ignore by putting them on a "blacklist".  Once blacklisted, the files are not seen at all by Metro, which can resolve a number of common bundling issues (see https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide).  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the Resolver works in "Going Deeper" section below.  
+It's worth calling out one of the most commonly used Resolver options, **blacklistRE**.  This option tells the Metro Resolver which files to ignore by putting them on a "blacklist".  Once blacklisted, the files are not seen at all by Metro, which can resolve a number of common bundling issues (see https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide).  The property is an array of regular expressions to allow for things like the * wildcard character.  See more on how the Resolver works in [Going in Deeper](#going-in-deeper) section below.  
 
 ### Debugging the JS  
 Since react-native apps are largely javascript apps, developers often need to debug the javascript.  There are actually a lot of debugging tools out there for react-native, but this article will cover two basic ways of debugging just the javascript:  
@@ -139,7 +139,7 @@ Note that requires must use relative paths, or package-relative paths, Haste-sty
 `require('SomePackage/foobar.js')` => package-relative path, allowed  
 
 **Haste map**  
-Although Haste-style imports are no longer supported, Metro still uses some (possibly most?) of the original Haste module implementation.  A central piece of this is the "haste map" - a map of all the files Metro that are visible for bundling.  For a nice description of what this is, see:  https://github.com/facebook/jest/blob/a35b9cc686e542064d6622dd1886c13a509465f5/packages/jest-haste-map/src/index.ts#L136  
+Although Haste-style imports are no longer supported, Metro still uses some (possibly most?) of the original Haste module implementation.  A central piece of this is the "haste map" - a map of all the files that are visible to Metro for bundling.  For a nice description of what this is, see:  https://github.com/facebook/jest/blob/a35b9cc686e542064d6622dd1886c13a509465f5/packages/jest-haste-map/src/index.ts#L136  
 The jist of it is this:  Metro does a crawl of the directories you point it at (mostly just your app directory and everything under it, minus what has been blacklisted by the blacklistRE prop), and builds a map of all the files it finds.  As files are being resolved, they are looked up in the haste map for efficiency.  Fortunately it is persisted to disk, in your %temp% directory, in a file that begins with haste-map-metro.  It's just a text file, and is sometimes useful to look at, particularly for debugging bundler errors - you can search the map for a given module by file name.  
 
 **Debugging the resolver**  
@@ -153,7 +153,7 @@ https://github.com/facebook/metro/blob/7814c2840c49c16788041284fd65df25aa997d8c/
 
 ### Transformer internals  
 The transformer is responsible for transpiling JS into another form.  Some examples of transpiling:  
-* It is responsible for rewriting require's as inline code.  
+* It is responsible for rewriting require's as a function lookup.  
 * It also does something special to transform require's of assets (eg images).  
 
 The act of transformation largely involves running babel transforms.  For a super quick overview of babel, see:  
