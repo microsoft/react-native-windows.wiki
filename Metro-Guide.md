@@ -6,7 +6,9 @@ c. [Configuring Metro](#configuring-metro)
 d. [Debugging the JS](#debugging-the-js)  
 3. [Going in Deeper](#going-in-deeper)  
 a. [Debugging Metro](#debugging-metro)  
-b. [Out-of-tree Platforms](#out-of-tree-platforms)
+b. [Out-of-tree Platforms](#out-of-tree-platforms)  
+c. [Resolver Internals](#resolver-internals)  
+c. [Transformer Internals](#transformer-internals)  
 
 ### Overview
 In this article we will cover basics of how the Metro bundler works, how we have customized Metro for react-native-windows, and some internal details to help you find your way around.  
