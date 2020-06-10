@@ -1,5 +1,6 @@
 1. [Overview](#overview)
-2. [The Basics](#the-basics)
+2. [The Basics](#the-basics)  
+a. [Metro Overview](#metro-overview)
 3. [Going in Deeper](#going-in-deeper)  
 a. [Debugging Metro](#debugging-metro)
 
@@ -11,7 +12,7 @@ This article is written mostly for developers contributing to react-native-windo
 Also see:  https://github.com/microsoft/react-native-windows/wiki/Metro-Troubleshooting-Guide
 
 # The Basics
-### What is Metro and what are bundles?
+### Metro Overview
 Metro is a collection of tightly integrated npm packages, installed along with react-native.  See: https://facebook.github.io/metro/.  Although the docs are very light on details, I suggest reading them over if you plan on doing any development in the RNW repo.  Start here:  https://facebook.github.io/metro/docs/concepts
 
 Metro is a node.js application and is invoked by the react-native CLI.  
