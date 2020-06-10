@@ -35,10 +35,10 @@ Serving up bundles is also part of how fast refresh does its magic.  When the ja
 
 Of course, for Metro to serve up bundles, you need to first start the Metro server.  This can be done a couple ways:  
 **npx react-native run-windows**:  This starts Metro and also builds/launches your app  
-**yarn start**:  This just starts Metro  
+**yarn start**:  This just starts Metro.  You'll need to manually launch the app to connect.  
 
 Note that Metro is actually launched by the react-native CLI, which is a different npm package maintained by the react-native community.  See:  https://github.com/react-native-community/cli.  
-The start command has parameters that allow you to customize the server behavior.  For more details see: https://github.com/react-native-community/cli/blob/master/docs/commands.md#bundle  
+The start command has parameters that allow you to customize the server behavior.  For more details see: https://github.com/react-native-community/cli/blob/master/docs/commands.md#start  
 
 When the client wants a bundle in this mode it makes an http request with a "bundle URL", which is just an http request with query parameters.  A typical bundle URL looks something like this:  
 http://localhost:8081/index.bundle?platform=windows&dev=true&hot=false&inlineSourceMap=true  
