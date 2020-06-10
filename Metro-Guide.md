@@ -103,7 +103,7 @@ To give you an idea of the full ramifications of this, here's a picture of the d
 
 The important thing to notice is that all of the react-native javascript is actually installed to two locations.  When you build a bundle for windows, Metro will pick up all of react-native from within node_modules\react-native-windows (along with the windows overrides), NOT from within node_modules\react-native.  However, if you build a bundle for ios/android, Metro will fallback to the default behavior of picking up react-native from node_modules\react-native.  You might be wondering how this magic works!  If so read on.
 
-**Metro resolver magic**  
+**Out-of-tree platform redirection magic**  
 Because of the custom install configuration described above, we changed Metro to magically redirect files that normally live in node_modules\react-native over to node_modules\react-native-windows.  Note that this change will work for other out-of-tree platforms as well.  The jist of the change:  Metro has a central function for resolving every file in a bundle, and this can be overridden.  We introduced a custom function to take over the resolving.  When resolving files for a given out-of-tree platform, anything that begins with 'react-native' is redirected to that out-of-tree platform.  See:  https://github.com/react-native-community/cli/pull/1115
 
 ### Resolver Internals
@@ -118,16 +118,28 @@ The entry point of your app is specified by the --entry-point parameter to the b
 Assets are given some special treatment by Metro as these aren't javascript files and so go through different processing as a bundle is created.  The default metro config has a list of known file extensions to treat as assets.  See:  https://github.com/facebook/metro/blob/7674ca076e03483a17a37c31481807e2b67dea29/packages/metro-config/src/defaults/defaults.js#L15  
 In addition, you can add your own set of file extensions by starting metro with the -assetExts param, or by supplying an assetsExts as a resolver parameter in your metro.config.js.  
 
-Some folks may find the use of 'require' statements in react-native code confusing.  Indeed!  Metro supports both [CommonJS](https://en.wikipedia.org/wiki/CommonJS) as well as ES6 style imports.  
+You may find the use of 'require' statements in react-native code confusing.  Indeed!  Metro supports both [CommonJS](https://en.wikipedia.org/wiki/CommonJS) as well as ES6 style imports.  
 
 Note that requires must use relative paths, or package-relative paths, Haste-style requires are no longer supported.  For example:  
-require('foobar.js')   =>  Haste style, not allowed
-require('./foobar.js')  => relative path, allowed
-require('SomePackage/foobar.js') => package-relative path, allowed
+`require('foobar.js')`   =>  Haste style, not allowed  
+`require('./foobar.js')`  => relative path, allowed  
+`require('SomePackage/foobar.js')` => package-relative path, allowed  
 
 **Haste map**  
 Although Haste-style imports are no longer supported, Metro still uses some (possibly most?) of the original Haste module implementation.  A central piece of this is the "haste map" - a map of all the files Metro that are visible for bundling.  For a nice description of what this is, see:  https://github.com/facebook/jest/blob/a35b9cc686e542064d6622dd1886c13a509465f5/packages/jest-haste-map/src/index.ts#L136  
 The jist of it is this:  Metro does a crawl of the directories you point it at (mostly just your app directory and everything under it, minus what has been blacklisted by the blacklistRE prop), and builds a map of all the files it finds.  As files are being resolved, they are looked up in the haste map for efficiency.  Fortunately it is persisted to disk, in your %temp% directory, in a file that begins with haste-map-metro.  It's just a text file, and is sometimes useful to look at, particularly for debugging bundler errors - you can search the map for a given module by file name.  
 
-###Transformer internals  
-The transformer 
+### Transformer internals  
+The transformer is responsible for transpiling JS into another form.  Some examples of transpiling:  
+* It is responsible for rewriting require's as inline code.  
+* It also does something special to transform require's of assets (eg images).  
+
+The act of transformation largely involves running babel transforms.  For a super quick overview of babel, see:  
+https://github.com/babel/babel/blob/master/packages/README.md  
+
+Which babel transforms are run are determined by the config.  For react-native, a preset config of transformers are used, see:  
+https://www.npmjs.com/package/metro-react-native-babel-preset  
+
+One of the more important transforms we use is babel-plugin-transform-modules-commonjs, which converts ES6 exports to CommonJS format.  See:  
+https://babeljs.io/docs/en/babel-plugin-transform-modules-commonjs  
+
