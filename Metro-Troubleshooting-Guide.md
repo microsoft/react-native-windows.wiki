@@ -9,7 +9,8 @@ The aka.ms link will show up in the RedBox UX.
 ## Common errors and solutions
 
 1.  SHA-1 for file _filename_ (_resolvedPath_) is not computed
-    - RNW devs: Make sure you've run `yarn` and `yarn build` if you've recently pulled the branch
+    - RNW devs: Make sure you've run `yarn` and `yarn build` if you've recently pulled the branch.
+    - Make sure your project's `react-native.config.js` points to the right `reactNativeDirectory`.
 
 ## Metro internals
 For more details on Metro, see https://github.com/microsoft/react-native-windows/wiki/Metro-Guide
