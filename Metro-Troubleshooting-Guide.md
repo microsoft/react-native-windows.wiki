@@ -2,6 +2,9 @@
 2. [Metro internals](#metro-internals)
 3. [Debugging Metro errors](#debugging-metro-errors)
 
+## Important
+This page is linked to from http://aka.ms/RNWTroubleshootMetro. If you rename this page you need to update the link.
+
 ## Common errors and solutions
 
 1.  SHA-1 for file _filename_ (_resolvedPath_) is not computed
