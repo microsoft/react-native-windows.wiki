@@ -4,6 +4,7 @@
 
 ## Important
 This page is linked to from http://aka.ms/RNWTroubleshootMetro. If you rename this page you need to update the link.
+The aka.ms link will show up in the RedBox UX.
 
 ## Common errors and solutions
 
