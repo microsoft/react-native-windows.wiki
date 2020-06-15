@@ -1,5 +1,3 @@
-# Branching, Versioning, and Release Process of React Native Windows
-
 Consumption of React Native Windows has not always been a pleasant experience. Consumers frequently experience undocumented breaking changes, trading regressions based on build, and the inability to use currently supported versions of React Native.
 
 Engineers on RNW have faced their own set of issues such as painful integration with stock React Native (upstream) and high costs of breaking changes.
