@@ -58,5 +58,8 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
   - These will be closed after 14 days.
   - On any activity [no-recent-activity](https://github.com/microsoft/react-native-windows/labels/no-recent-activity) is removed
 - Issues labeled [duplicate](https://github.com/microsoft/react-native-windows/labels/duplicate) with no activity in 1 day receive a message and are closed.
+- Issues labeled [Needs: Environment Info](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Environment+Info%22) will get a response with steps for how  to add environment information and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback).
+- Issues labeled [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+) will get a response with information on version compatibility and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback).
+- Issues labeled [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-windows/labels/Resolution%3A%20For%20StackOverflow) will get a response with a redirection link and will be closed.
 - PRs labeled [AutoMerge](https://github.com/microsoft/react-native-windows/labels/AutoMerge) will be merged if all checks are met (minimum 60 minutes opened, squash merge, deletes branch).
 - PRs are automatically labeled [vnext](https://github.com/microsoft/react-native-windows/labels/vnext) or [.NET](https://github.com/microsoft/react-native-windows/labels/.NET) depending on where the change is made.
