@@ -19,6 +19,15 @@ See #4946
 
 > **Note:** that yarn does a copy of all the files under vnext to install react-native-windows. Unlike when the package has been published, this will include all the native built files which would normally be excluded by npmignore. You should delete the build, target and packages folder from vnext.  Otherwise the command will have to copy GBs of data to install react-native-windows from your local path
 
+# A Faster way to test the CLI:
+While the above may be the safest way, it is also the slowest as per the note. It will copy all files in your vnext folder over to your node_modules folder of the test project. If you have a bunch of flavors build this can add up. I had about 29gigs of outputs. This made it extremely slow to copy each time. It will also create a unique copy in the yarn cache folder potentially causing your disk to run out of space, as running this 20 times requires ~600gigs. There is now an alternative way to 'link' in the package from your enlistment folder. This has the added benefit that changes to other files in the package like in the `PropertySheets` folder are immediately visible and don't require rerunning the project init to pick up.
+1. Navigate to the `<root>/vnext` folder in your repo
+1. Run `yarn link`
+   > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
+1. `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js --version 0.0.0 --useDevMode` and any other options
+   > The version doesn't matter in this case as the version in `<root>/venxt/package.json` will be used. and `--useDevMode` indicates to link the package from the previous step
+
+
 # How to debug other CLI commands:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
 ```js
