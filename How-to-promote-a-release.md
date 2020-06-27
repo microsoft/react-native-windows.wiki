@@ -11,7 +11,7 @@ Find a commit corresponding to a published nightly build. These commits have a m
 Check out this build locally. E.g. `git checkout c9f39b4`
 
 ### 2. Create a stable branch with new configuration
-Run `node packages/scripts/promoteRelease.js --release preview --rnVersion 0.xx`
+Run `yarn promote-release --release preview --rnVersion 0.xx`
 
 This script will locally create a stable branch and update various configuration files and manifests in the repo to work correctly with the stable branch. After running the tool, a new `0.xx-stable` branch should be locally checked out with changes committed.
 
@@ -34,7 +34,7 @@ Once ready, push your local branch directly to the `microsoft/react-native` repo
 ### 1. Move the current latest release to legacy
 To prevent older branches from being published as `latest` we need to change the tag they publish as. To do that:
 1. Check out the current branch for `latest` (the one before preview)
-2. run `node packages/scripts/promoteRelease.js --release legacy --rnVersion 0.xx`
+2. run `yarn promote-release --release legacy --rnVersion 0.xx`
 3. Create a PR with the generated commits to the `latest` branch
 
 ### 2. Check out the preview branch
@@ -45,5 +45,5 @@ Ensure there are no pending changes to be published (changefiles in the changes 
 Same as above, we want to do a final check to see if there are any issues that may have slipped in.
 
 ### 4. Update configurations to release as `latest`
-1. Run `node packages/scripts/promoteRelease.js --release latest --rnVersion 0.xx`
+1. Run `yarn promote-release --release latest --rnVersion 0.xx`
 2. Create a PR with the results
