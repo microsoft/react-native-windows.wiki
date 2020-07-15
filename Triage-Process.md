@@ -1,3 +1,14 @@
+# Goals
+
+What are our goals for triaging incoming issues?
+
+1) Groom a backlog of actionable issues
+2) Engage with the community and respond to feedback
+3) Make connections between efforts/engineers
+4) Grow knowledge that spans the entire product (bring teams together) and related products (macOS etc.)
+
+We also do our best to align with [issue management practices](https://github.com/facebook/react-native/wiki/Triaging-GitHub-Issues) from Facebook's react-native repo (and we participate in both) so that people have a consistent experience moving between RN and RNW.
+
 # Assignee
 
 If an issue is assigned to someone it is assumed that that person is currently working on that issue, they plan to in the next couple weeks, or they have the next "action" on that issue.
