@@ -27,6 +27,27 @@ While the above may be the safest way, it is also the slowest as per the note. I
 1. `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js --version 0.0.0 --useDevMode` and any other options
    > The version doesn't matter in this case as the version in `<root>/venxt/package.json` will be used. and `--useDevMode` indicates to link the package from the previous step
 
+### Metro bundler errors when running app
+When you run the app you will run into metro bundler errors like:
+```
+error: Error: Unable to resolve module `./Libraries/Components/AccessibilityInfo/AccessibilityInfo` from `node_modules\react-native\index.js`: ./Libraries/Components/AccessibilityInfo/AccessibilityInfo could not be found within the project.
+```
+The root cause is that Metro bundler unfortunatley has issues with SymLinks. See the [#1 issue on metro](https://github.com/facebook/metro/issues/1).
+The workaround is to update your metro.config.js. Issue #5605 tracks adding this automatically...
+
+> The following example assumes your react-native-window repo is in `d:\rnw`
+```diff
++ const rnwPath = path.resolve(d:/rnw/vnext');
++ const rnwModulesPath = path.resolve(rnwPath, '../node_modules');
+
+  module.exports = {
++   watchFolders: [rnwPath, rnwModulesPath],
+    resolver: {
++     extraNodeModules: {
++       // Redirect metro to rnwPath instead of node_modules/react-native-windows, since metro doesn't like symlinks
++       'react-native-windows': rnwPath,
++     },
+```
 
 # How to debug other CLI commands:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
