@@ -61,17 +61,14 @@ Engineers can request backporting a change by adding the **â€œRequest Backportâ€
 
 **Phase 1 (First two weeks into preview)**
 - All changes will be accepted for backport
-- Changes will be automatically backported given there are no nontrivial merge conflicts
 - Breaking changes are allowed, but discouraged
 
 **Phase 2 (Rest of preview)**
 - Changes will go through a triage process which becomes increasingly strict
 - Only changes critical to customer scenarios will be accepted
-- Changes are still automatically backported if accepted during triage
 - Breaking changes may still be allowed depending on severity
 
 **Stable Releases**
-- Engineers must manually backport their change
 - Triage increases in strictness
 - Breaking changes may only be made to APIs clearly documented as experimental
 
