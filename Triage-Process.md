@@ -22,9 +22,12 @@ To find issues assigned to you across all your github repros you can visit [here
 For every issue labeled [Needs Triage](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Triage+%3Amag%3A%22) we apply this process:
 
 1. Is the issue unclear?
-    - Need fundamental information?
+    - Didn't specify version/environment information? [Needs: Environment Info](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Environment+Info%22)
+    - On an older version? [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+)
+    - A general Windows question? [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-windows/labels/Resolution%3A%20For%20StackOverflow) (this will close the issue)
+    - Need other fundamental information?
       - @ mention the author and ask clarifying questions
-        - Add [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback) label (these will return as [Needs: Attention](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Attention%20%3Awave%3A))
+      - Add [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback) label (these will return as [Needs: Attention](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Attention%20%3Awave%3A))
     - Needs clarification? [needs PM design](https://github.com/microsoft/react-native-windows/labels/needs%20PM%20design)
     - Needs design work? [needs dev design](https://github.com/microsoft/react-native-windows/labels/needs%20dev%20design)
 2. Labels
@@ -69,7 +72,6 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 - Issues without activity for 7 days with [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback) (or PRs with 'Changes Requested') receive a warning and are labeled [no-recent-activity](https://github.com/microsoft/react-native-windows/labels/no-recent-activity).
   - These will be closed after 14 days.
   - On any activity [no-recent-activity](https://github.com/microsoft/react-native-windows/labels/no-recent-activity) is removed
-- Issues labeled [duplicate](https://github.com/microsoft/react-native-windows/labels/duplicate) with no activity in 1 day receive a message and are closed.
 - Issues labeled [Needs: Environment Info](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Environment+Info%22) will get a response with steps for how  to add environment information and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback).
 - Issues labeled [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+) will get a response with information on version compatibility and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback).
 - Issues labeled [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-windows/labels/Resolution%3A%20For%20StackOverflow) will get a response with a redirection link and will be closed.
