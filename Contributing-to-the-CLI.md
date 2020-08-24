@@ -24,8 +24,7 @@ While the above may be the safest way, it is also the slowest as per the note. I
 1. Navigate to the `<root>/vnext` folder in your repo
 1. Run `yarn link`
    > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
-1. `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js --version 0.0.0 --useDevMode` and any other options
-   > The version doesn't matter in this case as the version in `<root>/venxt/package.json` will be used. and `--useDevMode` indicates to link the package from the previous step
+1. `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js --useDevMode` and any other options
 
 ### Metro bundler errors when running app
 When you run the app you will run into metro bundler errors like:
