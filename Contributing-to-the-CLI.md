@@ -48,6 +48,117 @@ The workaround is to update your metro.config.js. Issue #5605 tracks adding this
 +     },
 ```
 
+# Testing `react-native-windows-init` E2E with only local CLI bits
+
+Starting in 0.63 the functionality of the CLI was divided into different packages. When you run `npx react-native-windows-init`, by default all of the right packages get downloaded from npm. However, if you're making changes to one or more parts of the "new project" flow locally in your repo, it's important to make sure that *only* your local packages get used, not the ones from npm. Here are step-by-step examples on how to create a new project ensuring it's really using just your repo's files.
+
+First, let's assume your local repo is `d:\rnw` and you've already committed your changes locally.
+
+## 0. Clean up your local repo
+
+1. Start with a "clean" repo, ie. only files that are checked-in + a fresh JS build:
+  > ```cmd
+  > cd d:\rnw
+  > git clean -f -d -e node_modules/ -x
+  > yarn install && yarn build
+  > ```
+2. Set up `yarn link` for the following packages (plus any others you've modified):
+  > ```cmd
+  > cd d:\rnw\vnext
+  > yarn link
+  > cd d:\rnw\packages\react-native-windows-init
+  > yarn link
+  > cd d:\rnw\packages\@react-native-windows\cli
+  > yarn link
+  > ```
+
+Now let's create a new React Native project.
+
+## Example 1: An app named "testapp"
+
+### 1. Create the initial project
+
+Replace `<version>` below with the `react-native` version your local repo is using `d:\rnw\vnext\package.json`.
+
+```cmd
+cd c:\code
+npx react-native init testapp --version <version>
+cd c:\code\testapp
+git init . && git add . && git commit -m "new project"
+```
+
+Note: The `git` steps are optional, but very useful later for being able to compare changes once we run `react-native-windows-init`.
+
+### 2. Link the local dependencies to the packages you linked earlier:
+
+```cmd
+cd c:\code\testapp
+yarn link "react-native-windows"
+yarn link "react-native-windows-init"
+yarn link "@react-native-windows/cli"
+```
+
+### 3. Run your local `react-native-windows-init` to create the windows project
+
+```cmd
+cd c:\code\testapp
+node node_modules\react-native-windows-init\bin.js --overwrite --verbose --version file:d:\rnw\vnext
+```
+
+### 4. Run your local `react-native run-windows` to build the windows project
+
+```cmd
+cd c:\code\testapp
+npx --no-install react-native run-windows --logging
+```
+
+## Example 2: A library named "testlib" 
+
+### 1. Create the initial project
+
+```cmd
+cd c:\code
+npx create-react-native-module --module-name "testlib" testlib
+cd c:\code\testlib
+git init . && git add . && git commit -m "new project"
+```
+
+Note: The `git` steps are optional, but very useful later for being able to compare changes once we run `react-native-windows-init`.
+
+## 2. Update lib's dependencies
+
+When using `create-react-native-module`, the project it creates targets older versions of react native, so you'll need to upgrade it before continuing. Replace `<react-version>` and `<react-native-version>` with the `react` and `react-native` versions your local repo is using in `d:\rnw\vnext\package.json`.
+
+```cmd
+cd c:\code\testlib
+yarn install
+yarn upgrade react@<react-version> --dev
+yarn upgrade react-native@<react-native-version> --dev
+```
+
+### 3. Link the local dependencies to the packages you linked earlier:
+
+```cmd
+cd c:\code\testlib
+yarn link "react-native-windows"
+yarn link "react-native-windows-init"
+yarn link "@react-native-windows/cli"
+```
+
+### 4. Run your local `react-native-windows-init` to create the windows project
+
+```cmd
+cd c:\code\testlib
+node node_modules\react-native-windows-init\bin.js --overwrite --verbose --version file:d:\rnw\vnext
+```
+
+### 5. Run your local `react-native run-windows` to build the windows project
+
+```cmd
+cd c:\code\testlib
+npx react-native run-windows --no-packager --no-launch --no-deploy --logging --no-autolink
+```
+
 # How to debug other CLI commands:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
 ```js
