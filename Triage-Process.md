@@ -31,8 +31,10 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
     - Needs clarification? [needs PM design](https://github.com/microsoft/react-native-windows/labels/needs%20PM%20design)
     - Needs design work? [needs dev design](https://github.com/microsoft/react-native-windows/labels/needs%20dev%20design)
 2. Labels
+    - What is the category of issue?
+      - [bug](https://github.com/microsoft/react-native-windows/labels/bug) | [enhancement](https://github.com/microsoft/react-native-windows/labels/enhancement) | [question](https://github.com/microsoft/react-native-windows/labels/question)
+      - Failing to assign one of these will trigger the [Invalid Triage](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+is%3Aissue+label%3A%22Invalid+Triage%22) condition
     - Assign at least one Area (e.g. [Area: Animation](https://github.com/microsoft/react-native-windows/labels/Area%3A%20Animation))
-      - [bug](https://github.com/microsoft/react-native-windows/labels/bug) | [proposal](https://github.com/microsoft/react-native-windows/labels/Proposal) | [question](https://github.com/microsoft/react-native-windows/labels/question)
     - Is this a partner request? [Partner: AppConsult](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20AppConsult), [Partner: Office](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Office), [Partner: Stream](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Stream), [Partner: Xbox](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Xbox), or [Partner: 3P](https://github.com/microsoft/react-native-windows/labels/Partner%3A%203P) (for all others)
     - Priority:
 	  - High (required for current milestone)? [must-fix](https://github.com/microsoft/react-native-windows/labels/must-have)
@@ -50,6 +52,7 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 	   - [help wanted](https://github.com/microsoft/react-native-windows/labels/help%20wanted)
 3. Milestone
     - All triaged issues should be assigned a milestone. If the work is not scheduled then assign the [Backlog](https://github.com/microsoft/react-native-windows/milestone/21) milestone.
+    - Failing to assign a milestone will trigger the [Invalid Triage](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+is%3Aissue+label%3A%22Invalid+Triage%22) condition
 4. Project
     - Assign to a project board if appropriate (grouped set of related work)
 5. Assign
