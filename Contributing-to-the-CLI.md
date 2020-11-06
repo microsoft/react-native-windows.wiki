@@ -26,27 +26,6 @@ While the above may be the safest way, it is also the slowest as per the note. I
    > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
 1. `node <root>\packages\react-native-windows-init\lib-commonjs\Cli.js --useDevMode` and any other options
 
-### Metro bundler errors when running app
-When you run the app you will run into metro bundler errors like:
-```
-error: Error: Unable to resolve module `./Libraries/Components/AccessibilityInfo/AccessibilityInfo` from `node_modules\react-native\index.js`: ./Libraries/Components/AccessibilityInfo/AccessibilityInfo could not be found within the project.
-```
-The root cause is that Metro bundler unfortunatley has issues with SymLinks. See the [#1 issue on metro](https://github.com/facebook/metro/issues/1).
-The workaround is to update your metro.config.js. Issue #5605 tracks adding this automatically...
-
-> The following example assumes your react-native-window repo is in `d:\rnw`
-```diff
-+ const rnwPath = path.resolve(d:/rnw/vnext');
-+ const rnwModulesPath = path.resolve(rnwPath, '../node_modules');
-
-  module.exports = {
-+   watchFolders: [rnwPath, rnwModulesPath],
-    resolver: {
-+     extraNodeModules: {
-+       // Redirect metro to rnwPath instead of node_modules/react-native-windows, since metro doesn't like symlinks
-+       'react-native-windows': rnwPath,
-+     },
-```
 
 # Testing `react-native-windows-init` E2E with only local CLI bits
 
