@@ -19,9 +19,11 @@ Here are the available features that will be surfaced by the doc generator tool:
 * For every type (class, struct, enum, delegate), the tool will produce a single markdown file with all its members in a way that is consumable by Docusaurus (which the samples repo uses).
 * It uses the text supplied to `doc_string` and `doc_default` and adds it as the description of the type or API.
 * Every time a type is mentioned (e.g. when we display the type of a property, a return type of a method or the types of the params, etc.) it will produce a clickable link that will take you to either the corresponding markdown page if the type is in the same namespace, or to the docs.microsoft.com page for the type (if it is a `Windows.*` or `Microsoft.*` type).
-* Displays Experimental / Deprecated notices
+* Displays Experimental / Deprecated notices. To enable outputting experimental APIs, pass `/experimental` in the command line.
 * Every class will list any non-trivial interfaces that it implements (and link to it)
 * Tracks back-references to each type. This way people can figure out "if I wanted to use this type, what other types have APIs that reference it?", and they can better understand e.g. how to get an instance of this type by using other APIs.
+* Creates an additional page that links to all the types it crawled. In the samples repo API page, the sidebar only lists a few APIs plus the **Full reference** page for access to the full set of APIs.
+
 
 ## Usage
 The doc generation tool will produce both markdown files (one per type) as well as an IntelliSense XML that can be added to the NuGet package. 
@@ -32,6 +34,18 @@ C++ code won't get the doc comments right now but @asklar has work underway to s
 2) Have cppwinrt produce XML docs in the projected code that is seeded from the custom attributes
 3) move the RNW code to use the now-standardized custom attributes instead of doc_string.
 
+## Screenshots
+Regular page
+![](https://user-images.githubusercontent.com/22989529/99882393-f6496b80-2bd4-11eb-8666-882a8dab2039.png)
+
+Deprecation notice
+![](https://user-images.githubusercontent.com/22989529/99880909-30157480-2bcb-11eb-9110-6674af943af1.png)
+
+Full reference page
+![](https://user-images.githubusercontent.com/22989529/99880925-4c191600-2bcb-11eb-9ddd-6493eedae157.png)
+
+Back-references
+![](https://user-images.githubusercontent.com/22989529/100030188-cacaaa80-2da7-11eb-9ad8-169ac13c5dd9.png)
 
 # C++ APIs 
 The most commonly used C++ APIs we have used outside of the RNW repo are macros used by native module implementers, like `REACT_MODULE`. These are currently only documented as part of the [Usage docs](#usage-docs)
