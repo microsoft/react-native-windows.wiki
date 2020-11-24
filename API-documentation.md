@@ -33,10 +33,13 @@ C++ code won't get the doc comments right now but @asklar has work underway to s
 3) move the RNW code to use the now-standardized custom attributes instead of doc_string.
 
 
+# C++ APIs 
+The most commonly used C++ APIs we have used outside of the RNW repo are macros used by native module implementers, like `REACT_MODULE`. These are currently only documented as part of the [Usage docs](#usage-docs)
 
 # APIs in `Microsoft.ReactNative.Managed`
 
 These APIs provide a more convenient, idiomatic C# access to the *React Native for Windows* WinRT APIs in `Microsoft.ReactNative`. Since the code is written in C#, the APIs can be documented using [XML comments](https://docs.microsoft.com/dotnet/csharp/codedoc).
+The managed attributes like [ReactModule] live in this namespace. They are leveraged by `Microsoft.ReactNative.Managed.CodeGen` to generate code-behind that deals with registering native modules.
 
 # Windows-only React Native JavaScript/TypeScript APIs
 These are hand-written, though with some work they could be generated. They live in the samples repo.
