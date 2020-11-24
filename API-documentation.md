@@ -21,6 +21,9 @@ You can use a special syntax to cross-link to a type or property/method within a
 - `@MyLinkedType.MyProperty` will link to the `MyProperty` anchor in the `MyLinkedType` page.
 - `@.MyProperty` will link to the `MyProperty` anchor in the current page.
 
+**Note**: when adding code samples, ensure that `//` comments are instead replaced with `/-/`. This is because MIDL first calls the C preprocessor which will strip comments before MIDL gets a chance to interpret them as part of a string.
+
+
 ## Features
 * For every type (class, struct, enum, delegate), the tool will produce a single markdown file with all its members in a way that is consumable by Docusaurus (which the samples repo uses).
 * It uses the text supplied to `doc_string` and `doc_default` and adds it as the description of the type or API.
@@ -30,6 +33,9 @@ You can use a special syntax to cross-link to a type or property/method within a
 * Tracks back-references to each type. This way people can figure out "if I wanted to use this type, what other types have APIs that reference it?", and they can better understand e.g. how to get an instance of this type by using other APIs.
 * Creates an additional page that links to all the types it crawled. In the samples repo API page, the sidebar only lists a few APIs plus the **Full reference** page for access to the full set of APIs.
 
+The XML generation uses the same metadata:
+* Produces an IntelliSense XML with a `<summary>` section based on the doc_string
+* If it encounters code blocks (` ``` `), it will add them as a `<example><code>...` section.
 
 ## Usage
 The doc generation tool will produce both markdown files (one per type) as well as an IntelliSense XML that can be added to the NuGet package. 
