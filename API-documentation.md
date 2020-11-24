@@ -9,11 +9,17 @@ To add/change one of these APIs' documentation
 3) pass it through the doc generator tool (`winmd2markdown`) to produce the markdown files and IntelliSense XML
 4) check the produced markdown files into the react-native-windows-samples repo
 
-Here are the available features that will be surfaced by the doc generator tool:
+## Syntax
+Here are the available syntax features that will be surfaced by the doc generator tool:
 - `[doc_string("my string")]` will add a description string. This gets compiled unconditionally into the WinMD file, so since we want to limit the size of our binaries, we have a `DOC_STRING` macro that compiles to no-op on Release builds, and adds the attribute in Debug. As a result, only Debug builds should be used to auto-generate the markdown docs.
 - `[doc_default("the_default_value")]` can be applied to properties to document their default value
 - `[experimental]` will mark the API or type as experimental. You will get build warnings for any API/types that are _not_ marked experimental but reference an experimental API/types.
 - `[deprecated("This is deprecated, use something else", deprecate, version_number)]` will mark the API as deprecated and store the message. 
+
+You can use a special syntax to cross-link to a type or property/method within a type, inside of a doc_string / deprecated string:
+- `@MyLinkedType` will link to the page for `MyLinkedType`.
+- `@MyLinkedType.MyProperty` will link to the `MyProperty` anchor in the `MyLinkedType` page.
+- `@.MyProperty` will link to the `MyProperty` anchor in the current page.
 
 ## Features
 * For every type (class, struct, enum, delegate), the tool will produce a single markdown file with all its members in a way that is consumable by Docusaurus (which the samples repo uses).
