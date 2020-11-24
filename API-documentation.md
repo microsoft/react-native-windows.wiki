@@ -34,7 +34,7 @@ You can use a special syntax to cross-link to a type or property/method within a
 * Creates an additional page that links to all the types it crawled. In the samples repo API page, the sidebar only lists a few APIs plus the **Full reference** page for access to the full set of APIs.
 
 The XML generation uses the same metadata:
-* Produces an IntelliSense XML with a `<summary>` section based on the doc_string
+* Produces an IntelliSense XML with a `<summary>` section based on the `doc_string`
 * If it encounters code blocks (` ``` `), it will add them as a `<example><code>...` section.
 
 ## Usage
