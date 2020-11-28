@@ -2,9 +2,7 @@
 
 ### 1. Choose the build to promote
 
-Find a commit corresponding to a published nightly build. These commits have a message starting with "applying package updates", such as this one:
-
-> ⚠ *Once react-native-windows catches up to Facebok master, this build chosen must use the matching version of react-native Facebook selected as the base of their stable branch.*
+Find a commit corresponding to a published nightly build. These commits have a message starting with "applying package updates", such as this one. This build should use a version of react-native close to the one chosen as the basis of the stable branch of RN core.
 
 ![image](https://user-images.githubusercontent.com/835219/84863680-2ab76b00-b02a-11ea-834a-80d72828be4d.png)
 
@@ -20,14 +18,19 @@ At this point the branch is still depending on a nightly build of react-native. 
 
 ![image](https://user-images.githubusercontent.com/835219/84867127-8df7cc00-b02f-11ea-8956-fafa4e54a6de.png)
 
-After updating, do a `yarn install` to regenerate the lockfile and commit the resulting change.
+This step can be automated by using `integrate-rn`, such as by running `yarn integrate-rn 0.64.0-rc.1`.
 
-### 4. Perform manual validation
+Once we are using a stable `react-native` build, we should update `react-native` peer dependencies for `react-native-windows` and `@office-iss/react-native-win32` to allow a range (start with `^`) instead of requiring a fixed version.
+
+### 4. Perform PR validation
+Push your results to the `microsoft/react-native` repo as a temporary branch (e.g. `nickg-0.64-test`). Manually run the PR pipeline against that branch to detect any issues. It is expected that the "Check for change files" step will fail for manually triggered runs, and any missed test coverage should be run locally.
+> ⚠ *Make sure your temporary branch doesn't match the wildcard `*-stable`*
+
+### 5. Perform manual validation
 Manual validation should be performed before publishing the build to ensure there aren't any showstopper issues. The validation performed is outside the scope of this document.
 
-### 5. Push the build
-Once ready, push your local branch directly to the `microsoft/react-native` repo. E.g. `git push origin 0.63-stable`. This will immediately kick off a job to publish the new build.
-> ⚠ *Your build will not go through CI validation before publishing. Be sure to perform any needed validation locally (e.g. if going from nightly to RC added any changes)*
+### 6. Push the build
+Once ready, push your local branch directly to the `microsoft/react-native` repo. E.g. `git push origin 0.63-stable`. The publish pipeline can now be manually scheduled to run for the release.
 
 ## Promoting a Preview to Latest
 
