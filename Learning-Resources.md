@@ -10,6 +10,8 @@
 
 # ReactNative
 - ReactNative [official documentation](https://reactnative.dev/docs/getting-started.html)
+- [ReactNative for Windows Website](https://microsoft.github.io/react-native-windows/)
+- [React Native Gallery](https://github.com/microsoft/react-native-gallery) - Gallery app which displays selection of React Native components with Windows support
 - [Brown Bag Introduction to RN](https://msit.microsoftstream.com/video/d5f7b7b8-46d0-483a-b8f7-bd975c0ed4ae)
 - [React Native Fundamentals (plurasight)](https://app.pluralsight.com/library/courses/react-native-fundamentals/table-of-contents)
 - [Brown Bag on node module and yarn workspaces](https://msit.microsoftstream.com/video/cea19732-e544-4a95-a0ca-f974894e7b17) - Gives an introduction into the infrastructure of dependency installation for React Native
