@@ -29,6 +29,8 @@ Push your results to the `microsoft/react-native` repo as a temporary branch (e.
 ### 5. Perform manual validation
 Manual validation should be performed before publishing the build to ensure there aren't any showstopper issues. The validation performed is outside the scope of this document.
 
+[Details here](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
+
 ### 6. Push the build
 Once ready, push your local branch directly to the `microsoft/react-native` repo. E.g. `git push origin 0.63-stable`. The publish pipeline can now be manually scheduled to run for the release.
 
