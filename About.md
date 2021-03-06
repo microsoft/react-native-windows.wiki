@@ -22,6 +22,7 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Yichen | [hansenyy](http://www.github.com/hansenyy) | Office (Khalef's team) |
 | Khalef | [khalef1](http://www.github.com/khalef1) | Office |
 | Chris | [chrisglein](http://www.github.com/chrisglein) | Windows |
+| Agne | [AgneLukoseviciute](https://github.com/AgneLukoseviciute) | Windows (Chris' team) |
 | Alexander | [asklar](http://www.github.com/asklar) | Windows (Chris' team) |
 | Igor | [rectified95](http://www.github.com/rectified95) | Windows (Chris' team) |
 | Jon | [jonthysell](http://www.github.com/jonthysell) | Windows (Chris' team) |
