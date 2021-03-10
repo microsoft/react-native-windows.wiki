@@ -18,7 +18,7 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Nick | [NickGerleman](http://www.github.com/NickGerleman) | Office (Khalef's team) |
 | Nikolai | [NikoAri](http://www.github.com/NikoAri) | Office (Khalef's team) |
 | Tudor | [tudorms](http://www.github.com/tudorms) | Office (Khalef's team) |
-| Vladimir | [vmoroz](http://www.github.com/vmoroz) | Office (Khalef Hosany) |
+| Vladimir | [vmoroz](http://www.github.com/vmoroz) | Office (Khalef's team) |
 | Yichen | [hansenyy](http://www.github.com/hansenyy) | Office (Khalef's team) |
 | Khalef | [khalef1](http://www.github.com/khalef1) | Office |
 | Chris | [chrisglein](http://www.github.com/chrisglein) | Windows |
