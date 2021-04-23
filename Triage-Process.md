@@ -21,6 +21,8 @@ To find issues assigned to you across all your github repros you can visit [here
 
 For every issue labeled [Needs Triage](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Triage+%3Amag%3A%22) we apply this process:
 
+> Note: Unless operating as part of the team triage meeting, please do not remove the [Needs Triage](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Triage+%3Amag%3A%22) label yourself.
+
 1. Is the issue unclear?
     - Didn't specify version/environment information? [Needs: Environment Info](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Environment+Info%22)
     - On an older version? [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+)
