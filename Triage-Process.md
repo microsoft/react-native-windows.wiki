@@ -46,9 +46,8 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 	   - [Extensions](https://github.com/microsoft/react-native-windows/labels/Extensions) - community modules
 	   - [Needs WinUI 3](https://github.com/microsoft/react-native-windows/labels/Needs%20WinUI%203) - cannot be accomplished with in-box XAML
 	   - [API Completion](https://github.com/microsoft/react-native-windows/labels/API%20Completion) - part of meeting the react-native API contract
-    - Legacy implementation? [.NET](https://github.com/microsoft/react-native-windows/labels/.NET) | [WPF](https://github.com/microsoft/react-native-windows/labels/WPF)
     - Community interaction labels
-	   - [Good First Task](https://github.com/microsoft/react-native-windows/labels/Good%20First%20Task)
+	   - [good first issue](https://github.com/microsoft/react-native-windows/labels/good%20first%20issue)
 	   - [help wanted](https://github.com/microsoft/react-native-windows/labels/help%20wanted)
 3. Milestone
     - All triaged issues should be assigned a milestone. If the work is not scheduled then assign the [Backlog](https://github.com/microsoft/react-native-windows/milestone/21) milestone.
@@ -65,8 +64,10 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 1. [Needs Attention](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Attention+%3Awave%3A%22).
 1. Samples repo [Needs Triage](https://github.com/microsoft/react-native-windows-samples/labels/Needs%3A%20triage%20%3Amag%3A)
 1. Samples repo [Needs Attention](https://github.com/microsoft/react-native-windows-samples/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs%3A+attention+%3Awave%3A%22)
+1. Gallery repo [Needs Triage](https://github.com/microsoft/react-native-gallery/issues?q=is%3Aopen+is%3Aissue+label%3A%22Needs%3A+triage+%3Amag%3A%22)
+1. Dualscreen repo [Needs Triage](https://github.com/microsoft/react-native-dualscreen/issues?q=is%3Aopen+is%3Aissue+label%3A%22Needs%3A+triage+%3Amag%3A%22)
 1. [Open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) 
-1. TBD:  add links to community modules
+1. Look for issues on [supported community modules](https://microsoft.github.io/react-native-windows/docs/supported-community-modules)
 
 # Bot Rules
 
@@ -79,4 +80,3 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 - Issues labeled [Needs: Verify on Latest Version](https://github.com/microsoft/react-native-windows/issues?q=label%3A%22Needs%3A+Verify+on+Latest+Version%22+) will get a response with information on version compatibility and will be labeled [Needs: Author Feedback](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Author%20Feedback).
 - Issues labeled [Resolution: For Stack Overflow](https://github.com/microsoft/react-native-windows/labels/Resolution%3A%20For%20StackOverflow) will get a response with a redirection link and will be closed.
 - PRs labeled [AutoMerge](https://github.com/microsoft/react-native-windows/labels/AutoMerge) will be merged if all checks are met (minimum 60 minutes opened, squash merge, deletes branch).
-- PRs are automatically labeled [vnext](https://github.com/microsoft/react-native-windows/labels/vnext) or [.NET](https://github.com/microsoft/react-native-windows/labels/.NET) depending on where the change is made.
