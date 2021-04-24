@@ -6,6 +6,14 @@ React Native for Windows combines the React Native framework and native Windows 
 - We've created a peer [React Native Gallery](https://www.microsoft.com/en-us/p/react-native-gallery/9npg0b292h4r?activetab=pivot:overviewtab) app that will show similar controls built with React Native for Windows. Download that and contrast with the XAML Controls Gallery.
 - The [blog](https://microsoft.github.io/react-native-windows/blog/) on our website that covers the work we’ve been doing over the past few years. Give it a look to see how this space is evolving.
 
+Looking to learn by writing code? Here are some activities to introduce yourself to the space:
+- Experiment with [React.js](https://reactjs.org/)
+- Build a React Native app for your phone ([Expo](https://snack.expo.io/) makes this very easy)
+- Build a native UWP app for Windows (check out [WinUI](http://aka.ms/winui))
+- Use the React Native for Windows tools to build a native Windows app (start [here](https://aka.ms/reactnative))
+
+There are more detailed resources for all of this listed below.
+
 # React.js
 - [React.js Getting Started (pluralsight)](https://app.pluralsight.com/library/courses/react-js-getting-started/table-of-contents
 ) Fantastic course for interactive learning about React.js 
