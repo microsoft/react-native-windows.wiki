@@ -18,9 +18,12 @@ After scanning, this component package/version information is registered with th
 
 We can then check the Compliance section of ADO for a list of the various Component Governance alerts. For example:
 
-Image?
+| Alert          | Affected component    | Type | Pipelines                           | Severity |
+|----------------|-----------------------|------|-------------------------------------|----------|
+| [CVE-2021-23369](https://nvd.nist.gov/vuln/detail/CVE-2021-23369) | handlbars (4.7.6)     | Npm  | Publish (Build Desktop) and 1 other | 🔴 High  |
+| [CVE-2020-7789](https://nvd.nist.gov/vuln/detail/CVE-2020-7789)  | node-notifier (8.0.0) | Npm  | Publish (Build Desktop) and 1 other | 🟠 Medium |
 
-The alert name is often a unique identifier from the NIST's National Vulnerability Database which tracks software vulnerabilities. Then you get the name of the affected component, its type, which ADO pipeline(s) that identified the component, and finally the severity of the component.
+The alert name is often a unique identifier from the [NIST's National Vulnerability Database](https://nvd.nist.gov/vuln) which tracks software vulnerabilities. Then you get the name of the affected component, its type, which ADO pipeline(s) that identified the component, and finally the severity of the component.
 
 Clicking on the vulnerability (or searching for the identifier in NIST's database online) will give the status of the vulnerability, including potential mitigations, such as which version of the software contains a fix. With OSS projects, this may even include links to the actual PR that resolved the issue.
 
@@ -28,11 +31,11 @@ Clicking on the vulnerability (or searching for the identifier in NIST's databas
 
 The CG system as concept called "tracked" branches. Essentially, compliance within Microsoft is only really measured against pipelines run against tracked repo branches. The default branch (master or main) is always tracked, but other branches can be set to be tracked too.
 
-Besides master, we should always track branches for which we are shipping signed binaries. (Further information about the use of tracked branches comes up below under Known Issues).
+Besides master, we should always track branches for which we are shipping signed binaries. (Further information about the use of tracked branches comes up below under [Known Issues](#known-issues)).
 
 ## Clearing Alerts for RNW
 
-Typically, clearing an alert in RNW means upgrading the dependency to a newer version where the vulnerability has been fixed. Then, when re-running the pipeline which found the issue, the presence of the newer version will clear the alert in ADO. (Sometimes this doesn't work as expected, see known issues below).
+Typically, clearing an alert in RNW means upgrading the dependency to a newer version where the vulnerability has been fixed. Then, when re-running the pipeline which found the issue, the presence of the newer version will clear the alert in ADO. (Sometimes this doesn't work as expected, see [known issues](#known-issues) below).
 
 **Important:** Despite surfacing a "Dismiss" button in the CG UI next to each alert, we are not allowed to just use it. It's there for when special explicit exemptions to policy must be made, and requires various justifications, reviews, and appropriate legal sign-off documentation to complete.
 
@@ -42,7 +45,7 @@ Clearing an alert for a NPM-based component typically means making sure we (both
 
 The first step is to use the yarn why command in the repo, as in the case of the "handlebars" package above, calling `yarn why handlebars`. Yarn will then list out the versions of the package being used and which branches of the dependency tree ultimately lead to it being included.
 
-The next bit will require some investigation work and a good understanding of Semantic Versioning (SemVer). You'll need to work your way up the dependency chain and check each dependency along the way to see if and where (in what version) they've taken fixes to include the fixed version of the vulnerable dependency.
+The next bit will require some investigation work and a good understanding of [Semantic Versioning (SemVer)](https://semver.org/). You'll need to work your way up the dependency chain and check each dependency along the way to see if and where (in what version) they've taken fixes to include the fixed version of the vulnerable dependency.
 
 For example, let's say we have the dependency chain RNW#A#B#C, where C is the package with a vulnerability. C has been updated, so we need to check which version of B consumes that update. Then we check which version of A consumes the updated B. Finally we make sure that RNW consumes that updated version of A.
 
@@ -63,8 +66,8 @@ CG also raises non-security alerts, such as when a component has legal issues (l
 # RNW Component Governance Links
 
 * [Component Governance Docs](https://docs.opensource.microsoft.com/tools/cg.html)
-* [Component Governance - Compliance for ms/react-native-windows](https://dev.azure.com/ms/react-native-windows/_componentGovernance/) - This link is for alerts found during the CI and PR pipelines
-* [Component Governance - Compliance for microsoft/ReactNative](https://dev.azure.com/microsoft/ReactNative/_componentGovernance/) - This link is for alerts found during the Publish pipeline
+* [Component Governance - Compliance for ms/react-native-windows](https://dev.azure.com/ms/react-native-windows/_componentGovernance/) (For alerts found during the CI and PR pipelines)
+* [Component Governance - Compliance for microsoft/ReactNative](https://dev.azure.com/microsoft/ReactNative/_componentGovernance/) (For alerts found during the Publish pipeline)
 
 # Known Issues
 
@@ -79,24 +82,24 @@ Practically speaking, in RNW, we run CG at the end of every build of every archi
 The only way to clear the alert is to have a clean run against every "pipeline". However, as mentioned before, the CG system isn't very helpful in this regard - all you've given is the static "name" of the pipeline job step, i.e. "CI Desktop x86" with the date it was last ran. So, if the ADO pipeline has changed in any way, but the job step name hasn't, you may find what appear to be duplicate entries within the "pipelines" list for an alert.
 
 So a most common scenario is:
-  1. Pipeline v1 ran on Day 1 and found a vulnerability
-  2. Pipeline v1 was later updated for unrelated reasons to Pipeline v2
-  3. Pipeline v2 runs on Day 2, so now the alert has two sets of pipelines registered to it:
-    a. Pipeline v1 on Day 1
-    b. Pipeline v2 on Day 2
-  4. Someone sees the alert later and fixes it
-  5. Pipeline v2 runs on Day 3, and it clears all registrations from Pipeline v2, but not the registrations from Pipeline v1
+1. Pipeline v1 ran on Day 1 and found a vulnerability
+2. Pipeline v1 was later updated for unrelated reasons to Pipeline v2
+3. Pipeline v2 runs on Day 2, so now the alert has two sets of pipelines registered to it:
+    1. Pipeline v1 on Day 1
+    2. Pipeline v2 on Day 2
+4. Someone sees the alert later and fixes it
+5. Pipeline v2 runs on Day 3, and it clears all registrations from Pipeline v2, but not the registrations from Pipeline v1
 	
 CG will never let go of the Pipeline v1 registrations, so the alert stays active. The CG system literally only records the name of the job step and the date it ran (and not, say, the commit that ran), and since the branch has already moved forward, it's basically impossible to the branch back into the state where it both has the fix and the pipeline CG will recognize a re-run of Pipeline v1.
 
 This is _By Design_ expected behavior of CG alerts. Repo owners are responsible for telling CG to no longer track results from the technically no longer existing Pipeline v1. This can only be done on "tracked" branches by:
 
-  1. Go the Component Governance page in ADO
-  2. Click on the gear for "Governed repository settings"
-  3. Select the "Tracked branches and pipelines" tab
-  4. Click on the wrench next to the branch with the alert
-  5. Uncheck the offending Pipeline v1s
-  6. Click Submit
+1. Go the Component Governance page in ADO
+2. Click on the gear for "Governed repository settings"
+3. Select the "Tracked branches and pipelines" tab
+4. Click on the wrench next to the branch with the alert
+5. Uncheck the offending Pipeline v1s
+6. Click Submit
 
 The alert should go away.
 
