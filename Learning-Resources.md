@@ -45,6 +45,7 @@ There are more detailed resources for all of this listed below.
 
 # UWP
 - [Windows 10 development for absolute beginners](https://channel9.msdn.com/Series/Windows-10-development-for-absolute-beginners)
+- [Hosting RNW in a WPF app](https://techcommunity.microsoft.com/t5/windows-dev-appconsult/getting-started-with-react-native-for-windows/ba-p/912093)
 
 # C++
 - Effective Modern C++ by Scott Myers - For growing your C++ knowledge to Senior level
