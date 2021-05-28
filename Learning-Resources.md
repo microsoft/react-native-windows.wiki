@@ -29,7 +29,7 @@ There are more detailed resources for all of this listed below.
 - [ReactNative for Windows Website](https://microsoft.github.io/react-native-windows/)
 - [React Native Gallery](https://github.com/microsoft/react-native-gallery) - Gallery app which displays selection of React Native components with Windows support
 - [Brown Bag Introduction to RN](https://msit.microsoftstream.com/video/d5f7b7b8-46d0-483a-b8f7-bd975c0ed4ae)
-- [React Native Fundamentals (plurasight)](https://app.pluralsight.com/library/courses/react-native-fundamentals/table-of-contents)
+- [React Native Fundamentals (pluralsight)](https://app.pluralsight.com/library/courses/react-native-fundamentals/table-of-contents)
 - [Brown Bag on node module and yarn workspaces](https://msit.microsoftstream.com/video/cea19732-e544-4a95-a0ca-f974894e7b17) - Gives an introduction into the infrastructure of dependency installation for React Native
 
 ## ReactNative Community Modules
@@ -40,7 +40,7 @@ There are more detailed resources for all of this listed below.
 - [React Native Orientation Locker](https://github.com/wonday/react-native-orientation-locker) - Orientation Locker is useful to review and use as an example for instances of REACT_INIT, REACT_EVENT, and REACT_CONSTANT_PROVIDER
 
 ### Testing Community Modules
-- [Appium course (plurasight)](https://app.pluralsight.com/library/courses/getting-started-ui-testing-appium/table-of-contents) - Learn how to add windows tests to a CM. 
+- [Appium course (pluralsight)](https://app.pluralsight.com/library/courses/getting-started-ui-testing-appium/table-of-contents) - Learn how to add windows tests to a CM. 
 - [React Native WebView](https://github.com/react-native-community/react-native-webview) - Webview is a more complete CM with tests and CI checks
 
 # UWP
@@ -49,3 +49,6 @@ There are more detailed resources for all of this listed below.
 
 # C++
 - Effective Modern C++ by Scott Myers - For growing your C++ knowledge to Senior level
+- [Learn to Program with C++ (pluralsight)](https://www.pluralsight.com/courses/learn-program-cplusplus)
+- [The C++ Resources Network](http://www.cplusplus.com/) - Resource for viewing syntax and documentation
+- [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
