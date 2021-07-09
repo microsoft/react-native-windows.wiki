@@ -46,6 +46,16 @@ C++ code won't get the doc comments right now but @asklar has work underway to s
 2) Have cppwinrt produce XML docs in the projected code that is seeded from the custom attributes
 3) move the RNW code to use the now-standardized custom attributes instead of doc_string.
 
+## Integration into the react-native-windows-samples repo
+The PR/CI builds will produce an artifact called "WinMD API docs". This is a zip file of the markdown and IntelliSense XML files we need.
+For a stable branch, make sure the samples repo has cut already (i.e. we already have a website\versioned_docs\version-0.xx for the appropriate version).
+1. Download the WinMD API docs artifact zip file
+2. Delete all of the `*api-windows*` files in the appropriate version-0.xx folder. This will delete some of the JS API docs, so you'll undelete those in a second.
+3. Copy the markdown files from the zip to this folder
+4. Review the list of docs (in the VS Git tab or something like sdvdiff), undelete the ones that are for JavaScript APIs
+5. Send a PR
+
+
 ## Screenshots
 Regular page
 ![](https://user-images.githubusercontent.com/22989529/99882393-f6496b80-2bd4-11eb-8666-882a8dab2039.png)
