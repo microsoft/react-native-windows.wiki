@@ -80,6 +80,9 @@ PRs with breaking changes should have the **“Breaking Change”** label. This 
 
 We currently automatically generate daily changelogs in markdown. These are generally based on commit names and are not high enough quality to serve as primary documentation. We should scrub through this changelog to pick out consumer readable notes to be published. These should be shared at the time of first preview, and after release. These changes should be reflected in the public React Native at Microsoft documentation site and announced internally.
 
+## Documentation
+With each new React Native Windows release, should also come a new update of the documentation found on the [React Native for Windows + MacOS website](https://microsoft.github.io/react-native-windows/). Instructions for how to update the documentation following the cut of a new React Native Windows version can be found by following these steps: [Cutting Documentation for New React Native Windows Release](https://github.com/microsoft/react-native-windows-samples/tree/master/website#cutting-documentation-for-a-new-react-native-windows-release).
+
 ## Integration with Upstream
 Facebook started publishing nightly builds of the React Native master branch starting slightly before 0.63. Our master branch will integrate against these daily builds instead of Facebook stable releases. This integration will be tool-assisted before we catch up to Facebook master, and largely automatic after. Metrics will be collected during tool-assisted daily upgrades to inform us of the types of issues we should address before automatic integration.  Our stable branches use Facebook stable releases instead of nightly builds.
 
