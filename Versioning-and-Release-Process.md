@@ -52,6 +52,7 @@ Examples of Scenarios and Test Collateral:
 - OSS RNW Projects
 - Upgrading from a previous version
 - Sample apps in the samples repo (see [upgrade procedure](https://github.com/microsoft/react-native-windows-samples/blob/master/samples/README.md#upgrade-procedure))
+- [React Native Gallery](https://github.com/microsoft/react-native-gallery)
 
 We should consider doing group test passes to gain extra coverage and expand engineer understanding of customer scenarios.
 
