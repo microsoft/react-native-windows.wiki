@@ -12,6 +12,7 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Igor | [rectified95](http://www.github.com/rectified95) | Windows (Chris' team) |
 | Jon | [jonthysell](http://www.github.com/jonthysell) | Windows (Chris' team) |
 | Marlene | [marlenecota](http://www.github.com/marlenecota) | Windows (Chris' team) |
+| Tatiana | [TatianaKapos](http://www.github.com/TatianaKapos) | Windows (Chris' team) |
 | Harini | [harinikmsft](http://www.github.com/harinikmsft) | Windows |
 | Steven | [stmoy](http://www.github.com/stmoy) | Windows |
 | Khalef | [khalef1](http://www.github.com/khalef1) | Office |
