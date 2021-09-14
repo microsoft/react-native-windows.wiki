@@ -67,7 +67,9 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 1. Samples repo [Needs Triage](https://github.com/microsoft/react-native-windows-samples/labels/Needs%3A%20triage%20%3Amag%3A)
 1. Samples repo [Needs Attention](https://github.com/microsoft/react-native-windows-samples/issues?q=is%3Aissue+is%3Aopen+label%3A%22Needs%3A+attention+%3Awave%3A%22)
 1. Gallery repo [Needs Triage](https://github.com/microsoft/react-native-gallery/issues?q=is%3Aopen+is%3Aissue+label%3A%22Needs%3A+triage+%3Amag%3A%22)
+1. react-native-xaml repo [Needs Triage](https://github.com/microsoft/react-native-xaml/issues?q=is%3Aopen+is%3Aissue+label%3A%22Needs+Triage+%3Amag%3A%22)
 1. Dualscreen repo [Needs Triage](https://github.com/microsoft/react-native-dualscreen/issues?q=is%3Aopen+is%3Aissue+label%3A%22Needs%3A+triage+%3Amag%3A%22)
+1. [Unanswered Discussions](https://github.com/microsoft/react-native-windows/discussions?discussions_q=is%3Aunanswered)
 1. [Open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) 
 1. Look for issues on [supported community modules](https://microsoft.github.io/react-native-windows/docs/supported-community-modules)
 
