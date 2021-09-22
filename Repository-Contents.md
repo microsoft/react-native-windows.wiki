@@ -25,6 +25,8 @@
 
 `./vnext/Microsoft.ReactNative.sln` - This file is the solution file for the Microsoft.ReactNative project. Open this file in VS to build React Native Windows.
 
+Information on other projects in `./vnext` can be found here: [project-structure.md](https://github.com/microsoft/react-native-windows/blob/main/docs/project-structure.md)
+
 ## `./packages` Directory
 `./packages/@react-native-windows` - This directory contains a package which has source for RNW CLI commands, RN Tester, codegen, and more. 
 
