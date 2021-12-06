@@ -51,7 +51,7 @@ Before starting to contribute changes, please setup your upstream repository to 
 
 ## Making code changes and creating a pull request
 
-Create a branch from your fork and start making the code changes.  We recommend using [**SourceTree**](https://www.sourcetreeapp.com/) for working in your repo. Once you are happy with the changes, and want to merge them to the main **Microsoft/react-native-windows** project, create a pull request from your branch directly to "Microsoft/react-native-windows main".
+Create a branch from your fork and start making the code changes. Once you are happy with the changes and want to merge them to the main **Microsoft/react-native-windows** project, create a pull request from your branch directly to "Microsoft/react-native-windows main".
 
 Members on the **Microsoft/react-native-windows** core team will help merge your changes.
 
