@@ -3,7 +3,6 @@ This is a work in progress.
 
 - Run RNTester script
   - TBD
-- Run Gallery script ([TBD](https://github.com/microsoft/react-native-gallery/issues/48))
+- Run Gallery script ([Manual Steps to Validate Gallery](https://github.com/microsoft/react-native-gallery/wiki/Manual-Validation-Steps-for-RNW-Release))
 - Create a fresh new app with steps in [current](https://microsoft.github.io/react-native-windows/versions) docs
-- Publish an app to the store
-  - TBD (probably Gallery, not the fresh new app)
+- Publish a React Native Gallery app to the store
