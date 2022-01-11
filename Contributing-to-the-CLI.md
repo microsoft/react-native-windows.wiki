@@ -4,7 +4,9 @@ Parts of the CLI:
 **[Root]\packages\react-native-windows-init**
 2) Template code:  The code that actually creates the files needed to to run a create and run react-native-windows app here:  
 **[Root]\packages\\@react-native-windows\cli**
-3) Code for `run-windows` and other commands run through `react-native <foo>`
+3) Template files used in (2) can be found in:  
+**[Root]\vnext\templates**
+4) Code for `run-windows` and other commands run through `react-native <foo>`
 Also in **[Root]\packages\\@react-native-windows\cli**
 
 # How to test local changes to the project init CLI:
