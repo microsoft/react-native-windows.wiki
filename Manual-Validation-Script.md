@@ -1,6 +1,3 @@
-This is a work in progress.
-[Tracking issue](https://github.com/microsoft/react-native-windows/issues/5326)
-
 - Run RNTester script
   - TBD:
     - https://github.com/microsoft/react-native-windows/issues/6227
