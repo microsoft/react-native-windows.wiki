@@ -48,13 +48,13 @@ C++ code won't get the doc comments right now but @asklar has work underway to s
 
 ## Integration into the react-native-windows-samples repo
 The PR/CI builds will produce an artifact called "WinMD API docs". This is a zip file of the markdown and IntelliSense XML files we need.
-For a stable branch, make sure the samples repo has cut already (i.e. we already have a website\versioned_docs\version-0.xx for the appropriate version).
-1. Download the WinMD API docs artifact zip file
-2. Delete all of the `*api-windows*` files in the appropriate version-0.xx folder. This will delete some of the JS API docs, so you'll undelete those in a second.
-3. Copy the markdown files from the zip to this folder
-4. Review the list of docs (in the VS Git tab or something like sdvdiff), undelete the ones that are for JavaScript APIs
-5. Send a PR
+For a stable branch, make sure the samples repo has not been cut already (i.e. we should not already have a website\versioned_docs\version-0.xx for the appropriate version).
+1. Download the WinMD API docs artifact zip file.
+2. Delete all of the `*api-windows*` files in the appropriate \docs\native-api folder. This will delete some of the JS API docs, so you'll undelete those in a second.
+3. Copy the markdown files from the zip to this folder.
+4. Review the list of docs (in the VS Git tab or something like sdvdiff), undelete the ones that are for JavaScript APIs.
 
+Note: If the version-0.XX folder exists already, you will need to manually update the page id's for the *-api-windows pages such that the `id` field has the prefix `version-0.XX-` and a third field `original_id` is added with the original contents of the `id` field. 
 
 ## Screenshots
 Regular page
