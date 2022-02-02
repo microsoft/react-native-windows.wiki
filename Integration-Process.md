@@ -15,7 +15,7 @@ Steps to Integrate Changes from Core:
 	The commit range with have the format <old commit hash 1>…<old commit hash 2>. Take note of <old commit hash 2>. This will be the <new commit hash 1> value for the integration you are about to complete. 
 	
 2. Go to react-native in npm and find the release with the value <old commit hash 2>.  Take note of the date of this release. 
-3. Find the release two weeks after the release date of <old commit hash 2>. Take note of this date and the hash value associated with the release. This hash value minus the two end characters will be <new commit hash 2>. 
+3. Find the release two weeks after the release date of <old commit hash 2>. Take note of this date and the hash value associated with the release (the hash value will be the hash after the final `-` in the version name). This will be <new commit hash 2>. 
 4. Go to Facebook/react-native and use the <new commit hash 1>…<new commit hash 2> structure to view the commit range for your integration. Browse over this commit history and identify any repository changes that may require new issues to be filed.
 
 	Look to see if there were bugs fixed that need to also be fixed in Windows source, API changes, or new constants/object types. If these types of changes pop up, file issues. The issues should contain a link to the Facebook change and an explanation of what change should be made to stay in line with Facebook. Also tag the issue with the "Integration Follow-up" Tag. 
@@ -24,12 +24,14 @@ Steps to Integrate Changes from Core:
 	
 5. Go to your local copy of react-native-windows. Go to your main branch, and pull in your latest changes from upstream using `git pull upstream main --rebase`. 
 6. Checkout a fresh branch and run `yarn` and `yarn build`. 
-7. Run `yarn integrate-rn 0.0.0-<new commit hash 2>`.
+7. Run `yarn integrate-rn <nightly build version`, where the nightly build version is the full version name you got <new commit hash 2> from.
 8. Run `npx react-native-platform-override upgrade`
 9. Open source with `code .`. 
-10. Walk through conflicts and resolve. The strategy here is to go into the Facebook repo and find the commit with the change to that file. See what changes were made and why and then take a look at the current edition of the file in react-native-windows to see if the changes should be applied to the Windows copy. Sometimes the Windows copy of files is a direct copy of the react-native version, other times small sections are changed, other times the entire file is different. In the latter two cases, it may be that the changes should not be merged in because the code sections that had changes don't actually exist in the Windows copy of the file. 
+10. Walk through conflicts and resolve. Note you'll have to manually search for `>>>>>>>`; the conflicts will not show themselves automatically. The strategy here is to go into the Facebook repo and find the commit with the change to that file. See what changes were made and why and then take a look at the current edition of the file in react-native-windows to see if the changes should be applied to the Windows copy. Sometimes the Windows copy of files is a direct copy of the react-native version, other times small sections are changed, other times the entire file is different. In the latter two cases, it may be that the changes should not be merged in because the code sections that had changes don't actually exist in the Windows copy of the file. 
 
 	Typically, if only sections of the file are adjusted for Windows you will see a // [Windows comment around the section alerting you it is a Windows change.
-11. After all conflicts are resolved, run yarn validate-overrides. 
+        Note: Some `>>>>>>` instances are intentional such as those in the E2E testing for `react-native-platform-override`. Be careful not to remove these.
+
+11. After all conflicts are resolved, run `yarn validate-overrides`. 
 12. Then, run playground locally to do an initial check that RNW and playground are still working. 
 Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration.
