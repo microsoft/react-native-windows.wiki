@@ -12,7 +12,6 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Jon | [jonthysell](http://www.github.com/jonthysell) | Windows (Chris' team) |
 | Marlene | [marlenecota](http://www.github.com/marlenecota) | Windows (Chris' team) |
 | Tatiana | [TatianaKapos](http://www.github.com/TatianaKapos) | Windows (Chris' team) |
-| Harini | [harinikmsft](http://www.github.com/harinikmsft) | Windows |
 | Steven | [stmoy](http://www.github.com/stmoy) | Windows |
 | Deondre | [dedavis6797](http://www.github.com/dedavis6797) | Windows |
 | Khalef | [khalef1](http://www.github.com/khalef1) | Office |
@@ -28,6 +27,5 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Jason | [JasonVMo](http://www.github.com/JasonVMo) | Office |
 | Alicia | [FalseLobster](http://www.github.com/FalseLobster) | Office (Jason's team) |
 | Andrew | [acoates-ms](http://www.github.com/acoates-ms) | Office (Jason's team) |
-| Eloy | [alloy](http://www.github.com/alloy) | Office (Jason's team) |
 | Harold | [htpiv](http://www.github.com/htpiv) | Office (Jason's team) |
 | Zihan | [ZihanChen-MSFT](http://www.github.com/ZihanChen-MSFT) | Office (Jason's team) |
