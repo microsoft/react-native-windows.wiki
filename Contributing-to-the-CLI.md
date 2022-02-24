@@ -22,7 +22,7 @@ Note, you can pass parameters to that as usual, or use `node --inspect-brk ...` 
 
 Also note that this will **only** test the changes made directly to the `react-native-windows-init` package. The other packages will be downloaded from npmjs.org (according to the version you specified with `--version`) during the process.
 
-## Testing changes made to our other packages using `--devMode`
+## Testing changes made to our other packages using `--useDevMode`
 
 If you have made local changes to `react-native-windows`, `@react-native-windows/cli`, (or any other package in our repo), you can use a combination of `yarn link` and the `--useDevMode` flag to make sure the local version of all of our packages are being used when creating a new project.
 
