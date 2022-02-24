@@ -22,9 +22,9 @@ Note, you can pass parameters to that as usual, or use `node --inspect-brk ...` 
 
 Also note that this will **only** test the changes made directly to the `react-native-windows-init` package. The other packages will be downloaded from npmjs.org (according to the version you specified with `--version`) during the process.
 
-## Testing changes made to `react-native-windows` or `@react-native-windows/cli`
+## Testing changes made to our other packages using `--devMode`
 
-If you have made local changes to `react-native-windows`, `@react-native-windows/cli`, (or any other package in our repo), you can use a combination of `yarn link` and the `--useDevMode` flag to make sure the local version of all of our packages are being used.
+If you have made local changes to `react-native-windows`, `@react-native-windows/cli`, (or any other package in our repo), you can use a combination of `yarn link` and the `--useDevMode` flag to make sure the local version of all of our packages are being used when creating a new project.
 
 1. Build your RNW repo with `yarn build`
 2. Run `yarn link` in `<root>\vnext` for `react-native-windows`
@@ -33,6 +33,16 @@ If you have made local changes to `react-native-windows`, `@react-native-windows
 4. Call `npx react-native-windows-init --useDevMode [...]`, being sure to not specify a version, since you're trying to use your local copy
 
 Note, you can also call `node <root>\packages\react-native-windows-init\bin.js --useDevMode [...]` as per the above example, to use your local copy of `react-native-windows-init`, rather than the one published to npmjs.org.
+
+### How `--useDevMode` works
+
+When calling `react-native-windows-init` with `--useDevMode`, instead of calling `yarn add` to add the `react-native-windows` dependency and downloading it, the command uses `yarn link` instead, expecting that you've already linked your local copy of `react-native-windows`.
+
+This use of linking `react-native-windows` has some unexpected side-effects. Your app will now consume your local copy of `react-native-windows` via a symlink in `node_modules`, but will still appear to install all of the other dependencies like `@react-native/cli` from npmjs.org.
+
+However, those packages will never actually get used. When `react-native-windows-init` continues its work and tries to generate the windows project, it will use your local RNW repo's copy of `@react-native-windows/cli`, not the one that was just installed into `node_modules`. This happens because the entry-point for the `react-native` CLI, `vnext\react-native.config.js`, calls `require("@react-native-windows/cli")` which gets your RNW repo's local version.
+
+Furthermore, when you later make calls to other CLI commands, like `react-native run-windows` or `react-native config`, again this redirection happens, looking at your local RNW repo's copy of `@react-native-windows/cli`. This is useful because it allows you to test any changes made to that local repo's copy. However, it's good to keep in mind that there are these **unused** packages installed in `node_modules`.
 
 # How to debug other CLI commands:
 The easiest way to to debug is using VS Code.  You just need to create a configuration within your template app directory that tells VS Code to launch the CLI in an instance of node and debug node on startup.  Here's an example launch.json with a single configuration:  
