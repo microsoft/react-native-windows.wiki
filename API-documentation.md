@@ -46,6 +46,11 @@ C++ code won't get the doc comments right now but @asklar has work underway to s
 2) Have cppwinrt produce XML docs in the projected code that is seeded from the custom attributes
 3) move the RNW code to use the now-standardized custom attributes instead of doc_string.
 
+## Validating API Docs for a Release
+Before integrating the auto-generated API docs into the react-native-windows-samples-repo, we want to make sure that any new API's for the current release candidate have been appropriately documented.
+1. Walk through the .idl files in the microsoft/react-native-windows.
+2. For .idl files that have changes in 0.68 make sure that all API's have a corresponding `doc_string`. 
+
 ## Integration into the react-native-windows-samples repo
 The PR/CI builds will produce an artifact called "WinMD API docs". This is a zip file of the markdown and IntelliSense XML files we need.
 For a stable branch, make sure the samples repo has not been cut already (i.e. we should not already have a website\versioned_docs\version-0.xx for the appropriate version).
