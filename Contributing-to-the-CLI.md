@@ -27,10 +27,13 @@ Also note that this will **only** test the changes made directly to the `react-n
 If you have made local changes to `react-native-windows`, `@react-native-windows/cli`, (or any other package in our repo), you can use a combination of `yarn link` and the `--useDevMode` flag to make sure the local version of all of our packages are being used when creating a new project.
 
 1. Build your RNW repo with `yarn build`
-2. Run `yarn link` in `<root>\vnext` for `react-native-windows`
+1. Run `yarn link` in `<root>\vnext` to link `react-native-windows`
    > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
-3. Open the target RN project (app/lib) folder
-4. Call `npx react-native-windows-init --useDevMode [...]`, being sure to not specify a version, since you're trying to use your local copy
+1. Run `yarn link` in `<root>\packages\@rnw-scripts\metro-dev-config` to link `@rnw-scripts/metro-dev-config` 
+1. Open the target RN project (app/lib) folder
+1. Call `npx react-native-windows-init --useDevMode [...]`, being sure to not specify a version, since you're trying to use your local copy
+1. Run `yarn link @rnw-scripts/metro-dev-config`
+
 
 Note, you can also call `node <root>\packages\react-native-windows-init\bin.js --useDevMode [...]` as per the above example, to use your local copy of `react-native-windows-init`, rather than the one published to npmjs.org.
 
