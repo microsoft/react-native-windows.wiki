@@ -36,6 +36,14 @@ Recommendation to use the meld tool to merge.
 12. Then, run playground locally to do an initial check that RNW and playground are still working. 
 Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration.
 
+### Additional Information on Scripts and Packages
+
+#### `integrate-rn`
+[`integrate-rn`](https://github.com/microsoft/react-native-windows/tree/main/packages/%40rnw-scripts/integrate-rn) is the script used to integrate a new nightly build of `react-native` into `react-native-windows`. The script updates all `react-native` dependencies to the new nightly build, pulls in source code changes, and runs the `react-native-platform-override` packages to refresh overrides. 
+
+#### `react-native-platform-override`
+[`react-native-platform-override`](https://www.npmjs.com/package/react-native-platform-override) is a tool to manage "platform overrides" for out of tree React Native platforms. We use this package to add, update, and remove overrides from `react-native-windows`. Typically these overrides occur in the JavaScript section of the codebase for sections of code we want to fork from `react-native`.
+
 ### Troubleshooting
 
 #### Errors in ReactCommon
