@@ -14,7 +14,7 @@ Recommendation to use the meld tool to merge.
 	
 	The commit range with have the format <old commit hash 1>…<old commit hash 2>. Take note of <old commit hash 2>. This will be the <new commit hash 1> value for the integration you are about to complete. 
 	
-2. Go to react-native in npm and find the release with the value <old commit hash 2>.  Take note of the date of this release. 
+2. Go to [react native in npm](https://www.npmjs.com/package/react-native) and find the release with the value <old commit hash 2>.  Take note of the date of this release. 
 3. Find the release two weeks after the release date of <old commit hash 2>. Take note of this date and the hash value associated with the release (the hash value will be the hash after the final `-` in the version name). This will be <new commit hash 2>. 
 4. Go to Facebook/react-native and use the <new commit hash 1>…<new commit hash 2> structure to view the commit range for your integration. Browse over this commit history and identify any repository changes that may require new issues to be filed.
 
