@@ -23,7 +23,7 @@ This step can be automated by using `integrate-rn`, such as by running `yarn int
 Once we are using a stable `react-native` build, we should update `react-native` peer dependencies for `react-native-windows` and `@office-iss/react-native-win32` to allow a range (start with `^`) instead of requiring a fixed version.
 
 ### 4. Perform PR validation
-Push your results to the `microsoft/react-native` repo as a temporary branch (e.g. `nickg-0.64-test`). Manually run the PR pipeline against that branch to detect any issues. It is expected that the "Check for change files" step will fail for manually triggered runs, and any missed test coverage should be run locally.
+Push your results upstream to the `microsoft/react-native-windows` repo as a temporary branch (e.g. assuming you've set up `microsoft/react-native-windows` as the `upstream` remote, and you want a temporary branch `preview-0.64-test`, use `git push -u upstream 0.64-stable:preview-0.64-test`). Manually run the [PR pipeline](https://dev.azure.com/ms/react-native-windows/_build?definitionId=210) against the test branch to detect any issues. It is expected that the "Check for change files" step will fail for manually triggered runs, and any missed test coverage should be run locally.
 > ⚠ *Make sure your temporary branch doesn't match the wildcard `*-stable`*
 
 ### 5. Perform manual validation
@@ -32,7 +32,7 @@ Manual validation should be performed before publishing the build to ensure ther
 [Details here](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
 
 ### 6. Push the build
-Once ready, push your local branch directly to the `microsoft/react-native` repo. E.g. `git push origin 0.63-stable`. The publish pipeline can now be manually scheduled to run for the release.
+Once ready, re-push your local branch directly to the `microsoft/react-native-windows` repo with the correct name (e.g. assuming the `upstream` remote as above, use `git push -u upstream 0.64-stable`). The [publish pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081) can now be manually scheduled to run on that branch for the release.
 
 ## Promoting a Preview to Latest
 
