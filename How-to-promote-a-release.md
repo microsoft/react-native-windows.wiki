@@ -34,6 +34,8 @@ Manual validation should be performed before publishing the build to ensure ther
 ### 6. Push the build
 Once ready, re-push your local branch directly to the `microsoft/react-native-windows` repo with the correct name (e.g. assuming the `upstream` remote as above, use `git push -u upstream 0.64-stable`). The [Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081) can now be manually scheduled to run on that branch for the release.
 
+To schedule the automatic, daily CI for the branch, and the new branch to the [Scheduled Triggers for the CI pipeline](https://dev.azure.com/ms/react-native-windows/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=468&view=Tab_Triggers).
+
 To schedule the automatic, weekly publish for the branch, add the new branch to the [Scheduled Triggers for the Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=63081&view=Tab_Triggers).
 
 ## Promoting a Preview to Latest
