@@ -22,16 +22,25 @@ This step can be automated by using `integrate-rn`, such as by running `yarn int
 
 Once we are using a stable `react-native` build, we should update `react-native` peer dependencies for `react-native-windows` and `@office-iss/react-native-win32` to allow a range (start with `^`) instead of requiring a fixed version.
 
-### 4. Perform PR validation
+### 4. Update PR pipeline files
+Normal PRs to the `main` branch run checks against a subset of the build configurations run by the daily CI pipeline. This improves code velocity in `main`, but also risks build breaks in the unchecked configurations, which, if not addressed, risks publishing broken `canary` releases.
+
+To prevent breaking stable builds, PRs to stable branches must be expanded to build all of the configurations normally built by CI. This is done by manually updating the `buildMatrix` object parameters in the pipeline `yml` files under `/.ado/jobs/`:
+
+1. Look for the `buildMatrix` parameters, which typically contain two child nodes: `BuildEnvironment: PullRequest` and `BuildEnvironment: Continuous`
+2. Replace the `Matrix` under `BuildEnvironment: PullRequest` with the `Matrix` from `BuildEnvironment: Continuous`
+3. Commit your changes to your local branch.
+
+### 5. Perform PR validation
 Push your results upstream to the `microsoft/react-native-windows` repo as a temporary branch (e.g. assuming you've set up `microsoft/react-native-windows` as the `upstream` remote, and you want a temporary branch `preview-0.64-test`, use `git push -u upstream 0.64-stable:preview-0.64-test`). Manually run the [PR pipeline](https://dev.azure.com/ms/react-native-windows/_build?definitionId=210) against the test branch to detect any issues. It is expected that the "Check for change files" step will fail for manually triggered runs, and any missed test coverage should be run locally.
 > ⚠ *Make sure your temporary branch doesn't match the wildcard `*-stable`*
 
-### 5. Perform manual validation
+### 6. Perform manual validation
 Manual validation should be performed before publishing the build to ensure there aren't any showstopper issues. The validation performed is outside the scope of this document.
 
 [Details here](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
 
-### 6. Push the build
+### 7. Push the build
 Once ready, re-push your local branch directly to the `microsoft/react-native-windows` repo with the correct name (e.g. assuming the `upstream` remote as above, use `git push -u upstream 0.64-stable`). The [Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081) can now be manually scheduled to run on that branch for the release.
 
 To schedule the automatic, daily CI for the branch, and the new branch to the [Scheduled Triggers for the CI pipeline](https://dev.azure.com/ms/react-native-windows/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=468&view=Tab_Triggers).
