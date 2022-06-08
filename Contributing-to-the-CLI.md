@@ -29,11 +29,8 @@ If you have made local changes to `react-native-windows`, `@react-native-windows
 1. Build your RNW repo with `yarn build`
 1. Run `yarn link` in `<root>\vnext` to link `react-native-windows`
    > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
-1. Run `yarn link` in `<root>\packages\@rnw-scripts\metro-dev-config` to link `@rnw-scripts/metro-dev-config` 
 1. Open the target RN project (app/lib) folder
 1. Call `npx react-native-windows-init --useDevMode [...]`, being sure to not specify a version, since you're trying to use your local copy
-1. Run `yarn link @rnw-scripts/metro-dev-config`
-
 
 Note, you can also call `node <root>\packages\react-native-windows-init\bin.js --useDevMode [...]` as per the above example, to use your local copy of `react-native-windows-init`, rather than the one published to npmjs.org.
 
