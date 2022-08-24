@@ -10,4 +10,6 @@ Other Scenarios Not Covered by Automated Testing:
 - Cross platform apps attempting to use new architecture on iOS and Android and old architecture on Windows.
 - Apps with multiple windows.
 - Verification that release builds display content (for freshly created apps and apps upgraded from an older version).
-- 
+- Screen reader, tabbing, and other accessibility scenarios. (Covered later in React Native Gallery accessibility pass, but this is done after the release)
+- Theming (dark, light, high contrast). (Covered later in React Native Gallery accessibility pass, but this is done after the release)
+- Right Click
