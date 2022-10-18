@@ -24,7 +24,7 @@ Recommendation to use the meld tool to merge.
 	
 5. Go to your local copy of react-native-windows. Go to your main branch, and pull in your latest changes from upstream using `git pull upstream main --rebase`. 
 6. Checkout a fresh branch and run `yarn` and `yarn build`. 
-7. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (example: yarn interate-rn 0.0.0-20220516-2016-4994b8b5d).
+7. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (_example: yarn integrate-rn 0.0.0-20220516-2016-4994b8b5d_).
 8. Run `npx react-native-platform-override upgrade`
 9. Open source with `code .`. 
 10. Walk through conflicts and resolve. Note you'll have to manually search for `>>>>>>>`; the conflicts will not show themselves automatically. The strategy here is to go into the Facebook repo and find the commit with the change to that file. See what changes were made and why and then take a look at the current edition of the file in react-native-windows to see if the changes should be applied to the Windows copy. Sometimes the Windows copy of files is a direct copy of the react-native version, other times small sections are changed, other times the entire file is different. In the latter two cases, it may be that the changes should not be merged in because the code sections that had changes don't actually exist in the Windows copy of the file. 
