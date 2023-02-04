@@ -1,7 +1,7 @@
 Get WinDbg Preview from the store
 https://www.microsoft.com/store/productId/9PGJGD53TN86
 
-Use WinDbg to launch your app with the debugger attached from the start. Use "Launch app package" (e.g. to debug React Native Gallery search for "gallery" and select from the list).
+Use WinDbg to launch your app with the debugger attached from the start. Use "File"->"Launch app package". You can use the search box in the top right to find your app (e.g. to debug React Native Gallery search for "gallery" and select from the list). When you find it, press "Launch".
 
 Enable break on first chance C++ exceptions
 ```
@@ -59,3 +59,7 @@ And get the JavaScript stack
 ```
 !jstack
 ```
+
+(Needs validation) Some potentially helpful links for more information:
+- https://www.osgwiki.com/wiki/Native_Debugging_with_JavaScript_Call_Stacks
+- https://www.osgwiki.com/wiki/Rich_Input_Suggestions#Using_WinDbg_Javascript_debugging_extension
