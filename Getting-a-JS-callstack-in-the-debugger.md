@@ -64,7 +64,14 @@ start             end                 module name
     Image path: C:\WINDOWS\SYSTEM32\chakra.dll
 ```
 
-### Fixing Symbols
+### Fixing Symbols: Option 1
+
+This command should be able to fix your chakra symbols:
+```
+!ldsym
+```
+
+### Fixing Symbols: Option 2
 
 Enable verbose mode for symbols while you're digging into this. Let's start by taking a look at your symbol path (`sympath`):
 ```
@@ -90,13 +97,6 @@ Once that's working (check using the steps above `lm vm chakra`, turn off all th
 Now you should be able to get a callstack with resolved symbols for chakra (note this is still the native stack, not the JS stack)
 ```
 k
-```
-
-### That didn't work?
-
-Try this command:
-```
-!ldsym
 ```
 
 ## Getting the JS stack
