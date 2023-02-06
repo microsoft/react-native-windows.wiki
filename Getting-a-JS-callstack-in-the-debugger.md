@@ -39,44 +39,76 @@ And plug it in to load the extension like so:
 !load \\winbuilds\release\ni_asdf_mybranchname\23144.1000.230201-1554\amd64fre\bin\jscript\jd.dll
 ```
 
+### Do you have symbols?
+You can't run the debugger extension if you don't have symbols for chakra. So check if you have symbols for chakra:
+```
+lm vm chakra
+```
+
+How do you know if it's good or bad? Well, if it shows as "deferred", then you don't have them:
+```
+0:027> lm vm chakra
+Browse full module list
+start             end                 module name
+00007fff`15c10000 00007fff`163c9000   chakra     (deferred)             
+    Image path: C:\WINDOWS\SYSTEM32\chakra.dll
+    Image name: chakra.dll
+```
+But if you get something like this that shows a PDB, you're good:
+```
+0:027> lm vm chakra
+Browse full module list
+start             end                 module name
+00007fff`15c10000 00007fff`163c9000   chakra     (private pdb symbols)  C:\ProgramData\Dbg\sym\chakra.pdb\54C90C5E3AF4C536A9178720CBB3ECE41\chakra.pdb
+    Loaded symbol image file: C:\WINDOWS\SYSTEM32\chakra.dll
+    Image path: C:\WINDOWS\SYSTEM32\chakra.dll
+```
+
 ### Fixing Symbols
 
-You'll need symbols to go with it. Enable verbose mode for symbols and quickly look at your symbol path
+Enable verbose mode for symbols while you're digging into this. Let's start by taking a look at your symbol path (`sympath`):
 ```
 !sym noisy
 .sympath 
 ```
 
-It's likely lacking any reference for private symbols. Add the private symbol server
+It's likely lacking any reference for private symbols. Add the private symbol server:
 ```
 .sympath+ SRV*https://symweb
 ```
 
-Your symbol path should by updated now. Reload the chakra symbols
+Your symbol path should by updated now. Reload the chakra symbols:
 ```
 .reload -f chakra
 ```
 
-Good now?
-```
-lm vm chakra
-```
-
-Turn off all that symbol noise
+Once that's working (check using the steps above `lm vm chakra`, turn off all that symbol noise:
 ```
 !sym quiet
 ```
 
-Now you should be able to get a callstack with resolved symbols
+Now you should be able to get a callstack with resolved symbols for chakra (note this is still the native stack, not the JS stack)
 ```
 k
 ```
 
+### That didn't work?
+
+Try this command:
+```
+!ldsym
+```
+
 ## Getting the JS stack
 
-And get the JavaScript stack
+To get the JavaScript stack using the `jd` debugger extension:
 ```
 !jstack
+```
+
+Use the `args` command to get the values passed to each method:
+```
+!jstack /args
 ```
 
 ### Un-minifying the callstack
@@ -87,6 +119,7 @@ Is your callstack all minified symbols (single letter names)? You need to disabl
 +    <BundlerExtraArgs>--minify false</BundlerExtraArgs>
    </PropertyGroup>
 ```
+Note that you will need to rebuild with this enabled, but once you've done this you can debug multiple instances and you're fine.
 
 ### More resources
 This developer extension has other stuff. Try:
