@@ -75,3 +75,44 @@ Use these commands instead if you would like to update your *current* branch in 
 > git pull upstream main
 > git push
 ```
+
+## Backporting changes
+
+For more details on moving changes between your fork and the upstream branch, see [this document](https://github.com/microsoft/react-native-windows/wiki/Backporting-a-Change)
+
+## Reverting an accidental change
+
+Instructions for how to roll back an unintentional change to one of the upstream branches.
+
+Checkout upstream/0.71-stable and create a new fix71 branch
+```
+git checkout upstream/0.71-stable
+git switch -c fix71 
+```
+
+Revert the unwanted commits (this will prompt to create a separate revert commit for each original commit)
+```
+git revert HEAD~2^.. 
+```
+
+Create new change
+```
+yarn change
+```
+
+Push up branch for PR
+```
+git push -u origin fix71
+```
+
+Sign off on PR
+https://github.com/microsoft/react-native-windows/pull/11193
+
+Now, after that PR is in, time to clean up your local 0.71-stable git fetch upstream
+```
+git checkout --force 0.71-stable
+git merge upstream/0.71-stable
+git push -u origin 0.71-stable
+```
+
+Now start over with your backport
