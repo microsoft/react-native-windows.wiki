@@ -4,12 +4,12 @@ Here is the set of documentation on how to backport a change into a `0.XX-stable
 1. Get an up to date copy of the `0.XX-stable` branch you wish to backport to:
    1. If you don't already have a `0.XX-stable` branch in your fork of react-native-windows, run `git fetch --recurse-submodules upstream && git checkout 0.XX-stable && git merge upstream/0.XX-stable && git push`.
    1. If you already have a `0.XX-stable` branch in your fork of react-native-windows, checkout the branch and rebase by running `git pull upstream 0.XX-stable --rebase`.
-1. From your `0.XX-stable` branch, checkout a fresh branch which will the branch that holds your backport changes. 
+1. From your `0.XX-stable` branch, checkout a fresh branch which will the branch that holds your backport changes: `git checkout -b backport<commit>`
 1. You have a few options on how to get the changes you wish to backport into your new branch:
    1. If the change is small, you can simply go in and manually make the edits.
    1. If the change is larger, run `git cherry-pick <commit>`. 
       1. Note, if you choose this option, it's always safest to delete the change file and rerun `yarn change` at the root of the repo, in case the change type options are different on the `0.XX-stable` branch you want to backport to (i.e. if the 0.XX-stable branch is no longer in preview, the types will change and not adjusting the change file type will break the publish pipeline).
-1. Now, commit and push your changes.
+1. Now, commit and push your changes (make sure to push to your fork, not upstream): `git push -u origin`.
 1. Create a PR:
    1. Make sure you have selected `0.XX-stable` as the branch you want to compare your changes against (it will default to `main`).
    1. Make sure your PR title matches the title of the original PR with [0.XX] added as a prefix. 
