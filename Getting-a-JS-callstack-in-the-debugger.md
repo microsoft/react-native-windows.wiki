@@ -130,3 +130,8 @@ This developer extension has other stuff. Try:
 (Needs validation) Some potentially helpful links for more information:
 - https://www.osgwiki.com/wiki/Native_Debugging_with_JavaScript_Call_Stacks
 - https://www.osgwiki.com/wiki/Rich_Input_Suggestions#Using_WinDbg_Javascript_debugging_extension
+
+# V8
+
+The above instructions are for debugging on Chakra. If you're on V8:
+Grab the v8windbg.dll from the same nuget version as the v8jsi.dll and load it up in windbg. There are some usage instructions [here](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/tools/v8windbg/)
