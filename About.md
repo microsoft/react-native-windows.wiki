@@ -12,6 +12,7 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Jon | [jonthysell](http://www.github.com/jonthysell) | Windows (Chris' team) |
 | Marlene | [marlenecota](http://www.github.com/marlenecota) | Windows (Chris' team) |
 | Tatiana | [TatianaKapos](http://www.github.com/TatianaKapos) | Windows (Chris' team) |
+| Yajur | [YajurG](https://github.com/YajurG) | Windows (Chris' team) |
 | Steven | [stmoy](http://www.github.com/stmoy) | Windows |
 | Deondre | [dedavis6797](http://www.github.com/dedavis6797) | Windows |
 | Khalef | [khalef1](http://www.github.com/khalef1) | Office |
@@ -19,7 +20,6 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Andreas | [aeulitz](http://www.github.com/aeulitz) | Office (Khalef's team) |
 | Danny | [dannyvv](http://www.github.com/dannyvv) | Office (Khalef's team) |
 | Julio | [JunielKatarn](http://www.github.com/JunielKatarn) | Office (Khalef's team) |
-| Nick | [NickGerleman](http://www.github.com/NickGerleman) | Office (Khalef's team) |
 | Nikolai | [NikoAri](http://www.github.com/NikoAri) | Office (Khalef's team) |
 | Tudor | [tudorms](http://www.github.com/tudorms) | Office (Khalef's team) |
 | Vladimir | [vmoroz](http://www.github.com/vmoroz) | Office (Khalef's team) |
@@ -27,5 +27,4 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | Jason | [JasonVMo](http://www.github.com/JasonVMo) | Office |
 | Alicia | [FalseLobster](http://www.github.com/FalseLobster) | Office (Jason's team) |
 | Andrew | [acoates-ms](http://www.github.com/acoates-ms) | Office (Jason's team) |
-| Harold | [htpiv](http://www.github.com/htpiv) | Office (Jason's team) |
 | Zihan | [ZihanChen-MSFT](http://www.github.com/ZihanChen-MSFT) | Office (Jason's team) |
