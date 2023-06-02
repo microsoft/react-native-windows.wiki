@@ -62,3 +62,8 @@ Sometimes upstream will make a change to ReactCommon that breaks the build on Wi
 
 #### Failing Policheck?
 Due to internal tools, please see team OneNote for steps to update binaries if on the RNW team or contact someone from the RNW team 
+
+### Other Common Errors
+
+##### Flow
+* `Wrong version of Flow. The config specifies version ^0.207.0 but this is version 0.206.0 x Error detected while running 'flow-check'`. This means the integration tool didn't upgrade flow correctly. You'll have to manually search for the old version and replace it with the new version and re-run yarn!
