@@ -73,6 +73,13 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
 1. [Open PRs](https://github.com/microsoft/react-native-windows/pulls?page=1&q=is%3Apr+is%3Aopen) 
 1. Look for issues on [supported community modules](https://microsoft.github.io/react-native-windows/docs/supported-community-modules)
 
+### Triage Boards
+There are GitHub [project boards](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects) to better facilitate going between the different repo queries, but are locked down to [organizational access](https://github.com/orgs/microsoft) for the moment. If you have access to that organization's progress boards, you can instead use these links (which should have the same content):
+1. [Needs Triage](https://github.com/orgs/microsoft/projects/235/views/14)
+1. [Needs Attention](https://github.com/orgs/microsoft/projects/235/views/16)
+1. [Needs Answer](https://github.com/microsoft/react-native-windows/discussions?discussions_q=is%3Aunanswered)
+1. [PR Triage](https://github.com/orgs/microsoft/projects/235/views/13)
+
 # Bot Rules
 
 - All new issues are labeled [Needs Triage](https://github.com/microsoft/react-native-windows/labels/Needs%3A%20Triage%20%3Amag%3A).
