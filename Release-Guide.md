@@ -6,7 +6,6 @@ Our release process should begin right after React Native has published their fi
 ## Process
 Every release should have a release driver. For React Native Windows, @chiaramooney is the current release driver. The release driver is responsible for making sure that all release steps are delegated and carried out, monitoring the release for quality, and keeping the release on pace with upstream.
 
-**Before Preview**
 ### Draft GitHub release notes from commit log 
 Release notes should contain descriptions of all key changes in the platform. Our release notes are broken down into sections for reliability, new features, other, and breaking changes. If we have made significant changes to one set of the platform, we will also add a dedicated section to call out those changes. Change descriptions should include a summary of the change and a link to the change's commit.
 
@@ -25,7 +24,7 @@ There are a number of steps we take to validate the release. The first is via up
 
 As React Native releases more release candidates you'll want to update the React Native Windows release preview to use those new versions. Manual validation should be performed after these upgrades to confirm that incoming changes from upstream did not break the package. 
 
-## Publishing a New Release
+### Publishing a New Release
 To move the release preview to latest, we follow these instructions: [wiki instructions](https://github.com/microsoft/react-native-windows/wiki/How-to-promote-a-release). Release announcements are sent out via Teams, Discord, and Twitter. All sample apps are then moved to the new release and published to GitHub and/or the Microsoft Store. Our website is also updated to reflect the correct documentation for the new release. 
 
 ## Release Checklist
