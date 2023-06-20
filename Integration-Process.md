@@ -35,7 +35,7 @@ Recommendation to use the meld tool to merge.
 
 1. After all conflicts are resolved, run `yarn validate-overrides`. 
 1. Then, run playground locally to do an initial check that RNW and playground are still working. 
-Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration.
+Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration (It's a good idea to start this PR as a Draft first to make sure all our tests pass).
 1. Update the Hermes Windows version used in the repo. Search all instances of ReactNative.Hermes.Windows and $(HermesVersion) that have nightly build syntax (should have a commit hash at the end of the version name) and update to the new version.
 
 ### Additional Information on Scripts and Packages
