@@ -52,8 +52,9 @@ To schedule the automatic, weekly publish for the branch, add the new branch to 
 ### 1. Move the current latest release to legacy
 To prevent older branches from being published as `latest` we need to change the tag they publish as. To do that:
 1. Check out the current branch for `latest` (the one before preview)
-2. run `yarn promote-release --release legacy --rnVersion 0.xx`
-3. Create a PR with the generated commits to the `latest` branch
+2. Create a new branch for the PR (i.e. `git checkout -b promoteXX`)
+3. run `yarn promote-release --release legacy --rnVersion 0.XX`
+4. Create a PR with the generated commits to the `latest` branch (i.e. `git push -u origin promoteXX`)
 
 ### 2. Check out the preview branch
 Ensure there are no pending changes to be published (changefiles in the changes directory).
@@ -63,5 +64,6 @@ Ensure there are no pending changes to be published (changefiles in the changes 
 Same as above, we want to do a final check to see if there are any issues that may have slipped in.
 
 ### 4. Update configurations to release as `latest`
-1. Run `yarn promote-release --release latest --rnVersion 0.xx`
-2. Create a PR with the results
+1. Create a new branch for the PR (i.e. `git checkout -b promoteYY`)
+2. Run `yarn promote-release --release latest --rnVersion 0.YY`
+3. Create a PR with the results (i.e. `git push -u origin promoteYY`)
