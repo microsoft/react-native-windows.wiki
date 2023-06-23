@@ -67,7 +67,7 @@ To prevent older branches from being published as `latest` we need to change the
 ### 3. Perform manual validation
 Same as above, we want to do a final check to see if there are any issues that may have slipped in.
 
-### 4. Update configurations to release as `latest`
+### 4. Update configurations to release as latest
 1. Create a new branch for the PR (i.e. `git checkout -b promoteYY`)
 2. Run `yarn promote-release --release latest --rnVersion 0.YY`
 3. Create a PR with the results (i.e. `git push -u origin promoteYY`)
