@@ -49,16 +49,20 @@ To schedule the automatic, weekly publish for the branch, add the new branch to 
 
 ## Promoting a Preview to Latest
 
-### 1. Move the current latest release to legacy
+### 1. Move the current latest release `0.XX-stable` to legacy
 To prevent older branches from being published as `latest` we need to change the tag they publish as. To do that:
-1. Check out the current branch for `latest` (the one before preview)
-2. Create a new branch for the PR (i.e. `git checkout -b promoteXX`)
-3. run `yarn promote-release --release legacy --rnVersion 0.XX`
-4. Create a PR with the generated commits to the `latest` branch (i.e. `git push -u origin promoteXX`)
+1. Check out the current branch for `latest` (the one before preview) (i.e. `git checkout 0.XX-stable`)
+2. Make sure your branch is up-to-date with the `microsoft/react-native-windows` repo
+3. Create a new branch for the PR (i.e. `git checkout -b promoteXX`)
+4. Run `yarn promote-release --release legacy --rnVersion 0.XX`
+5. Create a PR with the generated commits to the `latest` branch (i.e. `git push -u origin promoteXX`)
+6. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.XX-stable` branch
 
-### 2. Check out the preview branch
-Ensure there are no pending changes to be published (changefiles in the changes directory).
-> ⚠ *Any changefiles targeting preview that slip through after promotion will have the wrong change type and prevent publishing changes*
+### 2. Check out the preview `0.YY-stable` branch
+1. Check out the current branch for `preview` (i.e. `git checkout 0.YY-stable`)
+2. Make sure your branch is up-to-date with the `microsoft/react-native-windows` repo
+3. Ensure there are no pending changes to be published (changefiles in the changes directory).
+    > ⚠ *Any changefiles targeting preview that slip through after promotion will have the wrong change type and prevent publishing changes*
 
 ### 3. Perform manual validation
 Same as above, we want to do a final check to see if there are any issues that may have slipped in.
@@ -67,3 +71,4 @@ Same as above, we want to do a final check to see if there are any issues that m
 1. Create a new branch for the PR (i.e. `git checkout -b promoteYY`)
 2. Run `yarn promote-release --release latest --rnVersion 0.YY`
 3. Create a PR with the results (i.e. `git push -u origin promoteYY`)
+4. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.YY-stable` branch
