@@ -31,7 +31,7 @@ Recommendation to use the meld tool to merge.
 1. Walk through conflicts and resolve. Note you'll have to manually search for `>>>>>>>`; the conflicts will not show themselves automatically. The strategy here is to go into the Facebook repo and find the commit with the change to that file. See what changes were made and why and then take a look at the current edition of the file in react-native-windows to see if the changes should be applied to the Windows copy. Sometimes the Windows copy of files is a direct copy of the react-native version, other times small sections are changed, other times the entire file is different. In the latter two cases, it may be that the changes should not be merged in because the code sections that had changes don't actually exist in the Windows copy of the file. 
 
 	Typically, if only sections of the file are adjusted for Windows you will see a // [Windows comment around the section alerting you it is a Windows change.
-        Note: Some `>>>>>>` instances are intentional such as those in the E2E testing for `react-native-platform-override`. Be careful not to remove these.
+        Note: Some `>>>>>>` instances are intentional such as those in the E2E testing for `react-native-platform-override`. Also leave the conflict in flowconfig.windows.conflict. Be careful not to remove these.
 
 1. After all conflicts are resolved, run `yarn validate-overrides`. 
 1. Then, run playground locally to do an initial check that RNW and playground are still working. 
