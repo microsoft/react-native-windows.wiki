@@ -52,7 +52,7 @@ Commit your changes, add changelog, and create a PR. Make sure PR description ma
 Sometimes upstream will make a change to ReactCommon that breaks the build on Windows. In this case, here are the steps to follow to fork the ReactCommon code and restore it to a working state.
 
 1. If the folder `vnext/ReactCommon/TEMP_UntilReactCommonUpdate` does not exist, add it.
-2. To this directory add the files that are throwing errors during the build. Make sure to include the relative path to those files within the ReactCommon directory to their path inside `TEMP_UntilReactCommonUpdate`.
+2. To this directory add the files that are throwing errors during the build. Make sure to include the relative path to those files within the ReactCommon directory to their path inside `TEMP_UntilReactCommonUpdate`. 
 3. Make the edits to the broken files that are needed to restore the build.
 4. Run `yarn validate-overrides`; this command should fail and tell you the files that need overrides add to them (should be the same as the list of files you just added to `TEMP_UntilReactCommonUpdate`). 
 5. Use `npx react-native-platform-override add <path_name>` to add the overrides.
