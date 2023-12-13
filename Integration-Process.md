@@ -46,6 +46,14 @@ Commit your changes, add changelog, and create a PR. Make sure PR description ma
 #### `react-native-platform-override`
 [`react-native-platform-override`](https://www.npmjs.com/package/react-native-platform-override) is a tool to manage "platform overrides" for out of tree React Native platforms. We use this package to add, update, and remove overrides from `react-native-windows`. Typically these overrides occur in the JavaScript section of the codebase for sections of code we want to fork from `react-native`.
 
+### Protocols
+For integrations, our goal is to fall no more than _one month_ behind the latest nightly build of React Native. In order to prevent falling behind, here are a couple pieces of protocol we like to follow:
+1. If we are caught up on integrations (i.e. RNW main is using the latest RN nightly build), the dev should integrate the next chunk 7 days later. In other words, when integrations are caught up we should be integrating a one week chunk of RN commits, weekly. 
+1. If we are not caught up on integrations (i.e. RNW main is using a RN nightly build version that is >7 days behind the latest build), the dev should integrate of 14 days (can be less if only behind by 10 days for example). In other words, when integrations are not caught up we should be integrating larger chunks of RN commits. Once an integration is merged, the dev should immediately begin another integration until we are caught up with upstream.
+1. While working on an integration, the integration should be the devs primary focus until the integration is merged. The longer the time taken to complete an integration the more days we have to catch up on later. 
+1. As a general rule of thumb if an integration is taking a dev longer that 7 days to complete, the dev should send an email to key developers on the team to ask for help and gather ideas. If the integration is taking longer than 10 days to complete, the dev should begin to search for the breaking commit. See below for more information on binary searching for the breaking commit. 
+1. If you encounter an issue caused by code upstream which is breaking Windows behavior, reach out to the React Native maintainers on the Discord channel.
+
 ### Troubleshooting
 
 #### Errors in ReactCommon
