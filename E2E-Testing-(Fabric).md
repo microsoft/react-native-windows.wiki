@@ -198,3 +198,32 @@ Snapshots can be updated by either:
 2. Copying from the "snapshots" artifact uploaded from a failing PR into the `test\__snapshots__` directory.
 
 ⚠ Note if you are seeing unexpected changes in the size/offset data within the snapshots, make sure your monitor's display scale to 100%. Windows machines often default to 150%. This is needed in order for the component size and offset data match CI. 
+
+## Writing Functional Tests
+To write functional tests we will make use of WebDriverIO/WinAppDriver API's. To see the full list of API's supported in the E2E test app see [AutomationElement APIs].
+
+### Use setValue()/getText() for TextInput Testing
+The WebDriverIO APIs of `setValue()` and `getText()` can be used to test out the functionality of TextInput components. Here is a sample: 
+
+```ts
+const component = await app.findElementByTestID('test-id');
+await component.waitForDisplayed({timeout: 5000});
+expect(dump).toMatchSnapshot();
+await app.waitUntil(
+  async () => {
+  await component.setValue('Hello World');
+  return (await component.getText()) === 'Hello World';
+},
+{
+  interval: 1500,
+  timeout: 5000,
+  timeoutMsg: `Unable to enter correct text.`,
+},
+);
+expect(await component.getText()).toBe('Hello World');
+```
+
+Note WebDriverIO can sometimes input keyboard input too quickly leading to mistypes. For example, the TextInput in the above sample would read "Helol World" instead of "Hello World". To avoid test failures from this case, we have Jest retry the input until a timeout is reached. If the TextInput still does not display the correct text at the end of the timeout we can confidently say there is an issue with the TextInput control.
+
+### Use click() and dumpVisualTree() for Visual State Change Testing on Components
+The click() and dumpVisualTree() APIs can be used to test how a component visually changes following an onPress event. Here is a sample: 
