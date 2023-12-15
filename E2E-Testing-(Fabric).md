@@ -208,6 +208,7 @@ The WebDriverIO APIs of `setValue()` and `getText()` can be used to test out the
 ```ts
 const component = await app.findElementByTestID('test-id');
 await component.waitForDisplayed({timeout: 5000});
+const dump = await dumpVisualTree('test-id');
 expect(dump).toMatchSnapshot();
 await app.waitUntil(
   async () => {
@@ -227,3 +228,13 @@ Note WebDriverIO can sometimes input keyboard input too quickly leading to misty
 
 ### Use click() and dumpVisualTree() for Visual State Change Testing on Components
 The click() and dumpVisualTree() APIs can be used to test how a component visually changes following an onPress event. Here is a sample: 
+
+```ts
+const component = await app.findElementByTestID('test-id');
+await component.waitForDisplayed({timeout: 5000});
+const dump = await dumpVisualTree('test-id');
+expect(dump).toMatchSnapshot();
+component.click();
+const dump2 = await dumpVisualTree('test-id');
+expect(dump2).toMatchSnapshot();
+```
