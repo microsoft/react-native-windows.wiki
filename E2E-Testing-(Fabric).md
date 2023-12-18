@@ -230,6 +230,18 @@ Note WebDriverIO can sometimes input keyboard input too quickly leading to misty
 The click() and dumpVisualTree() APIs can be used to test how a component visually changes following an onPress event. Here is a sample: 
 
 ```ts
+ const searchBox = await app.findElementByTestID('example_search');
+    await app.waitUntil(
+      async () => {
+        await searchBox.setValue("Cha");
+        return (await searchBox.getText()) === "Cha";
+      },
+      {
+        interval: 1500,
+        timeout: 5000,
+        timeoutMsg: `Unable to enter correct search text into test searchbox.`,
+      },
+    );
 const component = await app.findElementByTestID('test-id');
 await component.waitForDisplayed({timeout: 5000});
 const dump = await dumpVisualTree('test-id');
@@ -237,4 +249,16 @@ expect(dump).toMatchSnapshot();
 component.click();
 const dump2 = await dumpVisualTree('test-id');
 expect(dump2).toMatchSnapshot();
+await app.waitUntil(
+  async () => {
+  await searchBox.setValue(['Backspace', 'Backspace', 'Backspace']);
+    return (await searchBox.getText()) === "";
+  },
+  {
+    interval: 1500,
+    timeout: 5000,
+    timeoutMsg: `Unable to enter correct search text into test searchbox.`,
+  },
+);
 ```
+⚠ When using the click() API you must make sure that the component you are clicking on can be seen within the app window. If the component is currently offscreen (for example the component lives inside of a scrollview and is further down), WebDriverIO will try to click on the component at its offscreen location and end up un-focusing the app window. This causes a bunch of testing errors. Make sure to search for the example you are testing when the sample set is longer than the height of the app window. 
