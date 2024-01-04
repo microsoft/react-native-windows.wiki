@@ -21,8 +21,7 @@ Recommendation to use the meld tool to merge.
 	Look to see if there were bugs fixed that need to also be fixed in Windows source, API changes, or new constants/object types. If these types of changes pop up, file issues. The issues should contain a link to the Facebook change and an explanation of what change should be made to stay in line with Facebook. Also tag the issue with the "Integration Follow-up" Tag. 
 	
 	Note we don't yet have Fabric or Layout Animation supported, so changes related to these you can ignore and not create issues about. 
-
-1. Check in with Vlad and let him know which RN Nightly Build you are integrating. He will create and publish a matching Hermes-Windows package.	
+	
 1. Go to your local copy of react-native-windows. Go to your main branch, and pull in your latest changes from upstream using `git pull upstream main --rebase`. 
 1. Checkout a fresh branch and run `yarn` and `yarn build`. 
 1. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (_example: yarn integrate-rn 0.0.0-20220516-2016-4994b8b5d_).
@@ -36,7 +35,6 @@ Recommendation to use the meld tool to merge.
 1. After all conflicts are resolved, run `yarn validate-overrides`. 
 1. Then, run playground locally to do an initial check that RNW and playground are still working. 
 Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration (It's a good idea to start this PR as a Draft first to make sure all our tests pass).
-1. Update the Hermes Windows version used in the repo. Search all instances of ReactNative.Hermes.Windows and $(HermesVersion) that have nightly build syntax (should have a commit hash at the end of the version name) and update to the new version.
 
 ### Additional Information on Scripts and Packages
 
