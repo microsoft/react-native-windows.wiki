@@ -55,9 +55,12 @@ For integrations, our goal is to fall no more than _one month_ behind the latest
 ### Searching for a Breaking Commit
 When working on an integration, there are some breaks that are hard to track down from debugging the repo alone. If you have been working on an integration for 10 days and cannot find the culprit of an issue, the next step is to begin to track down the offending commit. To do this you will want to use binary search to integrate different nightly builds until you locate the nightly build which introduces the issue. This process can help you debug as the commit range is much smaller and you can concentrate on only the changes made on a particular day. 
 
-### Troubleshooting
+***
 
-#### Errors in ReactCommon
+
+## Troubleshooting
+
+#### Errors in ReactCommon / How to override a file
 Sometimes upstream will make a change to ReactCommon that breaks the build on Windows. In this case, here are the steps to follow to fork the ReactCommon code and restore it to a working state.
 
 1. If the folder `vnext/ReactCommon/TEMP_UntilReactCommonUpdate` does not exist, add it.
@@ -79,3 +82,18 @@ Due to internal tools, please see team OneNote for steps to update binaries if o
 
 ##### VS Linker Errors
 * Seeing a LNK2019 or LNK2001 Error that looks like this? `EventTarget.obj : error LNK2019: unresolved external symbol "public: class facebook::jsi::Value __thiscall facebook::react::InstanceHandle::getInstanceHandle(class facebook::jsi::Runtime &)const " (?getInstanceHandle@InstanceHandle@react@facebook@@QBE?AVValue@jsi@3@AAVRuntime@53@@Z) referenced in function "public: void __thiscall facebook::react::EventTarget::retain(class facebook::jsi::Runtime &)const " (?retain@EventTarget@react@facebook@@QBEXAAVRuntime@jsi@3@@Z)ShadowNode.obj : error LNK2001: unresolved external symbol "public: class facebook::jsi::Value __thiscall facebook::react::InstanceHandle::getInstanceHandle(class facebook::jsi::Runtime &)const " (?getInstanceHandle@InstanceHandle@react@facebook@@QBE?AVValue@jsi@3@AAVRuntime@53@@Z)`. This usually means that RN added a file to ReactCommon upstream and we need to add it to `vnext\Shared\Shared.vcxitems`
+
+##### JSI Changes
+* This integration: https://github.com/microsoft/react-native-windows/pull/12571 pulled in a JSI change that added a method to JSI. These are the step we took to solve it:
+> 1. Update node-jsi-api repo (all projects on RNW use the JSI from this repo) https://github.com/microsoft/node-api-jsi. Corresponding PRs: https://github.com/microsoft/node-api-jsi/pull/7/files and https://github.com/microsoft/node-api-jsi/pull/8/files
+> 2. Update RNW to use new published node-jsi-api repo
+> 3. Update RNW JSI files to include new JSI changes. See: https://github.com/microsoft/react-native-windows/pull/12571/commits/fde68834cbb9e8289b9d3f6f371c0d516ab7fd0e
+> 4. Upgrade RNW JSI_Version to the new version from node-jsi-api repo: https://github.com/microsoft/react-native-windows/pull/12571/commits/58414e2f8ceaecabc59957b1c22f968b50f3a82f
+
+_Note: This is all from the work Vlad did on this integration, if he's in the office, ask him for help! :)_
+
+
+
+
+
+
