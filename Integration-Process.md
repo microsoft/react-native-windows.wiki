@@ -1,4 +1,19 @@
-[Schedule](https://github.com/microsoft/react-native-windows/issues/8353)
+Schedule 2024
+Integration month | Driver
+-- | --
+January | Chiara
+February | Yajur
+March | Tatiana
+April | Marlene
+May | Chiara
+June | Yajur
+July | Tatiana
+August | Marlene
+September | Chiara
+October | Yajur
+November | Tatiana
+December | Marlene
+
 
 We usually integrate one week chunks of Facebook changes at a time. We will use a script to carry out most of the work of the integration. Your main task is to resolve conflicts that appear in the source, make sure the code changes make sense, and file new issues based on the changes that have been added.
 
