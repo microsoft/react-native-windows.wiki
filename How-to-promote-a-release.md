@@ -30,6 +30,7 @@ To prevent breaking stable builds, PRs to stable branches must be expanded to bu
 1. Look for the `buildMatrix` parameters, which typically contain two child nodes: `BuildEnvironment: PullRequest` and `BuildEnvironment: Continuous`
 2. Replace the `Matrix` under `BuildEnvironment: PullRequest` with the `Matrix` from `BuildEnvironment: Continuous`
 3. Commit your changes to your local branch.
+4. Skip the change file check by adding `npx beachball check --branch origin/$(BeachBallBranchName) --verbose 2>&1 | Tee-Object -Variable beachballOutput` in setup.yml. See this commit as an example: https://github.com/microsoft/react-native-windows/commit/11543bb94420586be0523b4b49d0b8e425939a9d
 
 ### 5. Perform PR validation
 Push your results upstream to the `microsoft/react-native-windows` repo as a temporary branch (e.g. assuming you've set up `microsoft/react-native-windows` as the `upstream` remote, and you want a temporary branch `preview-0.64-test`, use `git push -u upstream 0.64-stable:preview-0.64-test`). Manually run the [PR pipeline](https://dev.azure.com/ms/react-native-windows/_build?definitionId=210) against the test branch to detect any issues. It is expected that the "Check for change files" step will fail for manually triggered runs, and any missed test coverage should be run locally.
