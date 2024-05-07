@@ -10,10 +10,12 @@ This wiki is focused on information core contributors of this repo may need to k
 - [Setup](https://github.com/microsoft/react-native-windows/wiki/Setup)
 - [Metro Guide](https://github.com/microsoft/react-native-windows/wiki/Metro-Guide)
 - [CLI](https://github.com/microsoft/react-native-windows/wiki/Contributing-to-the-CLI)
+- [Using the new architecture templates](https://github.com/microsoft/react-native-windows/wiki/Using-the-new-architecture-templates)
 
 ## Testing
 - [E2E Testing (Paper)](https://github.com/microsoft/react-native-windows/blob/main/docs/e2e-testing.md)
 - [E2E Testing (Fabric)](https://github.com/microsoft/react-native-windows/wiki/E2E-Testing-(Fabric))
+- [Manual Validation Script](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
 
 ## Debugging
 - [Getting a JS callstack in the debugger](https://github.com/microsoft/react-native-windows/wiki/Getting-a-JS-callstack-in-the-debugger)
@@ -35,3 +37,5 @@ This wiki is focused on information core contributors of this repo may need to k
 
 ## Other
 - [About the Team](https://github.com/microsoft/react-native-windows/wiki/About)
+- [Flow check](https://github.com/microsoft/react-native-windows/wiki/flow-check)
+- [NativeAnimatedModule](https://github.com/microsoft/react-native-windows/wiki/NativeAnimatedModule)
