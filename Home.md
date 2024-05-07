@@ -8,6 +8,8 @@ This wiki is focused on information core contributors of this repo may need to k
 - [Learning Resources](https://github.com/microsoft/react-native-windows/wiki/Learning-Resources)
 - [Repo Contents](https://github.com/microsoft/react-native-windows/wiki/Repository-Contents)
 - [Setup](https://github.com/microsoft/react-native-windows/wiki/Setup)
+- [Metro Guide](https://github.com/microsoft/react-native-windows/wiki/Metro-Guide)
+- [CLI](https://github.com/microsoft/react-native-windows/wiki/Contributing-to-the-CLI)
 
 ## Testing
 - [E2E Testing (Paper)](https://github.com/microsoft/react-native-windows/blob/main/docs/e2e-testing.md)
@@ -30,3 +32,6 @@ This wiki is focused on information core contributors of this repo may need to k
 - [How to promote a release](https://github.com/microsoft/react-native-windows/wiki/How-to-promote-a-release)
 - [API Documentation](https://github.com/microsoft/react-native-windows/wiki/API-documentation)
 - [Backporting a change](https://github.com/microsoft/react-native-windows/wiki/Backporting-a-Change)
+
+## Other
+- [About the Team](https://github.com/microsoft/react-native-windows/wiki/About)
