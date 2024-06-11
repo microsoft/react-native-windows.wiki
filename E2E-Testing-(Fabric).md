@@ -29,6 +29,7 @@ module.exports = {
   },
 };
 ```
+⚠ Note: If you want to run e2etest, make sure to deploy the test app in Release|x64 from Visual Studio 2022 before running the test command. This is done by loading the RNTesterApp-Fabric solution file in VS 2022 and then deploying it in the Release|x64 config.
 
 **Build the native test app**
 
