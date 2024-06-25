@@ -109,7 +109,7 @@ Now your app should be using your local clone of RNW. Any code changes you make 
 
 While the primary purpose of the `init-windows` command is to support the new architecture app template (`cpp-app`) you can do the steps above with any of the available templates by replacing `--template cpp-app` with `--template XYZ`, where `XYZ` can be:
 
-| Template | Name|
+| Template | Name |
 |:-:|:--|
 | `cpp-app` | React Native Windows Application (New Arch, C++, Win32, Hermes) |
 | `cpp-lib` | React Native Windows Turbo Module (New Arch, C++) |
