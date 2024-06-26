@@ -28,7 +28,7 @@ Normal PRs to the `main` branch run checks against a subset of the build configu
 To prevent breaking stable builds, PRs to stable branches must be expanded to build all of the configurations normally built by CI. This is done by manually updating the `buildMatrix` object parameters in the pipeline `yml` files under `/.ado/jobs/`:
 
 1. Look for the `buildMatrix` parameters, which typically contain two child nodes: `BuildEnvironment: PullRequest` and `BuildEnvironment: Continuous`
-2. Replace the `Matrix` under `BuildEnvironment: PullRequest` with the `Matrix` from `BuildEnvironment: Continuous` (leave out any entries that set the UseExperimentalWinUI3 flag)
+2. Replace the `Matrix` under `BuildEnvironment: PullRequest` with the `Matrix` from `BuildEnvironment: Continuous` **(leave out any entries that set the UseExperimentalWinUI3 flag)**
 3. Commit your changes to your local branch.
 4. Skip the change file check by adding `npx beachball check --branch origin/$(BeachBallBranchName) --verbose 2>&1 | Tee-Object -Variable beachballOutput` in setup.yml. See this commit as an example: https://github.com/microsoft/react-native-windows/commit/11543bb94420586be0523b4b49d0b8e425939a9d
 
