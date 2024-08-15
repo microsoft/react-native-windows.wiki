@@ -71,5 +71,9 @@ Same as above, we want to do a final check to see if there are any issues that m
 ### 4. Update configurations to release as latest
 1. Create a new branch for the PR (i.e. `git checkout -b promoteYY`)
 2. Run `yarn promote-release --release latest --rnVersion 0.YY`
-3. Create a PR with the results (i.e. `git push -u origin promoteYY`)
-4. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.YY-stable` branch
+3. Integrate the final published RN version (yarn integrate-rn 0.YY.0 and any commands in wiki integration instructions)
+4. Create a PR with the results (i.e. `git push -u origin promoteYY`)
+5. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.YY-stable` branch
+
+### 5. Perform manual validation (if integrating a new RN version)
+Same as above, we want to do a final check to see if there are any issues that may have slipped in.
