@@ -4,9 +4,13 @@ This document summarizes the current steps for creating a new RNW project using 
 
 ## 1. Creating a new RN app project `MyApp`
 
-First, we must determine the version of `react-native-windows` you wish to use. For this example, we'll say the `canary` build since that's where active development is occurring.
+First, we must determine the version of `react-native-windows` you wish to use. For this example, we'll say the `canary` build since that's where active development is occurring. If you run the following, you'll get the concrete version of `react-native-windows`'s `canary` tag:
 
-Then, determine which base version of `react-native` you should build the app from, using the `npm show` command:
+```bat
+npm show react-native-windows@canary version
+```
+
+Let's say it returned `0.0.0-canary.868`. Remember that for later, then, determine which base version of `react-native` you should build the app from, again using the `npm show` command:
 
 ```bat
 npm show react-native-windows@canary peerDependencies.react-native
@@ -14,10 +18,10 @@ npm show react-native-windows@canary peerDependencies.react-native
 
 > **Note:** Be sure to substitute the correct version of `react-native-windows`, i.e., if you're targeting `latest`, use `npm show react-native-windows@latest peerDependencies.react-native` instead.
 
-Let's say the command returned `0.74.0-nightly-20231201-c30f2b620`. Then, use `@react-native-community/cli init` to create your app project:
+Let's say the command returned `0.74.0-nightly-20231201-c30f2b620`. Then, use `@react-native-community/cli init` to create your RN app project:
 
 ```bat
-npx --yes @react-native-community/cli@0.74.0-nightly-20231201-c30f2b620 init MyApp --template @react-native-community/template@0.74.0-nightly-20231201-c30f2b620
+npx --yes @react-native-community/cli@latest init MyApp --version 0.74.0-nightly-20231201-c30f2b620
 ```
 
 > **Note:** There was some lag between moving to the `@react-native-community/template` package and actually publishing versions which match every `react-native` version. If project creation fails because the template can't be found, you should try using `next`, then, after the project creation succeeds, change the version of `react-native` in `package.json` to the version you wanted originally. See [microsoft/react-native-windows#13446](https://github.com/microsoft/react-native-windows/issues/13446) for details.
@@ -26,10 +30,10 @@ You should now have a folder named `MyApp` with your base RN app.
 
 ## 2. Adding RNW to the base RN app
 
-Next you'll need to add the version of `react-native-windows` as a dependency to your app (still `canary` in this case). Make sure you're in the app's directory and run:
+Next you'll need to add the version of `react-native-windows` as a dependency to your app (using the concrete version you got earlier `0.0.0-canary.868`). Make sure you're in the app's directory and run:
 
 ```bat
-yarn add react-native-windows@canary
+yarn add react-native-windows@0.0.0-canary.868
 ```
 
 ## 3. Adding the template code from the RNW `cpp-app` template
