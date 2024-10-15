@@ -103,7 +103,7 @@ If you're working on some changes locally in your RNW repo, you can modify the p
     1. In your RNW repo's `vnext` directory, run `yarn link`. **Note:** This only needs to be done once for your machine.
     2. Then, in your app's directory, run:
         ```bat
-        yarn link react-native-windows
+        yarn link C:\code\rnw\vnext
         ```
 
 Now your app should be using your local clone of RNW. Any code changes you make there will be available to your app.
