@@ -109,8 +109,81 @@ Due to internal tools, please see team OneNote for steps to update binaries if o
 
 _Note: This is all from the work Vlad did on this integration, if he's in the office, ask him for help! :)_
 
+##### JSI Change instructions as discussed on 10/16/2024
 
+###### Steps to take
 
+- See the changes in the https://github.com/facebook/hermes repo
+- Assign a version to the change
+- Update JSI files in https://github.com/microsoft/hermes-windows/
+  - Do all required changes to compile with the new and old versions
+  - Produce a new version of Hermes DLL if needed (changes were done to C API)
+- Copy JSI files to https://github.com/microsoft/v8-jsi
+  - Do all required changes to compile with the new and old versions
+  - Produce a new version/branch of v8-jsi
+- Copy JSI files to https://github.com/microsoft/node-api-jsi
+  - Make sure that the tests are passing
+  - Create a PR and new commit
+- Update RNW https://github.com/microsoft/react-native-windows/
+  - Use new version of Hermes
+  - Use new version of V8-JSI
+  - Update `node-api-jsi` commit number that looks like
+    `<NodeApiJsiCommitHash>83cfef428a97627c9185c73da097e42742de56eb</NodeApiJsiCommitHash>`
+    - https://github.com/microsoft/react-native-windows/blob/main/vnext/Microsoft.ReactNative.Cxx/Microsoft.ReactNative.Cxx.vcxitems
+    - https://github.com/microsoft/react-native-windows/blob/main/vnext/Directory.Build.props
+    - Used by ReactCommon - updates react-native package
+  - Update JSI for Chakra
+  - Update JsiAbi
+  - Update Jsi for JsiAbi
 
+###### Supported JSI implementations
 
+- JSI for Node-API
+- JSI for V8
+- JSI for Chakra
+- JSI for JsiAbi
 
+###### What we can do better in future?
+
+- Keep only JSI for Node-API
+- Ask Meta to support JSI versions
+
+###### Current state diagram
+
+```
+                        +------------------+
+                        |  JSI for JsiAbi  |
+                        +------------------+
+                                  |
+                                  V
+                        +------------------+
+                        |      JsiAbi      |
+                        +------------------+
+                                  |
+            +---------------------+---------------------+
+            |                     |                     |
+            V                     V                     V
+  +------------------+  +------------------+  +------------------+
+  | JSI for Node-API |  |  JSI for Chakra  |  |    JSI for V8    |
+  +------------------+  +------------------+  +------------------+
+            |                     |                     |
+            V                     V                     V
+  +------------------+  +------------------+  +------------------+
+  |  Hermes Node-API |  |      Charka      |  |        V8        |
+  +------------------+  +------------------+  +------------------+
+```
+
+###### Future state diagram
+
+```
+                        +------------------+
+                        | JSI for Node-API |
+                        +------------------+
+                                  |
+                       +----------+----------+
+                       |                     |
+                       V                     V
+              +------------------+  +------------------+
+              |  Hermes Node-API |  |   V8 Node-API    |
+              +------------------+  +------------------+
+```
