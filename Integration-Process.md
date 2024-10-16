@@ -148,7 +148,7 @@ _Note: This is all from the work Vlad did on this integration, if he's in the of
 - Keep only JSI for Node-API
 - Ask Meta to support JSI versions
 
-###### Current state diagram
+###### Current JSI related components in RNW
 
 ```
                         +------------------+
@@ -173,7 +173,7 @@ _Note: This is all from the work Vlad did on this integration, if he's in the of
   +------------------+  +------------------+  +------------------+
 ```
 
-###### Future state diagram
+###### Reducing JSI related components in future
 
 ```
                         +------------------+
