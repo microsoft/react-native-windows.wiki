@@ -9,6 +9,7 @@ Here is the set of documentation on how to backport a change into a `0.XX-stable
    1. If the change is small, you can simply go in and manually make the edits.
    1. If the change is larger, run `git cherry-pick <commit>`. 
       1. Note, if you choose this option, it's always safest to delete the change file and rerun `yarn change` at the root of the repo, in case the change type options are different on the `0.XX-stable` branch you want to backport to (i.e. if the 0.XX-stable branch is no longer in preview, the types will change and not adjusting the change file type will break the publish pipeline).
+1. If a PR you picked has changes in yarn.lock, you may want to rerun "yarn" from the root of the repo to get the correct yarn.lock
 1. Now, commit and push your changes (make sure to push to your fork, not upstream): `git push -u origin`.
 1. Create a PR:
    1. Make sure you have selected `0.XX-stable` as the branch you want to compare your changes against (it will default to `main`).
