@@ -1,6 +1,6 @@
-> **Note:** This page is meant to help RNW developers quickly create projects to test changes to RNW itself. If you're not working on RNW, please see  the [official Getting Started docs](https://microsoft.github.io/react-native-windows/docs/getting-started).
+> **Warning:** This page is meant to help RNW developers quickly create projects to test changes to RNW itself. If you're not working on RNW, please see  the [official Getting Started docs](https://microsoft.github.io/react-native-windows/docs/getting-started).
 
-The official docs detail how to create new projects targeting the latest stable versions of RNW. The steps below will help you create new projects to test *specific* versions of RNW.
+The official docs detail how to create new projects targeting the latest stable versions of RNW and is appropriate for all RNW customers. The steps below will help you create new projects to test *specific* versions of RNW and is intended specifically for RNW developers.
 
 # Creating a new RNW app project
 
