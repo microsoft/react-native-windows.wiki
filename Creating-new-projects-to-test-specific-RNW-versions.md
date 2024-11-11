@@ -115,28 +115,29 @@ yarn react-native run-windows --logging
 
 # Using your local RNW repo
 
-If you're working on some changes locally in your RNW repo, you can modify the procedures above as follows to use and test your local copy of RNW, instead of a published version off NPM. Assuming your RNW repo is at `C:\code\rnw`:
+If you've made any local changes to your RNW repo and want to test on a new project, the basic process is to use the `yarn link` command in your project's folder to let it know that you want to use your local RNW repo's packages instead of a version downloaded from NPM.
 
-* To determine which version of `react-native-windows` to use, use the version number in your RNW repo, which can be quickly determined with:
-    ```bat
-    npm show C:\code\rnw\vnext version
-    ```
-* When using `npm show` to determine the version of `react-native` to use, instead use:
-    ```bat
-    npm show C:\code\rnw\vnext peerDependencies.react-native
-    ```
-* **After** adding RNW to the project with `yarn add` you'll then want to link it to your repo instead with `yarn link`:
-    1. In your RNW repo's `vnext` directory, run `yarn link`. **Note:** This only needs to be done once for your machine.
-    2. Then, in your project's directory, run:
-        ```bat
-        yarn link C:\code\rnw\vnext
-        ```
+> **Note:** If you haven't followed the steps above to create our project, you'll need to make sure that your new project is set to use the same version of `react-native-windows` (and `react-native`) as your local RNW repo. So when you're following the steps to `yarn add react-native-windows@VERSION` make sure you're specifying the same version in your `vnext\package.json` file.
 
-Now your project should be using your local clone of RNW. Any code changes you make there will be available to your new project.
+Then, after the `yarn add`, if your RN project is using Classic Yarn (v1.x) you must do the following:
 
-> **Note:** If you make changes to the template itself, you'll need to re-run the `react-native init-windows` to apply those changes to your project's code.
+1. Build your RNW repo with `yarn build`
+1. Run `yarn link` in `<root>\vnext` to link `react-native-windows`
+   > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
+1. Open the target RN project (app/lib) folder
+1. Run `yarn link react-native-windows`
 
-> **Note:** Linking creates a symlink from your project's `node_modules\react-native-windows` to your repo at `C:\code\rnw\vnext`. So when your app builds, the RNW source and outputs will be those within your RNW repo. *Be careful* if you're hopping back and forth between working with the *RNW repo's* code and the *project's* code, (i.e. don't forget to run `yarn build` in the RNW repo to build your TS changes into JS, and don't try to build say, `Microsoft.ReactNative.sln` and `MyApp.sln` at the same time.)
+Otherwise, if you're using the newer Yarn:
+
+1. Build your RNW repo with `yarn build`
+1. Open the target RN project (app/lib) folder (that doesn't have RNW yet)
+1. Run `yarn link <root>\vnext`
+
+In either case, now your project's `node_modules\react-native-windows` should be a symlink to your local RNW repo. This means any changes to RNW in your repo will be used by your app, including changes to `react-native-windows` or the CLI commands in `@react-native-windows/cli`. You will be able to test and debug them as described above.
+
+In this way, you can even test the new project command, `react-native init-windows` in this project folder. The command is even smart enough to know that your using a local RNW repo and will switch to building by source (instead of NuGets, which you won't have) by default.
+
+> **Important:** When linking your RNW repo, remember when the app builds, all RNW library files will be in your local RNW repo's build output folders. So be careful with linking and building more than one app at a time as they can overwrite one another. It's best to do your testing, then delete the test project app after you're done.
 
 # Using other templates with `react-native init-windows`
 
