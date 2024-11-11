@@ -13,29 +13,9 @@ If you want to debug a CLI command as it runs, you can do so by running the comm
 
 # Testing local changes to RNW or its CLI commands on a new project
 
-If you've made any local changes to your RNW repo and want to test on a new project, the basic process is to use the `yarn link` command in your project's folder to let it know that you want to use your local RNW repo's packages instead of a version downloaded from NPM.
+See [Creating new projects to test specific RNW versions](https://github.com/microsoft/react-native-windows/wiki/Creating-new-projects-to-test-specific-RNW-versions), specifically [Using your local RNW repo](https://github.com/microsoft/react-native-windows/wiki/Creating-new-projects-to-test-specific-RNW-versions#using-your-local-rnw-repo).
 
-First, you'll need to make sure that your new app is set to use the same version of `react-native-windows` (and `react-native`) as your local RNW repo. So when you're following the steps to `yarn add react-native-windows@VERSION` make sure you're specifying the same version in your `vnext\package.json` file.
-
-Then, after the `yarn add`, if your RN project is using Classic Yarn (v1.x) you must do the following:
-
-1. Build your RNW repo with `yarn build`
-1. Run `yarn link` in `<root>\vnext` to link `react-native-windows`
-   > If you get an error that another folder has already registered it simply run `yarn unlink` and then try again.
-1. Open the target RN project (app/lib) folder
-1. Run `yarn link react-native-windows`
-
-Otherwise, if you're using the newer Yarn:
-
-1. Build your RNW repo with `yarn build`
-1. Open the target RN project (app/lib) folder (that doesn't have RNW yet)
-1. Run `yarn link <root>\vnext`
-
-In either case, now your project's `node_modules\react-native-windows` should be a symlink to your local RNW repo. This means any changes to RNW in your repo will be used by your app, including changes to `react-native-windows` or the CLI commands in `@react-native-windows/cli`. You will be able to test and debug them as described above.
-
-In this way, you can even test the new project command, `react-native init-windows` in this project folder. The command is even smart enough to know that your using a local RNW repo and will switch to building by source (instead of NuGets, which you won't have) by default.
-
-> **Important:** When linking your RNW repo, remember when the app builds, all RNW library files will be in your local RNW repo's build output folders. So be careful with linking and building more than one app at a time as they can overwrite one another. It's best to do your testing, then delete the test project app after you're done.
+Again, if you want to debug a CLI command as it runs, you can do so by running the command in a new "JavaScript Debug Terminal" in VSCode.
 
 # Testing `react-native-windows-init` on older projects (RNW < 0.75)
 
