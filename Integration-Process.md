@@ -12,7 +12,7 @@ August | Marlene
 September | Chiara
 October | Yajur
 November | Tatiana
-December | Marlene
+December | Chiara
 
 
 We usually integrate one week chunks of Facebook changes at a time. We will use a script to carry out most of the work of the integration. Your main task is to resolve conflicts that appear in the source, make sure the code changes make sense, and file new issues based on the changes that have been added.
