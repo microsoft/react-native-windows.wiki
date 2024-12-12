@@ -35,7 +35,7 @@ module.exports = {
 
 > C:\repo\react-native-windows> `cd packages\e2e-test-app-fabric`
 >
-> C:\repo\react-native-windows\packages\e2e-test-app-fabric> `yarn windows --no-launch --no-deploy`
+> C:\repo\react-native-windows\packages\e2e-test-app-fabric> `yarn windows --release --logging --no-launch`
 
 If you want to run the E2E test app, either run via Visual Studio or launch the executable for the app in the `windows\[x86|x64]\[Release|Debug]\RNTesterApp-Fabric directory.
 
