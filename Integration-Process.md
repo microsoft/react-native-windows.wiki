@@ -1,14 +1,14 @@
-Schedule 2024
+Schedule 2025
 Integration month | Driver
 -- | --
-January | Chiara
-February | Yajur
-March | Tatiana
-April | Marlene
-May | Chiara
-June | Yajur
-July | Tatiana
-August | Marlene
+January | Yajur
+February | Tatiana
+March | Chiara
+April | Yajur
+May | Tatiana
+June | Chiara
+July | Yajur
+August | Tatiana
 September | Chiara
 October | Yajur
 November | Tatiana
