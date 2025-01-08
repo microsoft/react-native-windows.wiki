@@ -35,3 +35,11 @@ Let's say we need to make a RNW-specific version of an upstream file. The Metro 
 The steps are almost entirely the same as for [patching upstream JS files](#patching-an-upstream-js-file). First we'd want to copy the file from `node_modules/react-native/Libraries/LogBox/UI/LogBoxInspectorCodeFrame.js` to `vnext/src-win/Libraries/LogBox/UI/LogBoxInspectorCodeFrame.windows.js`.
 
 Continue with the steps above, the only difference is, when asked for the "override type", choose: `Derived from upstream`. This lets the tooling know that we're not just patching an existing file, we're providing a new file that is derived from it.
+
+## Patching an upstream native file in ReactCommon
+
+Let's say there's an issue in one of the upstream native files in ReactCommon. We build ReactCommon in `vnext\ReactCommon` but sometimes upstream changes either throw warnings (or don't build at all) with MSVC. So until we can get the issue fixed upstream, we can create fork the upstream file into the structure under `vnext/ReactCommon/TEMP_UntilReactCommonUpdate`, which we will use in our builds. For example, let's say there's the upstream `NativeDOM.cpp` that is throwing some build warnings that we want to address.
+
+The steps are almost entirely the same as for [patching upstream JS files](#patching-an-upstream-js-file). First we'd want to copy the file from `node_modules/react-native/ReactCommon/react/nativemodule/dom/NativeDOM.cpp` to `vnext/ReactCommon/TEMP_UntilReactCommonUpdate/react/nativemodule/dom/NativeDOM.cpp`. Note that we need to replicate the relative path structure under the upstream `ReactCommon` under our `TEMP_UntilReactCommonUpdate`.
+
+Continue with the steps above, and be sure to open a tracking issue for removal of the override. There are some exceptions where we've had long-standing forks of ReactCommon files, but in general, our native builds are just "stricter" about some things than they are upstream, so it's usually not that hard to get upstream fixes and the override removed in a future integration.
