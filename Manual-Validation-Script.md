@@ -14,3 +14,4 @@ Other Scenarios Not Covered by Automated Testing:
 - Screen reader, tabbing, and other accessibility scenarios. (Covered later in React Native Gallery accessibility pass, but this is done after the release)
 - Theming (dark, light, high contrast). (Covered later in React Native Gallery accessibility pass, but this is done after the release)
 - Right Click
+- check that web debugging and console.log() work on new app
