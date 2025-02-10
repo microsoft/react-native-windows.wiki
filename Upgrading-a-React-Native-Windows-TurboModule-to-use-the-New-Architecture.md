@@ -16,8 +16,9 @@ Steps to Upgrade a React Native Windows TurboModule:
       +  <ClCompile Include="RNPermissions.cpp" />
       + </ItemGroup>
       ```
-6. Sometimes there will be two copies of certain files created (e.g `pch` files). Only one should be needed - as long as they contain all the headers needed, doesn’t matter which one. 
-7. Add an `ifdef` to `ReactPackageProvider` to decide the correct call to `AddAttributedModules()` based on whether `RnwNewArch` is set to true:
+6. The template will overwrite the module functionality in the {modulename}.cpp and .h files, and replaced with a basic `multiply()` function - these should be added back in.
+7. Sometimes there will be two copies of certain files created (e.g `pch` files). Only one should be needed - as long as they contain all the headers needed, doesn’t matter which one. 
+8. Add an `ifdef` to `ReactPackageProvider` to decide the correct call to `AddAttributedModules()` based on whether `RnwNewArch` is set to true:
       ```
       #ifdef RnwNewArch      
         AddAttributedModules(packageBuilder, true);  
@@ -25,9 +26,9 @@ Steps to Upgrade a React Native Windows TurboModule:
         AddAttributedModules(packageBuilder);  
       #endif
       ```
-8. Try building the solution file for the module. There may be some syntax errors, which you can resolve as appropriate.
-9. Once the solution can build successfully, you can try to upgrade the example app to use the New Architecture. Depending on the setup, this can be done two ways:
+9. Try building the solution file for the module. There may be some syntax errors, which you can resolve as appropriate.
+10. Once the solution can build successfully, you can try to upgrade the example app to use the New Architecture. Depending on the setup, this can be done two ways:
     * If the app is a React Native Test App, it can be generated using the following command: `yarn install-windows-test-app --use-fabric`.
     * Otherwise, run the following command in the root of the example app directory: `yarn react-native init-windows --template cpp-app --overwrite --logging`.
-10. Run the example application and compare the functionality and appearance to the app running Old Architecture.
+11. Run the example application and compare the functionality and appearance to the app running Old Architecture.
 
