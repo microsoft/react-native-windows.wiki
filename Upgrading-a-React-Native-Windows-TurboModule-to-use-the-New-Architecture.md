@@ -7,7 +7,7 @@ Steps to Upgrade a React Native Windows TurboModule:
     * If the library has an `example` application included within the repo, the `cpp-lib` template will try to upgrade the `example` application using the `cpp-app` template. Sometimes this causes issues - if this is happening, or if the repo uses React Native Test App to generate the example application, temporarily delete the example application before running the `cpp-lib` template.
 3. Check for naming issues with some of the overwritten files. For example, if the module you are upgrading is called `FooBar`, the template will automatically look for a solution file titled `FooBar.sln` and overwrite it. If it doesn't find one with that name, it will generate a new one. You should keep the new solution file, as the `cpp-lib` template now builds against the Nugets by default, so there is no need to include the projects in the solution file.
 4. Restore the `example` directory - just run the following command: `git checkout -- example`.
-5. The template will remove some of the includes in the project file needed to be able to run paper code - these should be added back in. Can be done by just looking at the diff and reverting. For example, the following is an example from the Clipboard New Arch PR:
+5. The template will remove some of the includes in the project file needed to be able to run paper code - these should be added back in. Can be done by just looking at the diff and reverting. For example, the following is an example from the react-native-permissions repo:
       ```
       - <ItemGroup>
       -  <None Include="PropertySheet.props" />
