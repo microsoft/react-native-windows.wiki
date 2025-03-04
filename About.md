@@ -7,7 +7,7 @@ Here's a list of the awesome team members within Microsoft that are bringing rea
 | --- | --- | --- |
 | Chris | [chrisglein](http://www.github.com/chrisglein) | Windows |
 | Chiara | [chiaramooney](http://www.github.com/chiaramooney) | Windows (Chris' team) |
-| Jesse | [jeseecol](http://www.github.com/jeseecol) | Windows (Chris' team) |
+| Jesse | [jessecol](http://www.github.com/jessecol) | Windows (Chris' team) |
 | Jon | [jonthysell](http://www.github.com/jonthysell) | Windows (Chris' team) |
 | Tatiana | [TatianaKapos](http://www.github.com/TatianaKapos) | Windows (Chris' team) |
 | Yajur | [YajurG](https://github.com/YajurG) | Windows (Chris' team) |
