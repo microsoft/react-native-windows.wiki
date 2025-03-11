@@ -27,6 +27,8 @@ Any action method from an accessibility provider (i.e. a method which does have 
 
 Every *ComponentView has an instance of CompositionDynamicAutomationProvider. This instance is created during calls to the [EnsureUiaProvider](https://github.com/microsoft/react-native-windows/blob/74a161e31efb70fa20c39fd3d51590fb6fd88401/vnext/Microsoft.ReactNative/Fabric/Composition/CompositionViewComponentView.h#L102) method.
 
+![image](https://github.com/user-attachments/assets/627d7acf-c2f7-4581-8cdb-bbcef4af767e)
+
 # Testing
 We currently have automated validation for most of our accessibility support on Fabric. We use snapshots tests to catch accessibility regressions in the platform. For more information on how snapshot tests work, visit the E2E Testing (Fabric) Wiki page. 
 
