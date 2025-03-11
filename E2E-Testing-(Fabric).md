@@ -10,6 +10,7 @@ A test app, test library and test cases are in [`/packages/e2e-test-app-fabric/`
  - `test` – includes Jest tests using webdriverio
  - `test\__snapshots__` - holds the snapshot files for the Jest Snapshots tests and tree dump tests
  - `windows` – the native win32 app running on the new Fabric architecture
+ - `windows\RNTesterApp-Fabric.cpp` - holds the source code for the DumpVisualTree algorithm which dumps information on the visual tree and UIA tree for a particular control.
  - `jest.config.js` – configuration for Jest and WebDriverIO
  - `jest.setup.js` - setup file for Jest
 
@@ -117,7 +118,34 @@ test application.
 Jest is the test runner used for end-to-end testing, including assertsion libraries, test selection, etc. WebDriverIO setup is
 provided by a custom environment [`@react-native-windows/automation`](../packages/@react-native-windows/automation).
 
+### @react-native-windows/automation
+This is a package that was created to handle the automated launch of an app during a test run. The package also exposes a series of API's that can be used by our Jest tests for interacting with the app and collecting data from it. The automation package takes a dependency on WebDriverIO and WinAppDriver. The package is called when the jest test runner begins running in the e2e-test-app-fabric directory. 
+
+Some of the methods exposed by the automation package include findElementByTestId, setWindowPosition, waitUntil, setValue, getText, and dumpVisualTree. Methods like findElementTestId are implementing via WinAppDriver. Methods like setValue are implemented by WebDriverIO. dumpVisualTree is implemented within e2e-test-app-fabric's native code within RNTesterApp-Fabric.cpp. 
+
 ![image](https://github.com/user-attachments/assets/006c1030-3079-4434-94ca-d9a5950f8334)
+
+### Tree Dump Tests
+The algorithm for the tree dump tests can be found in RNTesterApp-Fabric.cpp inside the `DumpVisualTree` method. The tree dump tests dump both the visual and UIA tree for a particular control and its children. 
+
+Here is the full list of visual tree information dumped during the tests:
+> * Opacity
+> * TestId
+> * AccessibilityLabel
+> * Uri (if Image component)
+> * Size (if Image component)
+> * Scale (if Image component)
+> * Bundle (if Image component)
+> * Type (if Image component)
+> * Comment
+> * Size
+> * Offset
+> * Visual Type
+> * Brush Type
+> * Color
+> * Brush
+
+For the full list of properties dumped from the UIA tree, see the Accessibility Wiki page. 
 
 ## Authoring Tests
 
