@@ -64,3 +64,18 @@ For many of these properties if the value matches the default, it is not added t
 
 Any snapshot test that calls `dumpVisualTree` dumps both the visual and UIA tree for the control.
 
+# Debugging
+To verify that accessibility code is working as expected we use a tool called [Accessibility Insights](https://accessibilityinsights.io/).
+1. Simply run a sample app like playground-composition and then launch Accessibility Insights.
+1. When you hover over a control in the app you should see Accessibility Insights navigate to its Live Inspect tab.
+1. The app should show where the control you are hovering over sits within the UIA tree.
+1. The app should also show the "Properties" view which lists out property information for the control.
+1. If there's a property you want to inspect that isn't showing up in the list of property information, click on the settings icon and adjust which properties you want to be shown. 
+1. Finally, the app shows the "Patterns" view which lists out which patterns are implemented for the control. Some patterns had a drop down with more information about the pattern. Some patterns have actions associated with them. To run an action, click on the "Actions" button beside the pattern. This will open a new window with the available actions. You can then run whichever action you are looking to debug through this window.
+
+![image](https://github.com/user-attachments/assets/4b8f140f-25fb-419a-9909-05fceed1cf31)
+
+To debug accessibility code:
+1. Set a breakpoint within the section of the native code you are interested in debugging. Most likely this will be inside CompositionDynamicAutomationPeer.cpp or UiaHelpers.cpp.
+1. Open Accessibility Insights. Depending on where you set your breakpoint, your app may hit the breakpoint immediately after the Assistive Technology launches.
+1. If testing a particular control/scenario, hover over the desired control or run the desired pattern action. The code should hit your breakpoint at this time. 
