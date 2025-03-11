@@ -63,6 +63,11 @@ Copy the "snapshots" artifact uploaded from a failing PR into the `test\__snapsh
 
 ⚠ Note if you are seeing unexpected changes in the size/offset data within the snapshots, make sure your monitor's display scale to 100%. Windows machines often default to 150%. This is needed in order for the component size and offset data match CI. 
 
+## Test Pipelines
+The E2E tests run in both PR and CI pipelines for RNW. The source for the pipelines can be found in [e2e-test.yml](https://github.com/microsoft/react-native-windows/blob/7dea848e43d2606087e5855c0ded29d4c76d93a0/.ado/jobs/e2e-test.yml). 
+
+The pipelines run `yarn e2etest`. If the run fails, the pipeline will run `yarn e2etest:updateSnapshots` and publish the fresh snapshots as artifacts of the pipeline.
+
 ## Debugging E2E Tests in CI
 ### Increasing verbosity
 By default the only messages printed during tests are related to errors returned by WinAppDriver or assertion failures. It is possible to increase verbosity to show individual WebDriver wire commands by editing [`/packages/e2e-test-app-fabric/jest.config.js`](../packages/e2e-test-app-fabric/jest.config.js).
@@ -112,10 +117,7 @@ test application.
 Jest is the test runner used for end-to-end testing, including assertsion libraries, test selection, etc. WebDriverIO setup is
 provided by a custom environment [`@react-native-windows/automation`](../packages/@react-native-windows/automation).
 
-## Test Pipelines
-The E2E tests run in both PR and CI pipelines for RNW. The source for the pipelines can be found in [e2e-test.yml](https://github.com/microsoft/react-native-windows/blob/7dea848e43d2606087e5855c0ded29d4c76d93a0/.ado/jobs/e2e-test.yml). 
-
-The pipelines run `yarn e2etest`. If the run fails, the pipeline will run `yarn e2etest:updateSnapshots` and publish the fresh snapshots as artifacts of the pipeline.
+![image](https://github.com/user-attachments/assets/3bc09f9f-759f-4e25-be6c-5c31295d5508)
 
 ## Authoring Tests
 
