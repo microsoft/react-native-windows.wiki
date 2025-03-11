@@ -1,8 +1,8 @@
 This Wiki page holds the documentation for the Accessibility feature area for React Native for Windows. This document focuses on the new Fabric architecture. 
 
 # Tracking Items
-Canonical GitHub issue for Accessibility support on Fabric: #11898
-Accessibility Workstream: https://github.com/microsoft/react-native-windows/issues?q=state%3Aopen%20label%3A%22Workstream%3A%20Accessibility%22
+[Canonical GitHub issue for Accessibility support on Fabric](https://github.com/microsoft/react-native-windows/issues/11898)
+[Accessibility Workstream](https://github.com/microsoft/react-native-windows/issues?q=state%3Aopen%20label%3A%22Workstream%3A%20Accessibility%22)
 
 # Relevant Directories/Files
 Most of our accessibility implementation on the new architecture is housed withing [CompositionDynamicAutomationProvider.h/cpp](https://github.com/microsoft/react-native-windows/issues?q=state%3Aopen%20label%3A%22Workstream%3A%20Accessibility%22).
@@ -30,5 +30,32 @@ Every *ComponentView has an instance of CompositionDynamicAutomationProvider. Th
 # Testing
 We currently have automated validation for most of our accessibility support on Fabric. We use snapshots tests to catch accessibility regressions in the platform. For more information on how snapshot tests work, visit the E2E Testing (Fabric) Wiki page. 
 
-Snapshot information for accessibility is dumped within the `DumpUIATreeHelper` method. 
+Snapshot information for accessibility is dumped within the `DumpUIATreeHelper` method. `DumpUIATreeHelper` calls `DumpUIATreeRecurse`. This method dumps property information for the UIA tree of a particular control. It also calls `DumpUIAPatternInfo`which dumps the pattern provider information of a particular control in the UIA tree. 
+
+Here is a complete list of the accessibility information captured in the UIA tree dumps during snapshots tests:
+* AutomationId
+* ControlType
+* HelpText
+* IsEnabled
+* IsKeyboardFocusable
+* LocalizedControlType
+* Name
+* ItemStatus
+* PositionInSet
+* SizeOfSet
+* LiveSetting
+* ValuePattern.IsReadOnly _(if implemented)_
+* ValuePattern.Value _(if implemented)_
+* RangeValuePattern.Value _(if implemented)_
+* RangeValuePattern.Minimum _(if implemented)_
+* RangeValuePattern.Maximum _(if implemented)_
+* RangeValuePattern.IsReadOnly _(if implemented)_
+* TogglePattern.ToggleState _(if implemented)_
+* ExpandCollapsePattern.ExpandCollapseState _(if implemented)_
+* SelectionItemPattern.IsSelected _(if implemented)_
+* SelectionPattern.CanSelectMultiple _(if implemented)_
+* SelecttionPattern.IsSelectionRequired _(if implemented)_
+* TextRangePattern.GetText _(if implemented)_
+
+For many of these properties if the value matches the default, it is not added to the UIA dump to avoid clutter. 
 
