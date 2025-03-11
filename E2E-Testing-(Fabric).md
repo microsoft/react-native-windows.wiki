@@ -117,7 +117,7 @@ test application.
 Jest is the test runner used for end-to-end testing, including assertsion libraries, test selection, etc. WebDriverIO setup is
 provided by a custom environment [`@react-native-windows/automation`](../packages/@react-native-windows/automation).
 
-![image](https://github.com/user-attachments/assets/3bc09f9f-759f-4e25-be6c-5c31295d5508)
+![image](https://github.com/user-attachments/assets/006c1030-3079-4434-94ca-d9a5950f8334)
 
 ## Authoring Tests
 
