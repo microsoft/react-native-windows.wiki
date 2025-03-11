@@ -62,3 +62,5 @@ Here is a complete list of the accessibility information captured in the UIA tre
 
 For many of these properties if the value matches the default, it is not added to the UIA dump to avoid clutter. 
 
+Any snapshot test that calls `dumpVisualTree` dumps both the visual and UIA tree for the control.
+
