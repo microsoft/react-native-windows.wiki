@@ -97,7 +97,7 @@ Here are the artifacts that are produced during the build:
 
 You can access these by going to the AzureDevOps run for your PR and clicking on the artifacts link:
 
-![image](https://github.com/microsoft/react-native-windows/assets/34109996/e24e8c7b-c269-49a7-86be-adeddfa2b001)
+![image](https://github.com/user-attachments/assets/18b60b98-65d8-4e22-9017-959830281e02)
 
 ## Architecture
 
