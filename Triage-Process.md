@@ -49,6 +49,7 @@ For every issue labeled [Needs Triage](https://github.com/microsoft/react-native
     - What is the category of issue?
       - [bug](https://github.com/microsoft/react-native-windows/labels/bug) | [enhancement](https://github.com/microsoft/react-native-windows/labels/enhancement)
       - Failing to assign one of these will trigger the [Invalid Triage](https://github.com/microsoft/react-native-windows/issues?q=is%3Aopen+is%3Aissue+label%3A%22Invalid+Triage%22) condition
+      - (new) Also assign the [Type](https://docs.github.com/en/issues/tracking-your-work-with-issues/configuring-issues/managing-issue-types-in-an-organization) to "bug" | "task" | "feature" (why both? Type is what we're moving towards but we have bots that still work based on labels)
     - Assign at least one Area (e.g. [Area: Animation](https://github.com/microsoft/react-native-windows/labels/Area%3A%20Animation))
     - Is this a partner request? [Partner: AppConsult](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20AppConsult), [Partner: Office](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Office), [Partner: Stream](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Stream), [Partner: Xbox](https://github.com/microsoft/react-native-windows/labels/Partner%3A%20Xbox), or [Partner: 3P](https://github.com/microsoft/react-native-windows/labels/Partner%3A%203P) (for all others)
     - Priority:
