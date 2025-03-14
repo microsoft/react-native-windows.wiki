@@ -10,7 +10,7 @@ What you need to keep track of
 
 2. **Create an issue on our Github labeled 0.XX Release Status.** 
 
-This will keep track of all the work, where the release currently is, and assign out release duties to the team. The release driver will handle anything with <RELEASE DRIVER GITHUB USERNAME> and volunteers from the team will handle anything with <VOLUNTEER GITHUB USERNAME>. Copy and Paste the issue template below into the Github issue.
+This will keep track of all the work, where the release currently is, and assign out release duties to the team. The release driver will handle anything with `<RELEASE DRIVER GITHUB USERNAME>` and volunteers from the team will handle anything with `<VOLUNTEER GITHUB USERNAME>`. Copy and Paste the issue template below into the Github issue.
 
 ```
 ### Summary
