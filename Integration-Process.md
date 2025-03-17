@@ -2,7 +2,7 @@ Schedule 2025
 Integration month | Driver
 -- | --
 January | Yajur
-February | Tatiana
+February | Tatiana / Anupriya (onboarding)
 March | Chiara
 April | Yajur
 May | Tatiana
