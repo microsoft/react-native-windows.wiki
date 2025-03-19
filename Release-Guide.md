@@ -4,7 +4,7 @@ React Native aims to release 4-6 versions of React Native each year. Our goal is
 Our release process should begin right after React Native has published their first release candidate for the next release (v0.XX.0-rc.1). 
 
 ## Process
-Every release should have a release driver. For React Native Windows, @chiaramooney is the current release driver. The release driver is responsible for making sure that all release steps are delegated and carried out, monitoring the release for quality, and keeping the release on pace with upstream.
+Every release should have a release driver. For React Native Windows, @tatianakapos is the current release driver. The release driver is responsible for making sure that all release steps are delegated and carried out, monitoring the release for quality, and keeping the release on pace with upstream.
 
 At the start of the release cycle, the release driver should create a new 0.XX Release Status issue. This issue can be created by copying the content from the previous 0.XX Release Status issue. It can also be found at the bottom of this document. 
 
