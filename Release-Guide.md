@@ -1,5 +1,5 @@
 ## Cadence
-React Native aims to release 3-4 versions of React Native each year. Our goal is to release on time with upstream, ideally aiming for a one week turnaround time between the releases of React Native and React Native Windows. 
+React Native aims to release 4-6 versions of React Native each year. Our goal is to release on time with upstream, ideally aiming for a one week turnaround time between the releases of React Native and React Native Windows. 
 
 Our release process should begin right after React Native has published their first release candidate for the next release (v0.XX.0-rc.1). 
 
