@@ -42,11 +42,13 @@ Manual validation should be performed before publishing the build to ensure ther
 [Details here](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
 
 ### 7. Push the build
-Once ready, re-push your local branch directly to the `microsoft/react-native-windows` repo with the correct name (e.g. assuming the `upstream` remote as above, use `git push -u upstream 0.64-stable`). The [Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081) can now be manually scheduled to run on that branch for the release.
+Once ready, re-push your local branch directly to the `microsoft/react-native-windows` repo with the correct name (e.g. assuming the `upstream` remote as above, use `git push -u upstream 0.64-stable`). The [Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081) and [NuGet Release pipeline](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=163759) can now be manually scheduled to run on that branch for the release.
 
 To schedule the automatic, daily CI for the branch, and the new branch to the [Scheduled Triggers for the CI pipeline](https://dev.azure.com/ms/react-native-windows/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=468&view=Tab_Triggers).
 
-To schedule the automatic, weekly publish for the branch, add the new branch to the [Scheduled Triggers for the Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=63081&view=Tab_Triggers).
+To schedule the automatic, weekly publish (publish npm package, build binary package) for the branch, add the new branch to the [Scheduled Triggers for the Publish pipeline](https://dev.azure.com/microsoft/ReactNative/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=63081&view=Tab_Triggers).
+
+To schedule the automatic, weekly release (release binary package to NuGet) for the branch, add the new branch to the [Scheduled Triggers for the NuGet Release pipeline](https://dev.azure.com/microsoft/ReactNative/_apps/hub/ms.vss-ciworkflow.build-ci-hub?_a=edit-build-definition&id=163759&view=Tab_Triggers).
 
 ## Promoting a Preview to Latest
 
@@ -57,7 +59,8 @@ To prevent older branches from being published as `latest` we need to change the
 3. Create a new branch for the PR (i.e. `git checkout -b promoteXX`)
 4. Run `yarn promote-release --release legacy --rnVersion 0.XX`
 5. Create a PR with the generated commits to the `latest` branch (i.e. `git push -u origin promoteXX`)
-6. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.XX-stable` branch
+6. After the PR is merged, wait for (or kick off, if you haven't set the automatic trigger) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.XX-stable` branch
+7. After the Publish completes, wait for (or kick off, if you haven't set the automatic trigger) a new [NuGet Release run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=163759) for the `0.XX-stable` branch (be sure, when running this manually, to select the correct Publish pipeline run under `Resources` > `Publish [Publish]`)
 
 ### 2. Check out the preview `0.YY-stable` branch
 1. Check out the current branch for `preview` (i.e. `git checkout 0.YY-stable`)
@@ -74,6 +77,7 @@ Same as above, we want to do a final check to see if there are any issues that m
 3. Integrate the final published RN version (yarn integrate-rn 0.YY.0 and any commands in wiki integration instructions)
 4. Create a PR with the results (i.e. `git push -u origin promoteYY`)
 5. After the PR is merged, wait for (or kick off) a new [Publish run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=63081&_a=summary) for the `0.YY-stable` branch
+6. After the Publish completes, wait for (or kick off, if you haven't set the automatic trigger) a new [NuGet Release run](https://dev.azure.com/microsoft/ReactNative/_build?definitionId=163759) for the `0.YY-stable` branch (be sure, when running this manually, to select the correct Publish pipeline run under `Resources` > `Publish [Publish]`)
 
 ### 5. Perform manual validation (if integrating a new RN version)
 Same as above, we want to do a final check to see if there are any issues that may have slipped in.
