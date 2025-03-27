@@ -6,7 +6,9 @@ The official docs detail how to create new projects targeting the latest stable 
 
 ## Creating a new RNW app project using `creaternwapp.cmd`:
 
-The [creaternwapp.cmd](https://github.com/jonthysell/DevScripts/blob/main/react-native/creaternwapp.cmd) utility script which automates the manual steps below (while also creating git commits at each stage of the process) and makes it relatively easy to create new RNW app projects for testing.
+The [creaternwapp.cmd](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd) utility script which automates the manual steps below (while also creating git commits at each stage of the process) and makes it relatively easy to create new RNW app projects for testing.
+
+> **Important**: The script is used for making new standalone RNW app projects that live **outside** of the RNW repo. New app projects within the RNW repo (usually under `packages`) have different requirements and aren't supported.
 
 The script lets you specify the version of `react-native-windows` you want (defaults to `latest`) with the `/rnw` flag, and will take care of setting up an app project with the correct version of `react-native`. For example, to create a new app named `MyApp` targeting `react-native-windows@canary`, simply run:
 
@@ -22,7 +24,7 @@ Normally, if you want to create an RNW app which uses your local RNW repo (inste
 
 As usual, the script will make sure that all the correct package versions are used.
 
-> **Note:** By default, creating a new project with the `cpp-app` template against a published version of RNW will set up the new project to use the NuGet packages. However, when using `/linkrnw` to use your local RNW repo, the new project will build against the source in your RNW repo.
+> **Note:** By default, creating a new project with the `cpp-app` template against a published version of RNW will set up the new project to use the published NPM and NuGet packages. However, when using `/linkrnw` to use your local RNW repo, the new project will build against the source in your RNW repo.
 
 However you do it, with the project created, you should now be able to build and run your RNW app with `yarn windows` as usual.
 
