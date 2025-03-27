@@ -4,7 +4,7 @@ The official docs detail how to create new projects targeting the latest stable 
 
 # Creating a new RNW app project
 
-## Creating a new RNW app project using `creaternwapp.cmd` (Recommended):
+## Creating a new RNW app project using `creaternwapp.cmd`:
 
 The [creaternwapp.cmd](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd) utility script which automates the general manual steps below (while also creating git commits at each stage of the process) and is the recommended way to create new RNW app projects for testing.
 
