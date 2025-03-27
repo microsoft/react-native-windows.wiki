@@ -4,11 +4,11 @@ The official docs detail how to create new projects targeting the latest stable 
 
 # Creating a new RNW app project
 
-## Creating a new RNW app project using `creaternwapp.cmd`:
+## Creating a new RNW app project using `creaternwapp.cmd` (Recommended):
 
-The [creaternwapp.cmd](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd) utility script which automates the manual steps below (while also creating git commits at each stage of the process) and makes it relatively easy to create new RNW app projects for testing.
+The [creaternwapp.cmd](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd) utility script which automates the general manual steps below (while also creating git commits at each stage of the process) and is the recommended way to create new RNW app projects for testing.
 
-> **Important**: The script is used for making new standalone RNW app projects that live **outside** of the RNW repo. New app projects within the RNW repo (usually under `packages`) have different requirements and aren't supported.
+> **Important**: The script is used for making new standalone RNW app projects that live **outside** of the RNW repo. New app projects within the RNW repo (usually under `packages`) have different requirements and aren't directly supported by the script.
 
 The script lets you specify the version of `react-native-windows` you want (defaults to `latest`) with the `/rnw` flag, and will take care of setting up an app project with the correct version of `react-native`. For example, to create a new app named `MyApp` targeting `react-native-windows@canary`, simply run:
 
@@ -22,13 +22,15 @@ Normally, if you want to create an RNW app which uses your local RNW repo (inste
 
 `creaternwapp.cmd /linkrnw MyApp`
 
-As usual, the script will make sure that all the correct package versions are used.
+As usual, the script will make sure that all the correct package versions are used (specifically, matching the current state of your local repo).
 
 > **Note:** By default, creating a new project with the `cpp-app` template against a published version of RNW will set up the new project to use the published NPM and NuGet packages. However, when using `/linkrnw` to use your local RNW repo, the new project will build against the source in your RNW repo.
 
 However you do it, with the project created, you should now be able to build and run your RNW app with `yarn windows` as usual.
 
 ## Creating a new RNW app project manually
+
+> **Reminder:** The `creaternwapp.cmd` script described above does all of this for you (including handling special cases like `nightly`) and is the preferred approach.
 
 ### 1. Creating a new RN app project `MyApp`
 
@@ -55,6 +57,8 @@ npx --yes @react-native-community/cli@latest init MyApp --version 0.74.0-nightly
 > **Note:** There was some lag between moving to the `@react-native-community/template` package and actually publishing versions which match every `react-native` version. If project creation fails because the template can't be found, you should try using `next`, then, after the project creation succeeds, change the version of `react-native` in `package.json` to the version you wanted originally. See [microsoft/react-native-windows#13446](https://github.com/microsoft/react-native-windows/issues/13446) for details.
 
 You should now have a folder named `MyApp` with your base RN app.
+
+> **Note:** When testing against any "nightly" version of RN, `@react-native-community/cli init` will ignore your version request and use a generic "nightly" template. You will then need to manually fix all of the versions in the new app's `package.json`.
 
 ### 2. Adding RNW to the base RN app
 
@@ -98,6 +102,8 @@ Let's say the command returned `0.74.0-nightly-20231201-c30f2b620`. Then, use `y
 yarn upgrade react-native@0.74.0-nightly-20231201-c30f2b620
 yarn upgrade react-native-windows@0.0.0-canary.761
 ```
+
+> **Note:** You may need to do similar steps to upgrade the host of other packages in your app's dependencies that start with `@react-native/*`, `@react-native-community/*` and `@react-native-windows/*`.
 
 ## 2. Re-run the template code from the RNW `cpp-app` template
 
