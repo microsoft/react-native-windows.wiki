@@ -298,3 +298,18 @@ await app.waitUntil(
 );
 ```
 ⚠ When using the click() API you must make sure that the component you are clicking on can be seen within the app window. If the component is currently offscreen (for example the component lives inside of a scrollview and is further down), WebDriverIO will try to click on the component at its offscreen location and end up un-focusing the app window. This causes a bunch of testing errors. Make sure to search for the example you are testing when the sample set is longer than the height of the app window. 
+
+### Use moveTo() to test onHover Testing on Components
+The moveTo() API can be used to test onHover events in React Native apps. Here is a sample: 
+```ts
+const component = await app.findElementByTestID(
+      'pressable_feedback_events_button',
+    );
+    await component.waitForDisplayed({timeout: 20000});
+    const dump = await dumpVisualTree('pressable_feedback_events_button');
+    expect(dump).toMatchSnapshot();
+    await component.moveTo();
+    <check if onHover event occurred by dumping Visual Tree of element (if visual change onHover) or other>
+```
+
+The moveTo() API moves the mouse to the location of the caller component. This should trigger the onHover event for the component.
