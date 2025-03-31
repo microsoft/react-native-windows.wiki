@@ -16,6 +16,8 @@ A test app, test library and test cases are in [`/packages/e2e-test-app-fabric/`
 
 ## Running Tests
 
+Make sure you have installed the RNW dependencies. For more information, see [System Requirements](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies). 
+
 **Install [WinAppDriver v1.2.1](https://github.com/microsoft/WinAppDriver/releases/download/v1.2.1/WindowsApplicationDriver_1.2.1.msi)**
 
 This will be automatically done for you if you use the [RNW dependency script](https://microsoft.github.io/react-native-windows/docs/rnw-dependencies) with `rnwDev` as an argument.
@@ -30,6 +32,8 @@ module.exports = {
   },
 };
 ```
+You may also need to install WinAppSDK if it is not already installed on your machine. See [here](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/downloads) to download. 
+
 ⚠ Note: If you want to run e2etest, make sure to deploy the test app in Release|x64 from Visual Studio 2022 before running the test command. This is done by loading the RNTesterApp-Fabric solution file in VS 2022 and then deploying it in the Release|x64 config.
 
 **Build the native test app**
