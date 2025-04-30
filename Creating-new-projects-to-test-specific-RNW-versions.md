@@ -14,9 +14,9 @@ The script lets you specify the version of `react-native-windows` you want (defa
 
 `creaternwapp.cmd /rnw canary MyApp`
 
-This will give you a new RNW app using the New Architecture `cpp-app` template. To create an RNW app using an old template, simply specify `/lt` like so:
+This will give you a new RNW app using the New Architecture `cpp-app` template. To create an RNW app using an old template, simply specify `/t` like so:
 
-`creaternwapp.cmd /rnw canary /lt old/uwp-cpp-app MyApp`
+`creaternwapp.cmd /rnw canary /t old/uwp-cpp-app MyApp`
 
 Normally, if you want to create an RNW app which uses your local RNW repo (instead of a published version), you would [follow the steps below to yarn link your RNW repo](#using-your-local-rnw-repo). However, `creaternwapp.cmd` can set up the yarn linking for you. Simply specify `/linkrnw` at project creation like so:
 
@@ -156,6 +156,4 @@ While the primary purpose of the `init-windows` command is to support the new ar
 | `cpp-app` | React Native Windows Application (New Arch, C++, Win32, Hermes) |
 | `cpp-lib` | React Native Windows Turbo Module (New Arch, C++) |
 | `old/uwp-cpp-app` | React Native Windows Application (Old Arch, UWP, C++) |
-| `old/uwp-cpp-lib` | React Native Windows Library (Old Arch, UWP, C++) |
 | `old/uwp-cs-app` | React Native Windows Application (Old Arch, UWP, C#)  |
-| `old/uwp-cs-lib` | React Native Windows Library (Old Arch, UWP, C#)  |
