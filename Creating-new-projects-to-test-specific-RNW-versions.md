@@ -8,7 +8,7 @@ The official docs detail how to create new projects targeting the latest stable 
 
 The [creaternwapp.cmd](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd) utility script which automates the general manual steps below (while also creating git commits at each stage of the process) and is the recommended way to create new RNW app projects for testing.
 
-> **Important**: The script is used for making new standalone RNW app projects that live **outside** of the RNW repo. New app projects within the RNW repo (usually under `packages`) have different requirements and aren't directly supported by the script.
+> **Important**: The script is used for making new standalone RNW app projects that live **outside** of the RNW repo. New app projects within the RNW repo (usually under `packages`) have different requirements. If you want to add a new app project to the RNW repo, use this script to create the initial project **outside** of the repo first, copy only the relevant source files into the repo (i.e. not including `.git/` and `node_modules/`), then modify the source to align with the other projects in the RNW repo.
 
 The script lets you specify the version of `react-native-windows` you want (defaults to `latest`) with the `/rnw` flag, and will take care of setting up an app project with the correct version of `react-native`. For example, to create a new app named `MyApp` targeting `react-native-windows@canary`, simply run:
 
