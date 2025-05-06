@@ -3,7 +3,7 @@ New Architecture has been released on React Native Windows from 0.76 onwards! It
 Steps to Upgrade a React Native Windows TurboModule:
 
 1. Upgrade the module's version of React Native Windows to >= 0.76. React Native Windows officially supports usage of New Architecture apps from 0.76, so the module will need to be on a supported version.
-2. Run the `cpp-lib` template in the root of the library (this may not necessarily be the root of the repo - look for a `windows` folder, the directory with it should be the root).
+2. Run the `cpp-lib` template in the root of the library (this may not necessarily be the root of the repo - look for a `windows` folder, the directory with it should be the root): `yarn react-native init-windows --template cpp-app --overwrite`.
     * If the library has an `example` application included within the repo, the `cpp-lib` template will try to upgrade the `example` application using the `cpp-app` template. Sometimes this causes issues - if this is happening, or if the repo uses React Native Test App to generate the example application, temporarily delete the example application before running the `cpp-lib` template.
 3. Check for naming issues with some of the overwritten files. For example, if the module you are upgrading is called `FooBar`, the template will automatically look for a solution file titled `FooBar.sln` and overwrite it. If it doesn't find one with that name, it will generate a new one. You should keep the new solution file, as the `cpp-lib` template now builds against the Nugets by default, so there is no need to include the projects in the solution file.
 4. Restore the `example` directory - just run the following command: `git checkout -- example`.
