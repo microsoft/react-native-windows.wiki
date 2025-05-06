@@ -16,6 +16,7 @@ This wiki is focused on information core contributors of this repo may need to k
 - [E2E Testing (Paper)](https://github.com/microsoft/react-native-windows/blob/main/docs/e2e-testing.md)
 - [E2E Testing (Fabric)](https://github.com/microsoft/react-native-windows/wiki/E2E-Testing-(Fabric))
 - [Manual Validation Script](https://github.com/microsoft/react-native-windows/wiki/Manual-Validation-Script)
+- [Pipeline Testing Overview](https://github.com/microsoft/react-native-windows/wiki/Pipeline-tests-Overview)
 
 ## Debugging
 - [Getting a JS callstack in the debugger](https://github.com/microsoft/react-native-windows/wiki/Getting-a-JS-callstack-in-the-debugger)
