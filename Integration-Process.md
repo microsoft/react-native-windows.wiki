@@ -1,18 +1,18 @@
 Schedule 2025
 Integration month | Driver
 -- | --
-January | Yajur
-February | Tatiana / Anupriya (onboarding)
-March | Chiara
-April | Yajur
-May | Tatiana
-June | Chiara
-July | Yajur
-August | Tatiana
-September | Chiara
-October | Yajur
-November | Tatiana
-December | Chiara
+January | Yajur / Anupriya (onboarding)
+February | Anupriya / Abhijeet (onboarding)
+March | Abhijeet / Harini (onboarding)
+April | Harini / Sharath (onboarding)
+May | Sharath / Sameer (onboarding)
+June | Sameer / Vineeth (onboarding)
+July | Anupriya
+August | Abhijeet
+September | Harini
+October | Sharath
+November | Sameer
+December | Vineeth
 
 
 We usually integrate one week chunks of Facebook changes at a time. We will use a script to carry out most of the work of the integration. Your main task is to resolve conflicts that appear in the source, make sure the code changes make sense, and file new issues based on the changes that have been added.
