@@ -12,6 +12,8 @@ At the start of the release cycle, the release driver should create a new 0.XX R
 Release notes should contain descriptions of all key changes in the platform. Our release notes are broken down into sections for reliability, new features, other, and breaking changes. If we have made significant changes to one section of the platform, we will also add a dedicated section to call out those changes. Change descriptions should include a summary of the change and a link to the change's commit. Recently, we added a section to our PR Template which includes an option to enter a change description. Use this description in the release notes, if it is specified. 
 
 The release notes should also include the date range for the React Native and React Native Windows commits included in the release. 
+Example format: Explanation. [PRName (#00000) · microsoft/react-native-windows@aaaaaaa (github.com)](link)
+
 
 The release notes should be posted under GitHub Releases for the repository once the first v0.XX.0-preview.0 has been published. Before posting, the release notes should be shared with the team to confirm all changes were effectively captured. 
 
