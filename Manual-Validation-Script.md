@@ -7,7 +7,7 @@
 
 Other Scenarios Not Covered by Automated Testing:
 - Test Fast Refresh behavior in both UWP and Xaml Islands scenarios.
-- Flyout/Popout launch
+- Flyout/Popout launch on old arch and Modal on new arch
 - Cross platform apps attempting to use new architecture on iOS and Android and old architecture on Windows.
 - Apps with multiple windows.
 - Verification that release builds display content (for freshly created apps and apps upgraded from an older version).
