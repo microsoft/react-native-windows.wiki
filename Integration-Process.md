@@ -50,9 +50,11 @@ Recommendation to use the meld tool to merge.
 	Typically, if only sections of the file are adjusted for Windows you will see a // [Windows comment around the section alerting you it is a Windows change.
         Note: Some `>>>>>>` instances are intentional such as those in the E2E testing for `react-native-platform-override`. Also leave the conflict in flowconfig.windows.conflict. Be careful not to remove these.
 
-1. run `yarn change` and `yarn lint:fix` and after fixing all linting issues. Push the changes in a new branch
 
 1. After all conflicts are resolved, run `yarn validate-overrides`. 
+
+1. run `yarn lint:fix` and after fixing all linting issues. Push the changes in a new branch.
+
 1. Then, run playground locally to do an initial check that RNW and playground are still working. 
 Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration (It's a good idea to start this PR as a Draft first to make sure all our tests pass).
 
