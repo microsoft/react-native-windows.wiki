@@ -5,7 +5,7 @@ For information on our testing progress, see [E2E Testing Progress](https://gith
 
 ## e2e-test-app-fabric project structure
 
-A test app, test library and test cases are in [`/packages/e2e-test-app-fabric/`](../packages/e2e-test-app-fabric), and are organized as below.
+A test app, test library and test cases are in [`/packages/e2e-test-app-fabric/`](https://github.com/microsoft/react-native-windows/tree/main/packages/e2e-test-app-fabric), and are organized as below.
 
  - `test` – includes Jest tests using webdriverio
  - `test\__snapshots__` - holds the snapshot files for the Jest Snapshots tests and tree dump tests
