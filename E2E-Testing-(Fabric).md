@@ -46,7 +46,10 @@ If you want to run the E2E test app, either run via Visual Studio or launch the 
 
 **Running all tests**
 
-⚠ Set your monitor's display scale to 100%. Windows machines often default to 150%. This is needed in order for the component size and offset data match CI. 
+⚠ Set your monitor's display scale to 100%. Windows machines often default to 150%. This is needed in order for the component size and offset data match CI.
+
+⚠ Make sure that you use Light mode instead of Dark mode. Otherwise the snapshot comparison will fail because of different RGB colors.
+
 > C:\repo\react-native-windows\packages\e2e-test-app-fabric> `yarn e2etest`
 
 **Running a specific test**
