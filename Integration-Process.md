@@ -92,6 +92,10 @@ Sometimes upstream will make a change to ReactCommon that breaks the build on Wi
 3. Make the edits to the broken files that are needed to restore the build. Edits should be surrounded by _// [Windows #issuenumber ... code ... // Windows]_ comments to help the next developer. 
 4. Run `yarn validate-overrides`; this command should fail and tell you the files that need overrides add to them (should be the same as the list of files you just added to `TEMP_UntilReactCommonUpdate`). 
 5. Use `npx react-native-platform-override add <path_name>` to add the overrides.
+eg:
+<img width="1314" height="124" alt="image" src="https://github.com/user-attachments/assets/97e7a188-2a06-4008-8502-e8aa6eec3b04" />
+
+
 6. Create an issue to track the removal of the forked files following fixes upstream. The issue at minimum should have the integration where the override was introduced and the PR from upstream that created the issue. Make sure to link this issue in the override.json and imbedded it into the override file as a comment
 7. Commit your changes.
 8. Make a PR upstream to react-native with the required fixes. Link PR to issue tracking forked file removal. 
