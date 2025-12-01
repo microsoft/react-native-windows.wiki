@@ -38,12 +38,11 @@ Recommendation to use the meld tool to merge.
 	Note we don't yet have Fabric or Layout Animation supported, so changes related to these you can ignore and not create issues about. 
 	
 1. Go to your local copy of react-native-windows. Go to your main branch, and pull in your latest changes from upstream using `git pull upstream main --rebase`. 
-1. Checkout a fresh branch and run `yarn`. 
+1. Manually check if "@react-native-community/template" is using the latest matching nightly version. Check npm and see if we are using the correctly nightly in "packages\@rnw-scripts\integrate-rn\package.json", if not update the nightly version and commit those changes.
+1. Checkout a fresh branch and run `yarn`.
 1. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (_example: yarn integrate-rn 0.0.0-20220516-2016-4994b8b5d_).
-
-	We also need to manually check if "@react-native-community/template" is using the lastest matching nightly version. Check npm and see if we are using the correctly nightly in "packages\@rnw-scripts\integrate-rn\package.json"
-
 1. Run `npx react-native-platform-override upgrade`
+1. Commit your changes with conflicts, so it will be helpful reviewers to look for conflicts.
 1. Open source with `code .`. 
 1. Walk through conflicts and resolve. Note you'll have to manually search for `>>>>>>>`; the conflicts will not show themselves automatically. The strategy here is to go into the Facebook repo and find the commit with the change to that file. See what changes were made and why and then take a look at the current edition of the file in react-native-windows to see if the changes should be applied to the Windows copy. Sometimes the Windows copy of files is a direct copy of the react-native version, other times small sections are changed, other times the entire file is different. In the latter two cases, it may be that the changes should not be merged in because the code sections that had changes don't actually exist in the Windows copy of the file. 
 
@@ -51,7 +50,7 @@ Recommendation to use the meld tool to merge.
         Note: Some `>>>>>>` instances are intentional such as those in the E2E testing for `react-native-platform-override`. Also leave the conflict in flowconfig.windows.conflict. Be careful not to remove these.
 
 
-1. After all conflicts are resolved, run `yarn validate-overrides`. 
+1. After all conflicts are resolved, again commit your changes with commit message "resolve conflicts"(helpful for reviewers). After that run `yarn validate-overrides`. 
 
 1. run `yarn lint:fix` and after fixing all linting issues. Push the changes in a new branch.
 
