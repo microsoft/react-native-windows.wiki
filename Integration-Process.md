@@ -54,6 +54,8 @@ Recommendation to use the meld tool to merge.
 
 1. run `yarn lint:fix` and after fixing all linting issues. Push the changes in a new branch.
 
+1. After everything is done, search for previous integration nightly in our codebase, if anything old, replace it with the nightly you are integrating with.(Recently facing this issue)
+
 1. Then, run playground locally to do an initial check that RNW and playground are still working. 
 Commit your changes, add changelog, and create a PR. Make sure PR description matches structure of past integration PR's. Should list out Facebook commit range and link. Should list out and link any issues opened from integration (It's a good idea to start this PR as a Draft first to make sure all our tests pass).
 
