@@ -38,7 +38,7 @@ Recommendation to use the meld tool to merge.
 	Note we don't yet have Fabric or Layout Animation supported, so changes related to these you can ignore and not create issues about. 
 	
 1. Go to your local copy of react-native-windows. Go to your main branch, and pull in your latest changes from upstream using `git pull upstream main --rebase`. 
-1. Manually check if "@react-native-community/template" is using the latest matching nightly version. Check npm and see if we are using the correctly nightly in "packages\@rnw-scripts\integrate-rn\package.json", if not update the nightly version and commit those changes.
+1. Manually check if "@react-native-community/template" is using the latest matching nightly version. Check npm and see if we are using the correctly nightly in "packages\@rnw-scripts\integrate-rn\package.json", if not update the nightly version and commit those changes. Also update [creaternwapp](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd#L120)
 1. Checkout a fresh branch and run `yarn`.
 1. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (_example: yarn integrate-rn 0.0.0-20220516-2016-4994b8b5d_).
 1. Run `npx react-native-platform-override upgrade`
