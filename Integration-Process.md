@@ -41,6 +41,19 @@ Recommendation to use the meld tool to merge.
 1. Manually check if "@react-native-community/template" is using the latest matching nightly version. Check npm and see if we are using the correctly nightly in "packages\@rnw-scripts\integrate-rn\package.json", if not update the nightly version and commit those changes. Also update [creaternwapp](https://github.com/microsoft/react-native-windows/blob/main/vnext/Scripts/creaternwapp.cmd#L120)
 1. Checkout a fresh branch and run `yarn`.
 1. Run `yarn integrate-rn <nightly build version`>, where the nightly build version is the full version name you got <new commit hash 2> from (_example: yarn integrate-rn 0.0.0-20220516-2016-4994b8b5d_).
+1. Maunally verfy for the version of nightly builds in below file paths
+`packages/@office-iss/react-native-win32-tester/package.json
+packages/@office-iss/react-native-win32/package.json
+packages/@react-native-windows/tester/package.json
+packages/@react-native/monorepo/package.json
+packages/@react-native/tester/package.json
+packages/@rnw-scripts/babel-react-native-config/package.json
+packages/@rnw-scripts/metro-dev-config/package.json
+packages/e2e-test-app-fabric/package.json
+packages/sample-app-fabric/package.json
+packages/sample-custom-component/package.json
+vnext/package.json`
+
 1. Run `npx react-native-platform-override upgrade`
 1. Commit your changes with conflicts, so it will be helpful reviewers to look for conflicts.
 1. Open source with `code .`. 
