@@ -78,6 +78,71 @@ expect(metrics).toMatchPerfSnapshot()
   ├── compares against thresholds
   └── updates baseline when --updateSnapshot
 ```
+=================================================================================================================================
 
+
+
+## Folder Structure
+
+```
+packages/e2e-test-app-fabric/
+├── jest.perf.config.js                          # Jest config (maxWorkers:1, .perf-test pattern)
+├── jest.perf.setup.ts                           # Test setup (registers toMatchPerfSnapshot matcher)
+└── test/__perf__/
+    ├── core/                                    # 9 core component tests
+    │   ├── View.perf-test.tsx
+    │   ├── Text.perf-test.tsx
+    │   ├── TextInput.perf-test.tsx
+    │   ├── Button.perf-test.tsx
+    │   ├── Image.perf-test.tsx
+    │   ├── ScrollView.perf-test.tsx
+    │   ├── Switch.perf-test.tsx
+    │   ├── Modal.perf-test.tsx
+    │   ├── ActivityIndicator.perf-test.tsx
+    │   └── __perf_snapshots__/                  # Baseline JSONs (one per test)
+    ├── interactive/                             # 3 interactive component tests
+    │   ├── Pressable.perf-test.tsx
+    │   ├── TouchableOpacity.perf-test.tsx
+    │   ├── TouchableHighlight.perf-test.tsx
+    │   └── __perf_snapshots__/
+    └── list/                                    # 2 list component tests
+        ├── FlatList.perf-test.tsx
+        ├── SectionList.perf-test.tsx
+        └── __perf_snapshots__/
+
+packages/@react-native-windows/perf-testing/src/
+├── index.ts                                     # Public API exports
+├── base/
+│   └── ComponentPerfTestBase.ts                 # Abstract base class for tests
+├── core/
+│   ├── measurePerf.ts                           # Timing engine (React.Profiler + performance.now)
+│   ├── PerfProfiler.tsx                         # React.Profiler wrapper
+│   └── statistics.ts                            # mean, median, stdDev
+├── interfaces/
+│   ├── IComponentPerfTest.ts                    # Test interface contract
+│   ├── PerfMetrics.ts                           # Result shape
+│   └── PerfThreshold.ts                         # Threshold config shape
+├── matchers/
+│   ├── toMatchPerfSnapshot.ts                   # Custom Jest matcher
+│   └── snapshotManager.ts                       # Baseline file read/write
+├── scenarios/
+│   ├── MountScenario.ts
+│   ├── UnmountScenario.ts
+│   └── RerenderScenario.ts
+├── config/
+│   ├── defaultConfig.ts                         # Default runs, warmup, thresholds
+│   └── thresholdPresets.ts                      # strict / standard / relaxed / ci
+├── reporters/
+│   ├── ConsoleReporter.ts                       # Terminal output
+│   └── MarkdownReporter.ts                      # .md report generation
+└── ci/
+    ├── PerfJsonReporter.ts                      # JSON results for CI artifacts
+    └── BaselineComparator.ts                    # Regression detection
+
+vnext/Scripts/perf/
+├── create-perf-test.js                          # CLI scaffold generator (yarn perf:create)
+├── compare-results.js                           # CI baseline comparison
+└── post-pr-comment.js                           # GitHub PR comment poster
+```
 
 
