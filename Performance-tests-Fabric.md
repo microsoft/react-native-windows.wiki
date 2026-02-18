@@ -155,7 +155,7 @@ Simple median-vs-median comparison is unreliable at millisecond scale — system
 
 3. **Gate / Track Mode** — Stable tests use `gate` (block CI). Inherently variable bulk scenarios use `track` (warn only, never block).
 
-#### Industry References
+#### References
 
 | Who | What | Link |
 |---|---|---|
