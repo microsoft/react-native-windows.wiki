@@ -78,7 +78,7 @@ expect(metrics).toMatchPerfSnapshot()
   ├── compares against thresholds
   └── updates baseline when --updateSnapshot
 ```
-=================================================================================================================================
+==========================================
 
 
 
