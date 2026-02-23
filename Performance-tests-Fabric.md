@@ -163,4 +163,45 @@ Simple median-vs-median comparison is unreliable at millisecond scale — system
 | **Microsoft** | BenchmarkDotNet uses CV-based noise detection and statistical significance gates to suppress unstable benchmark results | [benchmarkdotnet.org — How It Works](https://benchmarkdotnet.org/articles/guides/how-it-works.html) |
 | **Meta** | React Profiler `actualDuration` provides component-level render timing — the same API this framework builds on | [react.dev — Profiler API](https://react.dev/reference/react/Profiler) |
 
+---
+
+#### Benchmark Gates & Regression Thresholds
+
+### How a regression is detected
+
+Every test result passes through this decision pipeline (in `toMatchPerfSnapshot` and `BaselineComparator`):
+
+```
+measured durations[]
+       │
+       ▼
+  CV > maxCV?  ──yes──▶  SKIP (too noisy to judge) → warn only
+       │ no
+       ▼
+  Mann-Whitney U
+  p ≥ 0.05?   ──yes──▶  PASS (not statistically significant)
+       │ no
+       ▼
+  % change > maxDurationIncrease%
+  AND absolute Δ > minAbsoluteDelta ms?
+       │
+    yes │ no
+       ▼    ▼
+  mode?    PASS
+   │
+  gate ──▶ FAIL CI
+  track ─▶ WARN only
+```
+
+Both the **percentage** and **absolute delta** gates must trip simultaneously. This prevents a 1 ms → 2 ms jump (100 % but only 1 ms) from blocking CI.
+
+### Threshold Presets
+
+| Preset | Max Regression | Min Δ (ms) | Max Renders | Min Runs | Max CV | Mode |
+|--------|---------------|------------|-------------|----------|--------|------|
+| **core** | 10 % | 3 | 2 | 10 | 0.40 | gate |
+| **list** | 15 % | 5 | 5 | 5 | 0.50 | gate |
+| **interactive** | 20 % | 5 | 10 | 10 | 0.50 | gate |
+| **community** | 25 % | 5 | 15 | 5 | 0.60 | track |
+| **default** | 10 % | 3 | 5 | 10 | 0.50 | gate |
 
