@@ -38,25 +38,22 @@ yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
 
 
 #### Component Test Suites (14 suites, 134 tests)
-
 | Category | Component | Tests | Key Scenarios |
 |---|---|---|---|
-| **Core** | View | 7 | default, nested, styled, accessible, nativeID, testID, pointerEvents |
-| | Text | 6 | default, long text, nested, styled, selectable, accessible |
-| | TextInput | 6 | default, placeholder, multiline, secure, styled, accessible |
-| | Button | 8 | default, colored, disabled, accessible, long title, custom a11y, styled container, all props |
-| | Image | 10 | default, remote URI, sized, resizeMode, accessible, tinted, background, blurred, multiple sources, all props |
-| | ScrollView | 10 | default, horizontal, many children, pagingEnabled, styled, accessible, stickyHeaders, nestedScroll, invertedStickyHeaders, contentInset |
-| | Switch | 10 | default, enabled-on, disabled, custom colors, accessible, styled, ios_backgroundColor, all props, toggled-on, toggled-off |
+| **Core** | View | 8 | default, nested, styled, accessible, nativeID, testID, pointerEvents, **stress-views-500** |
+| | Text | 7 | default, long text, nested, styled, selectable, accessible, **multiple-text-100** |
+| | TextInput | 7 | default, placeholder, multiline, secure, styled, accessible, **multiple-text-inputs-100** |
+| | Button | 9 | default, colored, disabled, accessible, long title, custom a11y, styled container, all props, **multiple-buttons-100** |
+| | Image | 11 | default, remote URI, sized, resizeMode, accessible, tinted, background, blurred, multiple sources, all props, **multiple-images-100** |
+| | ScrollView | 11 | default, horizontal, many children, pagingEnabled, styled, accessible, stickyHeaders, nestedScroll, invertedStickyHeaders, contentInset, **with-children-500** |
+| | Switch | 11 | default, enabled-on, disabled, custom colors, accessible, styled, ios_backgroundColor, all props, toggled-on, toggled-off, **multiple-switches-100** |
 | | Modal | 9 | default, visible, transparent, slide, fade, fullscreen, accessible, onShow, all props |
-| | ActivityIndicator | 10 | default, animating, large, custom color, small, styled, accessible, non-animating, custom size, all props |
-| **Interactive** | Pressable | 10 | default, disabled, styled, accessible, pressed-style, ripple, hitSlop, delayLongPress, unstable_pressDelay, all props |
-| | TouchableOpacity | 11 | default, active-opacity, disabled, styled, accessible, long-press, press-in/out, hitSlop, custom-a11y, all-props, focus |
-| | TouchableHighlight | 11 | default, custom-underlay, opacity, disabled, styled, accessible, long-press, show/hide-underlay, hitSlop, all-props, focus |
-| **Lists** | FlatList | 13 | 10/100/500 items, horizontal, separator, header+footer, empty, getItemLayout, inverted, numColumns(3), sections |
-| | SectionList | 13 | 3×5, 5×10, 10×20, 20×10 sections, separators, header+footer, section-footer, sticky-headers, empty, inverted, renderSectionHeader, all-features |
-
-
+| | ActivityIndicator | 11 | default, animating, large, custom color, small, styled, accessible, non-animating, custom size, all props, **multiple-indicators-100** |
+| **Interactive** | Pressable | 11 | default, disabled, styled, accessible, pressed-style, ripple, hitSlop, delayLongPress, unstable_pressDelay, all props, **multiple-pressables-100** |
+| | TouchableOpacity | 12 | default, active-opacity, disabled, styled, accessible, long-press, press-in/out, hitSlop, custom-a11y, all-props, focus, **multiple-touchables-100** |
+| | TouchableHighlight | 12 | default, custom-underlay, opacity, disabled, styled, accessible, long-press, show/hide-underlay, hitSlop, all-props, focus, **multiple-touchables-100** |
+| **Lists** | FlatList | 14 | 10/100/500/**1000** items, horizontal, separator, header+footer, empty, getItemLayout, inverted, numColumns(3), sections |
+| | SectionList | 14 | 3×5, 5×10, 10×20, 20×10, **50×20** sections, separators, header+footer, section-footer, sticky-headers, empty, inverted, renderSectionHeader, all-features |
 
 #### Test Architecture
 
