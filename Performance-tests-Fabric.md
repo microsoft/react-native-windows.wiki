@@ -37,24 +37,136 @@ yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
 
 
 
-#### Component Test Suites (14 suites, 134 tests)
-| Category | Component | Tests | Key Scenarios |
-|---|---|---|---|
-| **Core** | View | 8 | default, nested, styled, accessible, nativeID, testID, pointerEvents, **stress-views-500** |
-| | Text | 7 | default, long text, nested, styled, selectable, accessible, **multiple-text-100** |
-| | TextInput | 7 | default, placeholder, multiline, secure, styled, accessible, **multiple-text-inputs-100** |
-| | Button | 9 | default, colored, disabled, accessible, long title, custom a11y, styled container, all props, **multiple-buttons-100** |
-| | Image | 11 | default, remote URI, sized, resizeMode, accessible, tinted, background, blurred, multiple sources, all props, **multiple-images-100** |
-| | ScrollView | 11 | default, horizontal, many children, pagingEnabled, styled, accessible, stickyHeaders, nestedScroll, invertedStickyHeaders, contentInset, **with-children-500** |
-| | Switch | 11 | default, enabled-on, disabled, custom colors, accessible, styled, ios_backgroundColor, all props, toggled-on, toggled-off, **multiple-switches-100** |
-| | Modal | 9 | default, visible, transparent, slide, fade, fullscreen, accessible, onShow, all props |
-| | ActivityIndicator | 11 | default, animating, large, custom color, small, styled, accessible, non-animating, custom size, all props, **multiple-indicators-100** |
-| **Interactive** | Pressable | 11 | default, disabled, styled, accessible, pressed-style, ripple, hitSlop, delayLongPress, unstable_pressDelay, all props, **multiple-pressables-100** |
-| | TouchableOpacity | 12 | default, active-opacity, disabled, styled, accessible, long-press, press-in/out, hitSlop, custom-a11y, all-props, focus, **multiple-touchables-100** |
-| | TouchableHighlight | 12 | default, custom-underlay, opacity, disabled, styled, accessible, long-press, show/hide-underlay, hitSlop, all-props, focus, **multiple-touchables-100** |
-| **Lists** | FlatList | 14 | 10/100/500/**1000** items, horizontal, separator, header+footer, empty, getItemLayout, inverted, numColumns(3), sections |
-| | SectionList | 14 | 3×5, 5×10, 10×20, 20×10, **50×20** sections, separators, header+footer, section-footer, sticky-headers, empty, inverted, renderSectionHeader, all-features |
+#### Core Components (9 suites)
 
+| Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
+|---|---|---:|---|---:|---|
+| **View** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | nested-views-50 | 4 | **15 %** | **5** | heavier DOM |
+| | nested-views-100 | 7 | **15 %** | **5** | heavier DOM |
+| | **stress-views-500** | **10** | **10 %** | **10** | **stress gate** |
+| | with-shadow | 0 | 10 % | 3 | |
+| | with-border-radius | 0 | 10 % | 3 | |
+| **Text** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | long-text-1000 | 0 | 10 % | 3 | |
+| | nested-text | 0 | 10 % | 3 | |
+| | styled-text | 0 | 10 % | 3 | |
+| | **multiple-text-100** | **7** | **10 %** | **10** | **stress gate** |
+| **Image** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | with-resize-mode | 0 | 10 % | 3 | |
+| | with-border-radius | 0 | 10 % | 3 | |
+| | with-tint-color | 0 | 10 % | 3 | |
+| | with-blur-radius | 0 | 10 % | 3 | |
+| | with-accessibility | 0 | 10 % | 3 | |
+| | multiple-images-10 | 1 | 10 % | **5** | bulk noise |
+| | multiple-images-50 | 4 | **15 %** | **5** | bulk noise |
+| | **multiple-images-100** | **8** | **10 %** | **10** | **stress gate** |
+| **TextInput** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | multiline | 0 | 10 % | 3 | |
+| | with-value | 0 | 10 % | 3 | |
+| | styled-input | 0 | 10 % | 3 | |
+| | **multiple-text-inputs-100** | **7** | **10 %** | **10** | **stress gate** |
+| **Switch** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | disabled | 0.5 | 10 % | 3 | |
+| | custom-colors | 0 | 10 % | 3 | |
+| | multiple-switches-10 | 1 | 10 % | **5** | bulk noise |
+| | multiple-switches-50 | 8 | **15 %** | **5** | bulk noise |
+| | **multiple-switches-100** | **16** | **10 %** | **10** | **stress gate** |
+| **Button** | mount | 1 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 1 | 10 % | 3 | |
+| | disabled | 1 | 10 % | 3 | |
+| | with-color | 1 | 10 % | 3 | |
+| | with-accessibility | 1 | 10 % | 3 | |
+| | multiple-buttons-10 | 5 | 10 % | **5** | bulk noise |
+| | multiple-buttons-50 | 26 | **15 %** | **5** | bulk noise |
+| | **multiple-buttons-100** | **19** | **10 %** | **10** | **stress gate** |
+| **ActivityIndicator** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0 | 10 % | 3 | |
+| | multiple-indicators-10 | 1 | 10 % | **5** | bulk noise |
+| | multiple-indicators-50 | 4 | **15 %** | **5** | bulk noise |
+| | **multiple-indicators-100** | **7** | **10 %** | **10** | **stress gate** |
+| **ScrollView** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0.5 | 10 % | 3 | |
+| | with-children-20 | 3 | 10 % | 3 | |
+| | with-children-100 | 15 | **15 %** | **5** | heavy |
+| | horizontal | 3 | 10 % | 3 | |
+| | sticky-headers | 3 | 10 % | 3 | |
+| | nested-scroll-views | 1 | 10 % | **5** | |
+| | **with-children-500** | **19** | **10 %** | **10** | **stress gate** |
+| **Modal** | mount | 0 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 0.5 | 10 % | 3 | |
+| | with-rich-content | 2 | 10 % | 3 | |
+
+#### Interactive Components (3 suites)
+
+| Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
+|---|---|---:|---|---:|---|
+| **Pressable** | mount | 0.5 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 1 | 10 % | 3 | |
+| | nested-pressables | 1 | 10 % | 3 | |
+| | multiple-pressables-10 | 3 | 10 % | **5** | bulk noise |
+| | multiple-pressables-50 | 15 | **15 %** | **5** | bulk noise |
+| | **multiple-pressables-100** | **12** | **10 %** | **10** | **stress gate** |
+| **TouchableOpacity** | mount | 1 | 10 % | 3 | |
+| | rerender | 1.5 | 10 % | 3 | |
+| | nested-touchables | 1.5 | 10 % | 3 | |
+| | multiple-touchables-10 | 6 | 10 % | **5** | bulk noise |
+| | multiple-touchables-50 | 29 | **15 %** | **5** | bulk noise |
+| | **multiple-touchables-100** | **30** | **10 %** | **10** | **stress gate** |
+| **TouchableHighlight** | mount | 1 | 10 % | 3 | |
+| | rerender | 0.5 | 10 % | 3 | |
+| | nested-touchables | 1 | 10 % | 3 | |
+| | multiple-touchables-10 | 2 | 10 % | **5** | bulk noise |
+| | multiple-touchables-50 | 12.5 | **15 %** | **5** | bulk noise |
+| | **multiple-touchables-100** | **22.5** | **10 %** | **10** | **stress gate** |
+
+#### List Components (2 suites)
+
+| Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
+|---|---|---:|---|---:|---|
+| **FlatList** | mount | 4 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 9 | 10 % | 3 | |
+| | with-10-items | 4 | 10 % | 3 | |
+| | with-100-items | 5 | 10 % | **5** | |
+| | with-500-items | 5 | **15 %** | **10** | large list |
+| | horizontal | 4.5 | 10 % | **5** | |
+| | with-separator | 6 | 10 % | **5** | |
+| | with-header-footer | 2 | 10 % | **5** | |
+| | with-empty-list | 1 | 10 % | 3 | |
+| | with-get-item-layout | 2 | 10 % | **5** | |
+| | inverted | 2 | 10 % | **5** | |
+| | **with-1000-items** | **4** | **15 %** | **10** | **stress gate (virtualized)** |
+| | with-num-columns | 3 | 10 % | **5** | |
+| **SectionList** | mount | 5 | 10 % | 3 | |
+| | unmount | 0 | 10 % | 3 | |
+| | rerender | 11 | 10 % | 3 | |
+| | 3-sections × 5-items | 5 | 10 % | **5** | |
+| | 5-sections × 10-items | 6 | 10 % | **5** | |
+| | 10-sections × 20-items | 5.5 | **15 %** | **10** | 200 items |
+| | 20-sections × 10-items | 5.5 | **15 %** | **10** | 200 items |
+| | with-section-separator | — | 10 % | **5** | |
+| | with-item-separator | — | 10 % | **5** | |
+| | with-header-footer | — | 10 % | **5** | |
+| | with-section-footer | — | 10 % | **5** | |
+| | sticky-section-headers | — | 10 % | **5** | |
+| | **with-50-sections-20-items** | **2** | **15 %** | **10** | **stress gate (virtualized)** |
+| | with-empty-list | 0 | 10 % | 3 | |
 #### Test Architecture
 
 ```
