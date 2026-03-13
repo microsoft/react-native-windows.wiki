@@ -199,6 +199,37 @@ yarn perf:native:ci                # CI mode (--ci --forceExit)
 Each measures **native mount** — full pipeline from JS reconciliation through Fabric, Yoga layout, to Composition frame commit.
 
 <details>
+<summary><strong>What's Being Measured — Native Render Pipeline</strong></summary>
+
+```
+performance.mark('start')
+  │
+  ├─ JS: setShowTarget(true)                          ← React state update
+  ├─ React reconciliation (ShadowTree diff)
+  │
+  ├─ C++: SchedulerDelegate::schedulerDidFinishTransaction()
+  ├─ C++: FabricUIManager::RCTPerformMountInstructions()
+  │         ├─ ComponentView::updateProps()
+  │         ├─ ComponentView::updateLayoutMetrics()    ← Yoga layout
+  │         ├─ ComponentView::FinalizeUpdates()
+  │         │     └─ BorderPrimitive::finalize()       ← Composition visuals
+  │         └─ ComponentView::MountChildComponentView()
+  │
+  ├─ Visual tree committed to Composition
+  ├─ requestAnimationFrame fires
+  │
+performance.mark('end')
+```
+
+**Catches regressions in:** prop handling, layout calculation, view creation, border/shadow rendering, visual tree insertion — any change to `vnext/` Fabric ComponentView code.
+
+**Not measured:** GPU composition commit, React reconciler internals (upstream Meta C++), DComposition API overhead.
+
+**Timer:** `performance.mark/measure` → QPC (QueryPerformanceCounter), sub-microsecond resolution.
+
+</details>
+
+<details>
 <summary><strong>Native Perf Component Baselines (14 components)</strong></summary>
 
 | Component | Runs | Warmup | Threshold |
