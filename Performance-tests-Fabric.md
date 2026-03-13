@@ -1,5 +1,15 @@
 # Performance Testing for React Native Windows
-Each test measures mount, unmount, re-render and component specific test scenario times also records baselines via snapshot matching.
+
+Two complementary test suites measure performance of RN Windows Fabric components:
+
+| Suite | Measures | Timer | Environment |
+|---|---|---|---|
+| **JS Perf Tests** | mount / unmount / rerender + scenarios | `React.Profiler` (`actualDuration`) | Jest (no app needed) |
+| **Native Perf Tests** | Full render pipeline (JS → Fabric → Yoga → Composition → frame) | `performance.mark/measure` (QPC ~100 ns) | Real RNTesterApp-Fabric via UIA |
+
+---
+
+## Part 1 — JS Perf Tests
 
 ### How to Run
 
@@ -9,35 +19,19 @@ yarn perf                                              # all tests
 yarn perf -- --testPathPattern=FlatList                 # single component
 yarn perf:update                                       # update all baselines
 yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
+yarn perf:create -- --name=ComponentName               # scaffold new test
 ```
 
-### CLI Generator
+### Components (14 suites, 84 scenarios)
 
-`yarn perf:create -- --name=ComponentName` scaffolds a new `.perf-test.tsx` file with the correct structure, required props detection, and category selection.
+**Core (9):** View, Text, TextInput, Image, Switch, Button, ActivityIndicator, ScrollView, Modal
+**Interactive (3):** Pressable, TouchableHighlight, TouchableOpacity
+**List (2):** FlatList, SectionList
 
+Each suite tests: mount, unmount, rerender, plus component-specific scenarios (bulk counts, style variants, stress tests).
 
-
-### What's Included
-
-#### Perf Testing Framework (`@react-native-windows/perf-testing`)
-
-| Module | Purpose |
-|---|---|
-| `ComponentPerfTestBase` | Abstract base class — components provide props/scenarios, framework handles measurement |
-| `measurePerf()` | Core timing engine using `React.Profiler` (monotonic high-resolution clock, QueryPerformanceCounter on windows OS) |
-| `toMatchPerfSnapshot()` | Custom Jest matcher — compares results against `.perf-baseline.json` snapshots |
-| `PerfProfiler` | React wrapper that captures `actualDuration` from Profiler callbacks |
-| `snapshotManager` | Reads/writes/updates baseline JSON files |
-| Threshold presets | `strict`, `standard`, `relaxed`, `ci` — configurable tolerance bands |
-| Scenarios | `MountScenario`, `UnmountScenario`, `RerenderScenario` |
-| Reporters | `ConsoleReporter`, `MarkdownReporter`, `PerfJsonReporter` |
-| CI utilities | `BaselineComparator` for CI regression detection |
-
-
-
-
-
-#### Core Components (9 suites)
+<details>
+<summary><strong>Core Component Baselines (9 suites)</strong></summary>
 
 | Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
 |---|---|---:|---|---:|---|
@@ -111,7 +105,10 @@ yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
 | | rerender | 0.5 | 10 % | 3 | |
 | | with-rich-content | 2 | 10 % | 3 | |
 
-#### Interactive Components (3 suites)
+</details>
+
+<details>
+<summary><strong>Interactive Component Baselines (3 suites)</strong></summary>
 
 | Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
 |---|---|---:|---|---:|---|
@@ -135,7 +132,10 @@ yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
 | | multiple-touchables-50 | 12.5 | **15 %** | **5** | bulk noise |
 | | **multiple-touchables-100** | **22.5** | **10 %** | **10** | **stress gate** |
 
-#### List Components (2 suites)
+</details>
+
+<details>
+<summary><strong>List Component Baselines (2 suites)</strong></summary>
 
 | Component | Scenario | Baseline (ms) | Max Regression | Min Δ (ms) | Notes |
 |---|---|---:|---|---:|---|
@@ -167,118 +167,64 @@ yarn perf:update --testPathPattern=TouchableHighlight   # update one baseline
 | | sticky-section-headers | — | 10 % | **5** | |
 | | **with-50-sections-20-items** | **2** | **15 %** | **10** | **stress gate (virtualized)** |
 | | with-empty-list | 0 | 10 % | 3 | |
-#### Test Architecture
 
-```
-ComponentPerfTest extends ComponentPerfTestBase
-  ├── componentName()   → 'FlatList'
-  ├── baseProps()       → minimal valid props
-  ├── scenarios()       → [{ name, props, description }]
-  └── (optional) renderChildren(), wrapComponent()
-
-measurePerf(test, scenario)
-  ├── renders via PerfProfiler
-  ├── captures actualDuration from React.Profiler
-  ├── runs mount / unmount / rerender cycles
-  └── returns PerfMetrics
-
-expect(metrics).toMatchPerfSnapshot()
-  ├── loads/creates .perf-baseline.json
-  ├── compares against thresholds
-  └── updates baseline when --updateSnapshot
-```
-==========================================
-
-
-
-## Folder Structure
-
-```
-packages/e2e-test-app-fabric/
-├── jest.perf.config.js                          # Jest config (maxWorkers:1, .perf-test pattern)
-├── jest.perf.setup.ts                           # Test setup (registers toMatchPerfSnapshot matcher)
-└── test/__perf__/
-    ├── core/                                    # 9 core component tests
-    │   ├── View.perf-test.tsx
-    │   ├── Text.perf-test.tsx
-    │   ├── TextInput.perf-test.tsx
-    │   ├── Button.perf-test.tsx
-    │   ├── Image.perf-test.tsx
-    │   ├── ScrollView.perf-test.tsx
-    │   ├── Switch.perf-test.tsx
-    │   ├── Modal.perf-test.tsx
-    │   ├── ActivityIndicator.perf-test.tsx
-    │   └── __perf_snapshots__/                  # Baseline JSONs (one per test)
-    ├── interactive/                             # 3 interactive component tests
-    │   ├── Pressable.perf-test.tsx
-    │   ├── TouchableOpacity.perf-test.tsx
-    │   ├── TouchableHighlight.perf-test.tsx
-    │   └── __perf_snapshots__/
-    └── list/                                    # 2 list component tests
-        ├── FlatList.perf-test.tsx
-        ├── SectionList.perf-test.tsx
-        └── __perf_snapshots__/
-
-packages/@react-native-windows/perf-testing/src/
-├── index.ts                                     # Public API exports
-├── base/
-│   └── ComponentPerfTestBase.ts                 # Abstract base class for tests
-├── core/
-│   ├── measurePerf.ts                           # Timing engine (React.Profiler + performance.now)
-│   ├── PerfProfiler.tsx                         # React.Profiler wrapper
-│   └── statistics.ts                            # mean, median, stdDev
-├── interfaces/
-│   ├── IComponentPerfTest.ts                    # Test interface contract
-│   ├── PerfMetrics.ts                           # Result shape
-│   └── PerfThreshold.ts                         # Threshold config shape
-├── matchers/
-│   ├── toMatchPerfSnapshot.ts                   # Custom Jest matcher
-│   └── snapshotManager.ts                       # Baseline file read/write
-├── scenarios/
-│   ├── MountScenario.ts
-│   ├── UnmountScenario.ts
-│   └── RerenderScenario.ts
-├── config/
-│   ├── defaultConfig.ts                         # Default runs, warmup, thresholds
-│   └── thresholdPresets.ts                      # strict / standard / relaxed / ci
-├── reporters/
-│   ├── ConsoleReporter.ts                       # Terminal output
-│   └── MarkdownReporter.ts                      # .md report generation
-└── ci/
-    ├── PerfJsonReporter.ts                      # JSON results for CI artifacts
-    └── BaselineComparator.ts                    # Regression detection
-
-vnext/Scripts/perf/
-├── create-perf-test.js                          # CLI scaffold generator (yarn perf:create)
-├── compare-results.js                           # CI baseline comparison
-└── post-pr-comment.js                           # GitHub PR comment poster
-```
-
-#### Approach Used: Statistical Stability Model
-
-Simple median-vs-median comparison is unreliable at millisecond scale — system noise causes random failures. We use three gates, each proven in production at scale:
-
-1. **CV Gate** — If coefficient of variation (`stdDev/mean`) exceeds threshold, the measurement is too noisy to compare; warn instead of fail.
-
-2. **Mann-Whitney U Test** — Non-parametric rank-based hypothesis test on raw `durations[]`. Only flags a regression when the difference is statistically significant (p < 0.05), not just numerically larger. Chosen over t-test because perf data is rarely normally distributed.
-
-3. **Gate / Track Mode** — Stable tests use `gate` (block CI). Inherently variable bulk scenarios use `track` (warn only, never block).
-
-#### References
-
-| Who | What | Link |
-|---|---|---|
-| **Google** | Chrome Catapult uses Mann-Whitney U in `getDifferenceSignificance()` to detect perf regressions across histogram samples | [chromium.googlesource.com/catapult — How to Write Metrics](https://chromium.googlesource.com/catapult/+/HEAD/docs/how-to-write-metrics.md) |
-| **Microsoft** | BenchmarkDotNet uses CV-based noise detection and statistical significance gates to suppress unstable benchmark results | [benchmarkdotnet.org — How It Works](https://benchmarkdotnet.org/articles/guides/how-it-works.html) |
-| **Meta** | React Profiler `actualDuration` provides component-level render timing — the same API this framework builds on | [react.dev — Profiler API](https://react.dev/reference/react/Profiler) |
+</details>
 
 ---
 
-#### Benchmark Gates & Regression Thresholds
+## Part 2 — Native Perf Tests
 
-### How a regression is detected
+### Prerequisites
 
-Every test result passes through this decision pipeline (in `toMatchPerfSnapshot` and `BaselineComparator`):
+- RNTesterApp-Fabric built and deployed (`Debug|x64` or `Release|x64`)
+- WinAppDriver installed (`C:\Program Files (x86)\Windows Application Driver\WinAppDriver.exe`)
+- Metro bundler running
+
+### How to Run
+
+```bash
+cd packages/e2e-test-app-fabric
+
+# Terminal 1 — start Metro
+yarn start
+
+# Terminal 2 — run tests
+yarn perf:native                   # gate mode (compare against baselines)
+yarn perf:native:update            # save/update baselines
+yarn perf:native:ci                # CI mode (--ci --forceExit)
+```
+
+### Components (14 components, 1 scenario each)
+
+Each measures **native mount** — full pipeline from JS reconciliation through Fabric, Yoga layout, to Composition frame commit.
+
+<details>
+<summary><strong>Native Perf Component Baselines (14 components)</strong></summary>
+
+| Component | Runs | Warmup | Threshold |
+|---|---:|---:|---|
+| View | 15 | 2 | native (15 % max, CV ≤ 0.5) |
+| Text | 15 | 2 | native |
+| TextInput | 15 | 2 | native |
+| Image | 15 | 2 | native |
+| Switch | 15 | 2 | native |
+| ActivityIndicator | 15 | 2 | native |
+| Button | 15 | 2 | native |
+| Modal | 15 | 2 | native |
+| Pressable | 15 | 2 | native |
+| TouchableHighlight | 15 | 2 | native |
+| TouchableOpacity | 15 | 2 | native |
+| ScrollView | 10 | 2 | native + relaxed CV (≤ 0.6) |
+| FlatList | 10 | 2 | native + relaxed (20 %, CV ≤ 0.6) |
+| SectionList | 10 | 2 | native + relaxed (20 %, CV ≤ 0.6) |
+
+</details>
+
+---
+
+## Regression Detection
+
+Every test result passes through this pipeline (in `toMatchPerfSnapshot` and `BaselineComparator`):
 
 ```
 measured durations[]
@@ -302,15 +248,55 @@ measured durations[]
   track ─▶ WARN only
 ```
 
-Both the **percentage** and **absolute delta** gates must trip simultaneously. This prevents a 1 ms → 2 ms jump (100 % but only 1 ms) from blocking CI.
+Both **percentage** and **absolute delta** gates must trip simultaneously — prevents a 1 ms → 2 ms jump (100 % but only 1 ms) from blocking CI.
 
 ### Threshold Presets
 
 | Preset | Max Regression | Min Δ (ms) | Max Renders | Min Runs | Max CV | Mode |
-|--------|---------------|------------|-------------|----------|--------|------|
+|--------|---:|---:|---:|---:|---:|---|
 | **core** | 10 % | 3 | 2 | 10 | 0.40 | gate |
 | **list** | 15 % | 5 | 5 | 5 | 0.50 | gate |
 | **interactive** | 20 % | 5 | 10 | 10 | 0.50 | gate |
+| **native** | 15 % | 5 | 1 | 10 | 0.50 | gate |
 | **community** | 25 % | 5 | 15 | 5 | 0.60 | track |
-| **default** | 10 % | 3 | 5 | 10 | 0.50 | gate |
+
+---
+
+## Folder Structure
+
+<details>
+<summary><strong>Click to expand</strong></summary>
+
+```
+packages/e2e-test-app-fabric/
+├── jest.perf.config.js                          # JS perf Jest config
+├── jest.native-perf.config.js                   # Native perf Jest config
+├── jest.perf.setup.ts                           # Registers toMatchPerfSnapshot matcher
+├── test/__perf__/                               # JS perf tests
+│   ├── core/                                    # 9 core component tests
+│   ├── interactive/                             # 3 interactive component tests
+│   ├── list/                                    # 2 list component tests
+│   └── */__perf_snapshots__/                    # Baseline JSONs
+├── test/__native_perf__/                        # Native perf tests
+│   └── core/
+│       ├── View.native-perf-test.ts             # All 14 component benchmarks
+│       └── __perf_snapshots__/                  # Baseline JSONs
+└── test/NativePerfHelpers.ts                    # UIA automation helpers
+
+packages/@react-native-windows/perf-testing/src/
+├── base/ComponentPerfTestBase.ts                # Abstract base class
+├── core/measurePerf.ts                          # Timing engine (React.Profiler)
+├── core/statistics.ts                           # mean, median, stdDev
+├── matchers/toMatchPerfSnapshot.ts              # Custom Jest matcher
+├── matchers/snapshotManager.ts                  # Baseline file read/write
+├── config/thresholdPresets.ts                   # Preset definitions
+├── ci/BaselineComparator.ts                     # Regression detection
+└── ci/PerfJsonReporter.ts                       # JSON results for CI
+
+packages/@react-native-windows/tester/src/js/
+└── examples-win/NativePerfBenchmark/            # Benchmark page in RNTesterApp
+    └── NativePerfBenchmarkExample.js
+```
+
+</details>
 
